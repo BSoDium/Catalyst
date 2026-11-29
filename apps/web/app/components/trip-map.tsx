@@ -638,7 +638,7 @@ export function TripPoster({ trip, here, photo = true, cutout = true, occlude, c
         })}
       </mask>
     </defs>
-    <g mask={`url(#${maskId}-dim)`}>
+    <g data-slot="trip-route" mask={`url(#${maskId}-dim)`}>
     {trip.legPaths.map((leg, i) => {
       const at = Array.from({ length: leg.points.length / 2 }, (_, k) => frame.at(leg.points[k * 2]!, leg.points[k * 2 + 1]!)).filter((q): q is { x: number; y: number } => q !== null);
       const pts = at.map((q) => `${q.x.toFixed(1)},${q.y.toFixed(1)}`).join(" ");
@@ -659,11 +659,14 @@ export function TripPoster({ trip, here, photo = true, cutout = true, occlude, c
       );
     })}
     </g>
+    {/* (the dots, the route and the names fade with the card as one group each, `.trip-slide` in app.css: a fade set on every one of them was a restyle of a hundred nodes at every frame of a swipe) */}
+    <g data-slot="trip-dots">
     {trip.stopPoints.map((s, i) => {
       if (!dots.has(i)) return null;
       const q = stopAt(s);
       return <rect key={`${s.slug}-${i}`} x={q.x - 1.75} y={q.y - 1.75} width={3.5} height={3.5} fill={MARK_INK} />;
     })}
+    </g>
     {/* The names sit on a soft glow in the backdrop's colour (black in the dark scheme, white in the light one: it darkens or lightens the picture without tinting it, `--trip-glow`) instead of an outline: readable over the route or a border, with no edge to it (owner, 2026-11-24). */}
     <radialGradient id={`${maskId}-glow`}>
       {/* (an eased fall, many steps, so the ellipse has no edge to see) */}
@@ -675,11 +678,13 @@ export function TripPoster({ trip, here, photo = true, cutout = true, occlude, c
       const width = s.name.length * 6.8;
       return <ellipse key={`${s.slug}-glow`} cx={end ? x - width / 2 : x + width / 2} cy={y - 3.5} rx={width / 2 + 34} ry={22} fill={`url(#${maskId}-glow)`} style={{ opacity: "var(--trip-glow-strength)" as unknown as number, mixBlendMode: "var(--trip-glow-blend)" as unknown as "normal" }} />;
     })}
+    <g data-slot="trip-labels">
     {named.map(({ s, x, y, end }) => (
       <text key={s.slug} x={x} y={y} textAnchor={end ? "end" : "start"} fontSize={10} style={{ fill: LABEL_INK, fontFamily: "var(--font-meta)", fontWeight: 600, letterSpacing: "0.04em" }}>
         {s.name.toUpperCase()}
       </text>
     ))}
+    </g>
     </>
   );
   return (

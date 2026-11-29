@@ -212,7 +212,7 @@ export function DetailPanel({ open, isMobile, reducedMotion, routeKey, returnSlu
             ref={scrollRef}
             aria-busy={loading || undefined}
             data-loading={loading ? "" : undefined}
-            className="min-h-0 flex-1 overflow-y-auto overscroll-contain pb-(--safe-bottom) transition-opacity duration-(--duration-base) ease-(--ease-standard) data-loading:opacity-60 md:pt-[calc(var(--navbar-height)+1rem)]"
+            className="panel-scroll min-h-0 flex-1 overflow-y-auto overscroll-contain pb-(--safe-bottom) transition-opacity duration-(--duration-base) ease-(--ease-standard) data-loading:opacity-60 md:pt-[calc(var(--navbar-height)+1rem)]"
           >
             {children}
           </div>
