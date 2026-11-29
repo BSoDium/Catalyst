@@ -9396,12 +9396,16 @@ body:has(.landing-hero[data-hero="rest"]) .map-credits {
 .trip-slide [data-slot="trip-footer"] {
   opacity: clamp(0, calc((var(--g, 1) - 0.35) * 2.2), 1);
 }
-/* What is drawn on the poster over the word fades with the card (0.2 to 1), as a group each: the route, the dots, the names and the tag are four elements to restyle, not the hundred of them they hold (a fade on each polyline, square and name was
-   40 % of a swipe frame's style work). The masks keep their own (the white of the one that dims the route behind the names, the flat poster's land): the route is faded by both, as it was. */
-.trip-slide :is([data-slot="trip-route"], [data-slot="trip-dots"], [data-slot="trip-labels"], [data-slot="trip-word-tag"]) {
+/* What is drawn on the poster over the word fades with the card (0.2 to 1): the route, the dots and the names are one picture (`trip-marks`, components/trip-map.tsx) whose opacity is changed on the compositor, not a fade on each of the hundred shapes (which was
+   40 % of a swipe frame's style work) nor a repaint of them. The tag of the word has its own; the flat poster's land mask keeps the fade of its white. */
+.trip-slide [data-slot="trip-marks"] {
+  opacity: calc(0.2 + 0.8 * var(--g, 1));
+  will-change: opacity;
+}
+.trip-slide [data-slot="trip-word-tag"] {
   opacity: calc(0.2 + 0.8 * var(--g, 1));
 }
-.trip-slide :is([data-slot="trip-poster"], [data-slot="trip-word-layer"]) mask > rect {
+.trip-slide [data-slot="trip-poster"] mask > rect {
   opacity: calc(0.2 + 0.8 * var(--g, 1));
 }
 .trip-slide [data-slot="trip-poster-box"] {

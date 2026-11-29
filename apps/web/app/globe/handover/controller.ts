@@ -332,6 +332,8 @@ export function createHandover(opts: HandoverOptions): HandoverHandle {
         embedded: true,
         // Native art-resolution render unless the sharp reveal (which shows the device-resolution render) is on.
         highResolution: HANDOVER.revealFocus,
+        // (the entrance, a wave of tiles, is for a page that opens on a place; a map made while the visitor zooms in has none)
+        entrance: !revealed,
         initialBlend: dissolve ? 0 : 1, // cut mode: always opaque, shown or hidden as a whole by `streetRoot`
         onSelect: opts.onSelect,
         onSelectGroup: (slug) => selectGroup(slug),

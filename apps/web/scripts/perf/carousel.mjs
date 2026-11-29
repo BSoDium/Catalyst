@@ -40,6 +40,7 @@ const rect = await page.evaluate((i) => {
   return { x: r.x, y: r.y, w: r.width, h: r.height };
 }, railIndex);
 console.log("rail rect", JSON.stringify(rect));
+if (process.env.CSS) await page.addStyleTag({ content: process.env.CSS });
 const cdp = await ctx.newCDPSession(page);
 await cdp.send("Emulation.setCPUThrottlingRate", { rate: throttle });
 await page.evaluate(() => {
@@ -128,4 +129,5 @@ const q = (p) => sorted[Math.min(sorted.length - 1, Math.floor(sorted.length * p
 const row = (n) => `${n.padEnd(24)} ${(sum[n] ?? 0).toFixed(0).padStart(7)} ms  x${String(count[n] ?? 0).padStart(5)}`;
 console.log(`\n== ${label}: ${found.cards} cards, ${swipes} swipes in ${elapsed} ms, throttle ${throttle}x ==`);
 console.log(`rAF intervals: n=${frames.length} p50=${q(0.5).toFixed(1)} p95=${q(0.95).toFixed(1)} max=${(sorted.at(-1) ?? 0).toFixed(1)} over 20ms=${frames.filter((f) => f > 20).length} over 33ms=${frames.filter((f) => f > 33).length}`);
+console.log(`paint+raster: Paint ${(sum.Paint ?? 0).toFixed(0)} ms, RasterTask ${(sum.RasterTask ?? 0).toFixed(0)} ms x${count.RasterTask ?? 0}`);
 for (const n of ["RunTask", "FireAnimationFrame", "UpdateLayoutTree", "Layout", "PrePaint", "Paint", "Layerize", "Commit", "RasterTask", "ImageDecodeTask"]) console.log(row(n));

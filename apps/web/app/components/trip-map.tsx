@@ -687,6 +687,13 @@ export function TripPoster({ trip, here, photo = true, cutout = true, occlude, c
     </g>
     </>
   );
+  // The route, its dots and its names are a drawing of their own, over the word and under the subject: its fade with the card (`--g`, `.trip-slide` in app.css) is the opacity of that one picture, which the compositor changes without painting it again. They were
+  // inside the word's drawing, where every step of a swipe repainted a hundred polylines with their gradients and the mask that dims the route behind the names.
+  const marks = (
+    <svg aria-hidden="true" data-slot="trip-marks" width={w} height={h} viewBox={`0 0 ${w} ${h}`} className="pointer-events-none absolute inset-x-0 top-0 block overflow-hidden">
+      {routeNodes}
+    </svg>
+  );
   return (
     <div ref={ref} data-slot="trip-poster-box" data-photo={backdrop ? "" : undefined} className={cn("relative w-full", backdrop ? "" : "bg-accent", className)} style={{ aspectRatio: `1 / ${ASPECT}`, maxHeight: MAX_H }}>
       {backdrop && (
@@ -726,13 +733,13 @@ export function TripPoster({ trip, here, photo = true, cutout = true, occlude, c
                       </g>
                     </mask>
                   </defs>
-                  <g mask={`url(#${maskId}-w)`}>
+                  <g data-slot="trip-shadow-group" mask={`url(#${maskId}-w)`}>
                     <image data-slot="trip-shadow" className="trip-shadow" href={layer.src} x={placed ? placed.left : 0} y={(placed ? placed.top : 0) - SHADOW_RISE} width={placed ? placed.width : w} height={placed ? placed.height : h + PHOTO_RUN} preserveAspectRatio={placed ? "none" : "xMidYMid slice"} />
                   </g>
                 </>
               )}
-              {routeNodes}
             </svg>
+            {marks}
             {/* (the cutout is placed and filtered exactly as the photograph, the same picture with its background made transparent; it is not faded, so it hides the word completely where it covers it) */}
             <div aria-hidden="true" data-slot="trip-cutout" className="pointer-events-none absolute inset-x-0 top-0" style={{ height: h + PHOTO_RUN, maskImage: layer.blend ? fade(h) : fadeAfter(h), WebkitMaskImage: layer.blend ? fade(h) : fadeAfter(h), willChange: "transform" }}>
               <img
@@ -774,8 +781,8 @@ export function TripPoster({ trip, here, photo = true, cutout = true, occlude, c
         {land && !backdrop && <path d={land} mask={landMask} style={{ fill: tone(9) }} stroke="none" />}
         {borderPath && !backdrop && <path d={borderPath} fill="none" stroke="var(--accent)" strokeWidth={1.25} strokeDasharray={borderDash} strokeLinejoin="round" vectorEffect="non-scaling-stroke" />}
         {!layer && wordNodes}
-        {!layer && routeNodes}
       </svg>
+      {!layer && marks}
     </div>
   );
 }

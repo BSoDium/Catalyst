@@ -101,6 +101,11 @@ export interface StreetMapOptions {
   /** Start values of the compositor's capabilities. */
   initialBlend?: number;
   initialSharp?: number;
+  /**
+   * Whether the map's first appearance is a wave of tiles (`core/wave.ts`): hidden until its first tiles are in, then the wave. Default true: a map that opens straight on a place (a reload with a
+   * place selected). False for a map the visitor zoomed into: it is there when the camera arrives, with no entrance (the entrance is for a page that opens on a place, not for a zoom).
+   */
+  entrance?: boolean;
 }
 
 export interface AnimateOptions {

@@ -368,7 +368,9 @@ export function createStreetMap(container: HTMLElement, opts: StreetMapOptions):
   // The street map comes in (and goes out) as a wave of tiles from the middle of the screen (#589, core/wave.ts): off under reduced motion, where it is a cut anyway. Two clocks: the dissolve's own
   // (`blendV`, driven by the zoom or a time) and the map's FIRST appearance: hidden until its first tiles are in (`idle`), then a wave on a clock of its own, also when the map opens straight (a reload with a place selected).
   const waveOn = !reduced;
-  let loadState: "pending" | "running" | "done" = reduced ? "done" : "pending";
+  // (a map made for a zoom has no entrance: it is shown, not "hidden until its first tiles are in" and then drawn on by a wave, which on a device that makes the map only when it is needed, one that does not premount it, was the map vanishing at the end of a zoom and coming back in squares)
+  const entrance = opts.entrance !== false && !reduced;
+  let loadState: "pending" | "running" | "done" = entrance ? "pending" : "done";
   let loadStart = 0;
   let lastWaveTotal = 0;
   // (development only: `__streetWaveMs = 700` freezes the wave at 700 ms to look at one frame of it, `__streetWaveReplay()` runs the first appearance again)
@@ -561,7 +563,7 @@ export function createStreetMap(container: HTMLElement, opts: StreetMapOptions):
   };
 
   // the first appearance: when the first tiles are in, or after a few seconds whatever the network does
-  if (!reduced) {
+  if (entrance) {
     const startLoad = () => {
       window.clearTimeout(loadTimer);
       map.off("idle", startLoad);

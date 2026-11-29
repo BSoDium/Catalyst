@@ -4,8 +4,11 @@ import { focusScrolls } from "~/components/place-gallery";
 import { growth, widest, type Keylines } from "~/lib/photo-carousel";
 import { lastTrip, tripBleed, tripKeylines, tripLayout, tripStep } from "~/lib/trip-carousel";
 
-/** How many steps the weight of the cards' type has between the thinnest and the heaviest (the fades have 25). */
-const WEIGHT_STEPS = 12;
+/** How many steps the cards' fades (`--g`) and the weight of their type (`--gw`) have between a card at the edge and the card in front. Every step is a restyle of the card, and on a tablet the cards on screen change at almost every frame of a swipe. */
+const FADE_STEPS = 8;
+const WEIGHT_STEPS = 6;
+/** From this share of its width a card is "in front": it draws what is dear to draw (the subject's shadow on the word), which the cards at the side do without. */
+const FRONT_FROM = 0.8;
 
 /**
  * The trip cards as a carousel in the photographs' way (components/place-gallery.tsx `Carousel`, #510): the row is a native horizontal scroller that holds nothing but an empty track with a snap
@@ -75,17 +78,19 @@ export function TripRail({ slides, names }: { slides: ReactNode[]; names: string
       li.style.width = `${off ? 0 : box.w + bleed.left + bleed.right}px`;
       li.style.transform = `translate3d(${box.x - bleed.left}px,0,0)`;
       const grown = growth(box.w, geo.k);
-      const g = (Math.round(grown * 25) / 25).toFixed(2);
+      const g = (Math.round(grown * FADE_STEPS) / FADE_STEPS).toFixed(3);
       if (li.dataset.g !== g) {
         li.dataset.g = g;
         li.style.setProperty("--g", g);
       }
-      // (the weight of a variable face is the dearest thing a card has to restyle, the glyphs are laid out again at every value, so it moves in coarser steps than the fades: twelve over the whole range, 50 units of weight each)
+      // (the weight of a variable face is the dearest thing a card has to restyle, the glyphs are laid out again at every value, so it moves in coarser steps than the fades: six over the whole range, 100 units of weight each)
       const gw = (Math.round(grown * WEIGHT_STEPS) / WEIGHT_STEPS).toFixed(3);
       if (li.dataset.gw !== gw) {
         li.dataset.gw = gw;
         li.style.setProperty("--gw", gw);
       }
+      // (in front or not: an attribute that changes once as a card comes in, not at every step; the shadow of the subject on the word, a blurred mask and a filtered picture, is only drawn on the card in front, `.trip-slide` in app.css)
+      li.toggleAttribute("data-front", grown >= FRONT_FROM);
       // (a card nearly gone keeps no border: two pixels of it would be a line against the panel's edge)
       // (a card at the row's left edge has the panel's own border beside it: its left border would double that one)
       li.style.setProperty("--lb", box.x < 2 ? "0" : "1");
