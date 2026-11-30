@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "dataVersion": {
-    "commit": "12f78799323d9699c6e947a13d98565a1a861bc3",
-    "date": "2026-11-27"
+    "commit": "5d612aa7596d36be6981c142c5d0d397eecf0b58",
+    "date": "2026-11-30"
   },
   "places": [
     {
@@ -10954,12 +10954,12 @@
     },
     "roles": [
       {
-        "id": "nordvpn-design-engineer",
+        "id": "nord-security-design-engineer",
         "title": "Design Engineer",
-        "org": "NordVPN",
-        "orgUrl": "https://nordvpn.com",
+        "org": "Nord Security",
+        "orgUrl": "https://nordsecurity.com",
         "logo": {
-          "src": "/media/career/logo.44cbbf17.webp",
+          "src": "/media/career/logo.62b43618.webp",
           "width": 200,
           "height": 200
         },
