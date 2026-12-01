@@ -1,10 +1,46 @@
 {
   "schemaVersion": 1,
   "dataVersion": {
-    "commit": "8ea88e6a8e647036451fefae4a7fd63317073332",
+    "commit": "1934df492290c8fb4968f2f1bb1a7f696841ca1b",
     "date": "2026-12-01"
   },
   "places": [
+    {
+      "slug": "aau-klagenfurt",
+      "name": "Alpen-Adria-Universität Klagenfurt",
+      "coordinates": {
+        "lat": 46.617,
+        "lon": 14.265
+      },
+      "labelPriority": 52,
+      "viewRadiusKm": 0.5,
+      "group": "alpen-adria-universitat-klagenfurt-area",
+      "countryCode": "AT",
+      "body": [],
+      "images": [],
+      "related": [
+        {
+          "kind": "artwork",
+          "slug": "hand-drawn-vector-self-portrait"
+        },
+        {
+          "kind": "project",
+          "slug": "amaze-me"
+        },
+        {
+          "kind": "project",
+          "slug": "lidar"
+        },
+        {
+          "kind": "project",
+          "slug": "randomite"
+        },
+        {
+          "kind": "project",
+          "slug": "voxelife"
+        }
+      ]
+    },
     {
       "slug": "agadir",
       "name": "Agadir",
@@ -909,6 +945,58 @@
       "related": []
     },
     {
+      "slug": "enseeiht",
+      "name": "ENSEEIHT",
+      "coordinates": {
+        "lat": 43.602,
+        "lon": 1.471
+      },
+      "labelPriority": 56,
+      "viewRadiusKm": 0.5,
+      "group": "toulouse-area",
+      "countryCode": "FR",
+      "body": [],
+      "images": [],
+      "related": [
+        {
+          "kind": "project",
+          "slug": "ipvchat"
+        },
+        {
+          "kind": "project",
+          "slug": "clifford"
+        },
+        {
+          "kind": "article",
+          "slug": "virtual-reality-technologies"
+        },
+        {
+          "kind": "article",
+          "slug": "rendering-techniques-applied-to-caustics"
+        },
+        {
+          "kind": "project",
+          "slug": "terrain-interpolation"
+        },
+        {
+          "kind": "project",
+          "slug": "light-engine"
+        },
+        {
+          "kind": "project",
+          "slug": "epidemic-spreading-sim"
+        },
+        {
+          "kind": "project",
+          "slug": "linda"
+        },
+        {
+          "kind": "project",
+          "slug": "spinel"
+        }
+      ]
+    },
+    {
       "slug": "faculty-of-geodesy-and-cartography",
       "name": "Faculty of Geodesy and Cartography",
       "coordinates": {
@@ -1061,7 +1149,7 @@
         47.1345
       ],
       "viewRadiusKm": 9.8,
-      "group": "klagenfurt-area",
+      "group": "alpen-adria-universitat-klagenfurt-region",
       "countryCode": "AT",
       "body": [],
       "images": [],
@@ -1333,7 +1421,7 @@
         "lat": 46.6,
         "lon": 14.31
       },
-      "labelPriority": 65,
+      "labelPriority": 52,
       "bbox": [
         14.2102806,
         46.5743838,
@@ -1341,35 +1429,15 @@
         46.7087059
       ],
       "viewRadiusKm": 10.9,
-      "group": "klagenfurt-area",
+      "group": "alpen-adria-universitat-klagenfurt-area",
       "countryCode": "AT",
       "lived": true,
       "body": [],
       "images": [],
       "related": [
         {
-          "kind": "artwork",
-          "slug": "hand-drawn-vector-self-portrait"
-        },
-        {
-          "kind": "project",
-          "slug": "amaze-me"
-        },
-        {
-          "kind": "project",
-          "slug": "lidar"
-        },
-        {
-          "kind": "project",
-          "slug": "randomite"
-        },
-        {
           "kind": "project",
           "slug": "moneytor"
-        },
-        {
-          "kind": "project",
-          "slug": "voxelife"
         },
         {
           "kind": "poem",
@@ -1498,7 +1566,7 @@
         42.5012187
       ],
       "viewRadiusKm": 3.9,
-      "group": "toulouse-area",
+      "group": "toulouse-region",
       "countryCode": "FR",
       "body": [
         "Train station restaurant is closed on Wednesdays, so no lunch, hopefully we find something on the way 🤷"
@@ -2255,14 +2323,6 @@
         },
         {
           "kind": "project",
-          "slug": "kanop-auth"
-        },
-        {
-          "kind": "project",
-          "slug": "kanop-chat"
-        },
-        {
-          "kind": "project",
           "slug": "cron"
         },
         {
@@ -2284,10 +2344,6 @@
         {
           "kind": "project",
           "slug": "escape-ui"
-        },
-        {
-          "kind": "project",
-          "slug": "kanop-platform"
         },
         {
           "kind": "project",
@@ -3189,6 +3245,34 @@
       "related": []
     },
     {
+      "slug": "station-f",
+      "name": "Station F",
+      "coordinates": {
+        "lat": 48.834,
+        "lon": 2.37
+      },
+      "labelPriority": 47,
+      "viewRadiusKm": 0.5,
+      "group": "paris-area",
+      "countryCode": "FR",
+      "body": [],
+      "images": [],
+      "related": [
+        {
+          "kind": "project",
+          "slug": "kanop-auth"
+        },
+        {
+          "kind": "project",
+          "slug": "kanop-chat"
+        },
+        {
+          "kind": "project",
+          "slug": "kanop-platform"
+        }
+      ]
+    },
+    {
       "slug": "strait-of-gibraltar",
       "name": "Strait of Gibraltar",
       "coordinates": {
@@ -3432,32 +3516,8 @@
           "slug": "material-sticky-header"
         },
         {
-          "kind": "project",
-          "slug": "ipvchat"
-        },
-        {
           "kind": "artwork",
           "slug": "the-anomaly"
-        },
-        {
-          "kind": "project",
-          "slug": "clifford"
-        },
-        {
-          "kind": "article",
-          "slug": "virtual-reality-technologies"
-        },
-        {
-          "kind": "article",
-          "slug": "rendering-techniques-applied-to-caustics"
-        },
-        {
-          "kind": "project",
-          "slug": "terrain-interpolation"
-        },
-        {
-          "kind": "project",
-          "slug": "light-engine"
         },
         {
           "kind": "artwork",
@@ -3469,19 +3529,7 @@
         },
         {
           "kind": "project",
-          "slug": "epidemic-spreading-sim"
-        },
-        {
-          "kind": "project",
-          "slug": "linda"
-        },
-        {
-          "kind": "project",
           "slug": "slashboard"
-        },
-        {
-          "kind": "project",
-          "slug": "spinel"
         },
         {
           "kind": "artwork",
@@ -3834,6 +3882,30 @@
       "labelPriority": 70
     },
     {
+      "slug": "alpen-adria-universitat-klagenfurt-area",
+      "name": "Alpen-Adria-Universität Klagenfurt area",
+      "kind": "area",
+      "parent": "alpen-adria-universitat-klagenfurt-region",
+      "coordinates": {
+        "lat": 46.642,
+        "lon": 14.313
+      },
+      "viewRadiusKm": 12,
+      "labelPriority": 55
+    },
+    {
+      "slug": "alpen-adria-universitat-klagenfurt-region",
+      "name": "Alpen-Adria-Universität Klagenfurt region",
+      "kind": "area",
+      "parent": "austria",
+      "coordinates": {
+        "lat": 46.856,
+        "lon": 14.869
+      },
+      "viewRadiusKm": 65.4,
+      "labelPriority": 57
+    },
+    {
       "slug": "americas",
       "name": "Americas",
       "kind": "continent",
@@ -3898,7 +3970,7 @@
       "kind": "country",
       "parent": "central-europe",
       "coordinates": {
-        "lat": 47.462,
+        "lat": 47.461,
         "lon": 15.365
       },
       "viewRadiusKm": 145.2,
@@ -4042,10 +4114,10 @@
       "kind": "subregion",
       "parent": "europe",
       "coordinates": {
-        "lat": 49.524,
-        "lon": 17.529
+        "lat": 49.527,
+        "lon": 17.531
       },
-      "viewRadiusKm": 452,
+      "viewRadiusKm": 451.9,
       "labelPriority": 80
     },
     {
@@ -4137,10 +4209,10 @@
       "name": "Europe",
       "kind": "continent",
       "coordinates": {
-        "lat": 48.681,
-        "lon": 10.827
+        "lat": 48.674,
+        "lon": 10.812
       },
-      "viewRadiusKm": 2205.2,
+      "viewRadiusKm": 2206,
       "labelPriority": 90
     },
     {
@@ -4149,10 +4221,10 @@
       "kind": "country",
       "parent": "western-europe",
       "coordinates": {
-        "lat": 45.684,
-        "lon": 2.101
+        "lat": 45.687,
+        "lon": 2.098
       },
-      "viewRadiusKm": 397.8,
+      "viewRadiusKm": 397.7,
       "labelPriority": 70
     },
     {
@@ -4238,18 +4310,6 @@
       },
       "viewRadiusKm": 77.8,
       "labelPriority": 57
-    },
-    {
-      "slug": "klagenfurt-area",
-      "name": "Klagenfurt area",
-      "kind": "area",
-      "parent": "austria",
-      "coordinates": {
-        "lat": 46.856,
-        "lon": 14.869
-      },
-      "viewRadiusKm": 65.4,
-      "labelPriority": 55
     },
     {
       "slug": "la-paz-area",
@@ -4711,13 +4771,25 @@
       "slug": "toulouse-area",
       "name": "Toulouse area",
       "kind": "area",
+      "parent": "toulouse-region",
+      "coordinates": {
+        "lat": 43.605,
+        "lon": 1.445
+      },
+      "viewRadiusKm": 24,
+      "labelPriority": 55
+    },
+    {
+      "slug": "toulouse-region",
+      "name": "Toulouse region",
+      "kind": "area",
       "parent": "france",
       "coordinates": {
         "lat": 43.118,
         "lon": 1.632
       },
       "viewRadiusKm": 85.9,
-      "labelPriority": 55
+      "labelPriority": 57
     },
     {
       "slug": "united-states",
@@ -4761,10 +4833,10 @@
       "kind": "subregion",
       "parent": "europe",
       "coordinates": {
-        "lat": 46.059,
-        "lon": 5
+        "lat": 46.062,
+        "lon": 5.001
       },
-      "viewRadiusKm": 521.5,
+      "viewRadiusKm": 521.4,
       "labelPriority": 80
     }
   ],
@@ -5946,7 +6018,7 @@
         }
       ],
       "placeSlugs": [
-        "klagenfurt"
+        "aau-klagenfurt"
       ]
     },
     {
@@ -6140,7 +6212,7 @@
         }
       ],
       "placeSlugs": [
-        "toulouse"
+        "enseeiht"
       ]
     },
     {
@@ -6288,7 +6360,7 @@
         }
       ],
       "placeSlugs": [
-        "toulouse"
+        "enseeiht"
       ]
     },
     {
@@ -6479,7 +6551,7 @@
         }
       ],
       "placeSlugs": [
-        "toulouse"
+        "enseeiht"
       ]
     },
     {
@@ -6582,7 +6654,7 @@
         }
       ],
       "placeSlugs": [
-        "paris"
+        "station-f"
       ]
     },
     {
@@ -6637,7 +6709,7 @@
         }
       ],
       "placeSlugs": [
-        "paris"
+        "station-f"
       ]
     },
     {
@@ -6691,7 +6763,7 @@
         }
       ],
       "placeSlugs": [
-        "paris"
+        "station-f"
       ]
     },
     {
@@ -6772,7 +6844,7 @@
         }
       ],
       "placeSlugs": [
-        "klagenfurt"
+        "aau-klagenfurt"
       ]
     },
     {
@@ -6854,7 +6926,7 @@
         }
       ],
       "placeSlugs": [
-        "toulouse"
+        "enseeiht"
       ]
     },
     {
@@ -6909,7 +6981,7 @@
         }
       ],
       "placeSlugs": [
-        "toulouse"
+        "enseeiht"
       ]
     },
     {
@@ -7514,7 +7586,7 @@
         }
       ],
       "placeSlugs": [
-        "klagenfurt"
+        "aau-klagenfurt"
       ]
     },
     {
@@ -7760,7 +7832,7 @@
         }
       ],
       "placeSlugs": [
-        "toulouse"
+        "enseeiht"
       ]
     },
     {
@@ -7950,7 +8022,7 @@
         }
       ],
       "placeSlugs": [
-        "toulouse"
+        "enseeiht"
       ]
     },
     {
@@ -8022,7 +8094,7 @@
         }
       ],
       "placeSlugs": [
-        "klagenfurt"
+        "aau-klagenfurt"
       ]
     },
     {
@@ -8442,7 +8514,7 @@
         }
       ],
       "placeSlugs": [
-        "toulouse"
+        "enseeiht"
       ]
     },
     {
@@ -8611,7 +8683,7 @@
         }
       ],
       "placeSlugs": [
-        "toulouse"
+        "enseeiht"
       ]
     }
   ],
@@ -8963,7 +9035,7 @@
         }
       ],
       "placeSlugs": [
-        "klagenfurt"
+        "aau-klagenfurt"
       ]
     },
     {
