@@ -245,7 +245,7 @@ export function SearchPalette() {
           onClick={(e) => {
             if (e.target === dialogRef.current) hide();
           }}
-          className="pointer-events-auto m-0 mx-auto mt-[10dvh] w-[min(38rem,calc(100vw-2rem))] max-w-none bg-transparent p-0 text-foreground backdrop:bg-background/70 backdrop:backdrop-blur-sm"
+          className="pointer-events-auto m-0 mx-auto mt-[10dvh] w-[min(38rem,calc(100vw-2rem))] max-w-none overflow-visible bg-transparent p-0 text-foreground backdrop:bg-background/70 backdrop:backdrop-blur-sm"
         >
           <Frame padding="none" className="bg-surface">
             <h2 id={`${id}-title`} className="sr-only">
@@ -283,7 +283,7 @@ export function SearchPalette() {
                 <Icon name="close" size="control" />
               </button>
             </div>
-            <div className="max-h-[min(24rem,60dvh)] overflow-y-auto overscroll-contain">
+            <div className="relative max-h-[min(24rem,60dvh)] overflow-y-auto overscroll-contain">
               <ul ref={listRef} id={listId} role="listbox" aria-label="Results" className="m-0 list-none p-0">
                 {themeOn && (
                   <li role="presentation">
