@@ -80,6 +80,14 @@ bool patternLit(int pattern, ivec2 c) {
     // checker: every other cell, as a chessboard (the satellite ground's stipple, the look of the globe's picture)
     return ((c.x + c.y) & 1) == 0;
   }
+  if (pattern == 4) {
+    // most: three cells in four (the odd cell of every odd row is the one that is off): the nearest ring of the dissolve around a raised site
+    return !((c.x & 1) == 1 && (c.y & 1) == 1);
+  }
+  if (pattern == 5) {
+    // quarter: one cell in four, a square lattice: the ring after the chessboard
+    return (c.x & 1) == 0 && (c.y & 1) == 0;
+  }
   return true;
 }
 vec2 uvOfOut(vec2 outPx) { return outPx * uScale / vec2(uSrcSize); }
