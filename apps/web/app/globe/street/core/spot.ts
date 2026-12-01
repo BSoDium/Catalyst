@@ -111,3 +111,126 @@ export function clipLine(line: readonly (readonly number[])[], rect: readonly [n
   }
   return parts;
 }
+
+// ---- The raised buildings (the selected site's box lifts its buildings out of the ground) --------------------------------------------------------------------------
+//
+// A place with a small box (a campus, a station, a hall: a SITE) is framed from far enough that the map's own building classes are not drawn yet (the surfaces
+// from zoom 14.4, the outlines from 15.4, `style/lod.ts`): the box then sits on bare ground (owner, 2026-12-01, Alpen-Adria-Universität at 13.9, Station F at 14.6 with no outline).
+// So the buildings the tiles hold are drawn for the selected site from a floor zoom, whatever their own switch: full inside the box (surface and outline), and OUTSIDE it
+// dissolving into a dither with the distance, a few concentric rings of fewer and fewer lit cells (the patterns of `core/palette.ts`), so the box reads as raising its buildings
+// from the ground and the map does not get buildings everywhere, only around the selection. Nothing of this is drawn without a site selected, or far out.
+
+type RectLike = readonly [number, number, number, number];
+
+/** The rectangle `[west, south, east, north]` grown by `km` on every side (measured at its own latitude). */
+export function growRect(rect: RectLike, km: number): [number, number, number, number] {
+  const [w, s, e, n] = rect;
+  const dLat = km / 111.32;
+  const dLon = km / (111.32 * Math.max(0.05, Math.cos((((s + n) / 2) * Math.PI) / 180)));
+  return [w - dLon, s - dLat, e + dLon, n + dLat];
+}
+
+/** The width and height of a rectangle in km (at its own latitude). */
+export function rectSizeKm(rect: RectLike): { w: number; h: number } {
+  const [w, s, e, n] = rect;
+  return { w: (e - w) * 111.32 * Math.cos((((s + n) / 2) * Math.PI) / 180), h: (n - s) * 111.32 };
+}
+
+/** The longest side, in km, of a box that is still a SITE (a building, a campus): a bigger box is a district or a city, whose buildings are the map's own business. */
+export const SPOT_BUILDING_MAX_SIDE_KM = 1.6;
+/** Rings of the dissolve around the box: band 0 is the box itself, bands 1 to `SPOT_BUILDING_BANDS - 1` the rings, each one `spotBuildingStepKm` wide and sparser than the one inside. */
+export const SPOT_BUILDING_BANDS = 5;
+/** Width of one ring (km): a third of the box's shorter side, so the dissolve scales with the site, from 40 m to 250 m. */
+export function spotBuildingStepKm(rect: RectLike): number {
+  const { w, h } = rectSizeKm(rect);
+  return Math.min(0.25, Math.max(0.04, Math.min(w, h) * 0.3));
+}
+
+/** Whether a box is the box of a site (small enough for its buildings to be raised). */
+export function isSiteRect(rect: RectLike): boolean {
+  const { w, h } = rectSizeKm(rect);
+  return Math.max(w, h) <= SPOT_BUILDING_MAX_SIDE_KM;
+}
+
+/** A closed ring clipped to a rectangle (Sutherland-Hodgman against the four sides): the closed ring that remains, or null when fewer than three points do. */
+export function clipRing(ring: readonly (readonly number[])[], rect: RectLike): number[][] | null {
+  const [w, s, e, n] = rect;
+  let pts: number[][] = ring.map((p) => [p[0]!, p[1]!]);
+  if (pts.length > 1 && pts[0]![0] === pts[pts.length - 1]![0] && pts[0]![1] === pts[pts.length - 1]![1]) pts.pop();
+  const sides: { inside: (p: number[]) => boolean; cut: (a: number[], b: number[]) => number[] }[] = [
+    { inside: (p) => p[0]! >= w, cut: (a, b) => [w, a[1]! + ((b[1]! - a[1]!) * (w - a[0]!)) / (b[0]! - a[0]!)] },
+    { inside: (p) => p[0]! <= e, cut: (a, b) => [e, a[1]! + ((b[1]! - a[1]!) * (e - a[0]!)) / (b[0]! - a[0]!)] },
+    { inside: (p) => p[1]! >= s, cut: (a, b) => [a[0]! + ((b[0]! - a[0]!) * (s - a[1]!)) / (b[1]! - a[1]!), s] },
+    { inside: (p) => p[1]! <= n, cut: (a, b) => [a[0]! + ((b[0]! - a[0]!) * (n - a[1]!)) / (b[1]! - a[1]!), n] },
+  ];
+  for (const side of sides) {
+    if (pts.length === 0) return null;
+    const next: number[][] = [];
+    for (let i = 0; i < pts.length; i++) {
+      const cur = pts[i]!;
+      const prev = pts[(i + pts.length - 1) % pts.length]!;
+      const curIn = side.inside(cur);
+      const prevIn = side.inside(prev);
+      if (curIn) {
+        if (!prevIn) next.push(side.cut(prev, cur));
+        next.push(cur);
+      } else if (prevIn) next.push(side.cut(prev, cur));
+    }
+    pts = next;
+  }
+  if (pts.length < 3) return null;
+  return [...pts, pts[0]!];
+}
+
+/** A GeoJSON-like polygon feature: rings of `[lon, lat]`. */
+export interface BuildingGeometry {
+  type: string;
+  coordinates: unknown;
+}
+
+/** The polygons (each one a list of rings) of a Polygon or MultiPolygon geometry; anything else has none. */
+export function polygonsOf(g: BuildingGeometry): number[][][][] {
+  if (g.type === "Polygon") return [g.coordinates as number[][][]];
+  if (g.type === "MultiPolygon") return g.coordinates as number[][][][];
+  return [];
+}
+
+/**
+ * The buildings of the selected site as the features of the `spot-buildings` source: every polygon clipped to the box grown by 0 to `SPOT_BUILDING_BANDS - 1` rings, one
+ * feature per band it reaches, tagged `band`. The layers draw them from the outermost band in (each one opaque, a sparser pattern the further out), so a building that
+ * straddles the box is whole inside it and dissolving outside. At most `limit` polygons are taken (a dense centre at a low zoom): the ones nearest the box come first.
+ */
+export function bandedBuildings(geometries: readonly BuildingGeometry[], rect: RectLike, limit = 4000): { type: "Feature"; properties: { band: number }; geometry: { type: "Polygon"; coordinates: number[][][] } }[] {
+  const step = spotBuildingStepKm(rect);
+  const rects = Array.from({ length: SPOT_BUILDING_BANDS }, (_, k) => growRect(rect, k * step));
+  const outer = rects[SPOT_BUILDING_BANDS - 1]!;
+  const cx = (rect[0] + rect[2]) / 2;
+  const cy = (rect[1] + rect[3]) / 2;
+  const near: { rings: number[][][]; d: number }[] = [];
+  for (const g of geometries) {
+    for (const rings of polygonsOf(g)) {
+      const ring = rings[0];
+      if (!ring || ring.length < 4) continue;
+      let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+      for (const p of ring) {
+        if (p[0]! < x0) x0 = p[0]!;
+        if (p[0]! > x1) x1 = p[0]!;
+        if (p[1]! < y0) y0 = p[1]!;
+        if (p[1]! > y1) y1 = p[1]!;
+      }
+      if (x1 < outer[0] || x0 > outer[2] || y1 < outer[1] || y0 > outer[3]) continue;
+      near.push({ rings, d: Math.hypot((x0 + x1) / 2 - cx, (y0 + y1) / 2 - cy) });
+    }
+  }
+  near.sort((a, b) => a.d - b.d);
+  const out: { type: "Feature"; properties: { band: number }; geometry: { type: "Polygon"; coordinates: number[][][] } }[] = [];
+  for (const { rings } of near.slice(0, limit)) {
+    for (let band = SPOT_BUILDING_BANDS - 1; band >= 0; band--) {
+      const shell = clipRing(rings[0]!, rects[band]!);
+      if (!shell) continue;
+      const holes = rings.slice(1).map((r) => clipRing(r, rects[band]!)).filter((r): r is number[][] => r !== null);
+      out.push({ type: "Feature", properties: { band }, geometry: { type: "Polygon", coordinates: [shell, ...holes] } });
+    }
+  }
+  return out;
+}

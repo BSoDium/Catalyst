@@ -44,11 +44,11 @@ import { LayerSwitch, switchRules, type SwitchView } from "./style/layer-switch"
 import { TrailDotsLayer, dotLegs } from "../paths/trail-dots-layer";
 import { capReach, viewCap } from "./core/view-cap";
 import { fadeStraight, thinLegs, thinZoomOf, type ThinLeg } from "../paths/thin";
-import { DEFAULT_HANDOFF, PLACEHOLDER_LAYERS, PLACEHOLDER_REPLACES, PLACEHOLDER_OVERLAP_MS, PLACEHOLDER_SETTLE_MS, ROUTE_LAYER_IDS, applyCell, applyDashScale, applyKeptLegs, buildStreetStyle, placeholderWanted, dashStepOf, focusFilter, graticule, headFocusFilter, ROUTE_HEAD_FOCUS_ID, hasPlaceholder, routeLayerId, seaFrom, SPOT_SOURCE, spotQueries, type StyleTiles } from "./style/street-style";
+import { DEFAULT_HANDOFF, PLACEHOLDER_LAYERS, PLACEHOLDER_REPLACES, PLACEHOLDER_OVERLAP_MS, PLACEHOLDER_SETTLE_MS, ROUTE_LAYER_IDS, applyCell, applyDashScale, applyKeptLegs, buildStreetStyle, placeholderWanted, dashStepOf, focusFilter, graticule, headFocusFilter, ROUTE_HEAD_FOCUS_ID, hasPlaceholder, routeLayerId, seaFrom, SPOT_SOURCE, SPOT_BUILDING_SOURCE, spotBuildingLayer, spotBuildingRange, spotQueries, type StyleTiles } from "./style/street-style";
 import { onSchemeChange } from "../engine/scheme";
 import { waveGeometry, waveTotalMs } from "./core/wave";
 import { STREET_TUNING } from "./tuning";
-import { clipLine, placeRect, sameRect, spotFollow, spotRect, type CellRect } from "./core/spot";
+import { bandedBuildings, clipLine, isSiteRect, placeRect, sameRect, spotFollow, spotRect, type CellRect } from "./core/spot";
 import type { AnimateOptions, FlyOptions, RevealOptions, StreetDebug, StreetMap, StreetMapOptions, StreetView } from "./types";
 
 export class StreetUnavailableError extends Error {
@@ -660,10 +660,36 @@ export function createStreetMap(container: HTMLElement, opts: StreetMapOptions):
     spotRoadsSig = sig;
     src.setData({ type: "FeatureCollection", features });
   };
+  // The buildings of the selected SITE (a place with a small box), raised out of the ground whatever the zoom of the building classes (style/street-style.ts `SPOT_BUILDING_FLOOR`): the tiles'
+  // building polygons, from the source that loads the tiles one level deeper, cut into the dissolve's bands (core/spot.ts `bandedBuildings`) and handed to the `spot-buildings` source. Nothing is
+  // read without a selected site, or once the map's own building classes are on, or too far out.
+  let spotBuildingsSig = "";
+  const refreshSpotBuildings = () => {
+    const src = map.getSource(SPOT_BUILDING_SOURCE) as { setData?(d: unknown): void } | undefined;
+    if (!src?.setData) return;
+    const place = placeBySlug(selected ?? null);
+    const rect = place ? placeRect(place) : null;
+    const site = !!rect && isSiteRect(rect);
+    const z = map.getZoom();
+    const { from } = spotBuildingRange("fill");
+    const { to } = spotBuildingRange("outline");
+    const features: unknown[] = [];
+    if (rect && site && z >= from && z < to && map.getSource("tiles")) {
+      const schema = (manager.status.source ? descriptors[manager.status.source]?.schema : undefined) ?? "openmaptiles";
+      const found = map.querySourceFeatures("tiles", { sourceLayer: spotBuildingLayer(schema) });
+      features.push(...bandedBuildings(found.map((f) => f.geometry as { type: string; coordinates: unknown }), rect));
+    }
+    const sig = `${selected ?? ""}|${features.length}|${features.reduce<number>((n, f) => n + (f as { geometry: { coordinates: number[][][] } }).geometry.coordinates[0]!.length, 0)}`;
+    if (sig === spotBuildingsSig) return;
+    spotBuildingsSig = sig;
+    src.setData({ type: "FeatureCollection", features });
+  };
   const syncSpotRoads = () => {
     window.clearTimeout(spotRoadsTimer);
     spotRoadsTimer = window.setTimeout(() => {
-      if (!disposed) refreshSpotRoads();
+      if (disposed) return;
+      refreshSpotRoads();
+      refreshSpotBuildings();
     }, 120);
   };
   let spotSlug: string | null = null;
@@ -816,6 +842,7 @@ export function createStreetMap(container: HTMLElement, opts: StreetMapOptions):
   };
   onMap("style.load", () => {
     spotRoadsSig = "";
+    spotBuildingsSig = "";
     syncSpotRoads();
     thinSig = "";
   });

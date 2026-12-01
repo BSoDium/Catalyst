@@ -27,6 +27,7 @@ import { roleLevel, routeColor, trailLevel, type Role } from "../core/palette";
 import { PALETTE_COUNT, SPARK, TRAIL_BANDS } from "../../paths/trail";
 import { ERASE, fillColor, lineColor, type Pattern } from "../core/palette";
 import { FILL_LOD, LOD, toneLevel, type LodKey } from "./lod";
+import { SPOT_BUILDING_BANDS } from "../core/spot";
 
 export type { Schema };
 
@@ -157,6 +158,27 @@ export function spotQueries(schema: Schema): { lod: LodKey; layer: string; filte
   }
   return out;
 }
+
+/**
+ * The buildings raised by a selected site's box (`core/spot.ts`): drawn for the selected site from `SPOT_BUILDING_FLOOR`, whatever the zoom of the building classes (surfaces 14.4, outlines 15.4), and
+ * only for it. The tiles' building polygons are read from the map's own tile source (the tiles hold buildings from z13, OpenMapTiles and Protomaps alike, and MapLibre draws the tiles of zoom
+ * floor(map zoom): so the floor is 13, and a city overview, a continent, the globe have none), cut into the dissolve's bands in JS and drawn from the `SPOT_BUILDING_SOURCE` source: the bands' surfaces
+ * from the outermost in, each one opaque with a denser dither pattern than the one outside it, and the outlines inside the box only. They sit UNDER the map's own building surface (which is opaque
+ * too, so where it is on it hides them) and under its outline.
+ */
+export const SPOT_BUILDING_FLOOR = 13;
+export const SPOT_BUILDING_SOURCE = "spot-buildings";
+/** The dither pattern of each band, from the box (0) outwards: the density falls 1, 3/4, 1/2, 1/4, 1/8 (`PATTERN` in core/palette.ts). */
+export const SPOT_BUILDING_PATTERNS = ["flat", "most", "checker", "quarter", "green"] as const satisfies readonly Pattern[];
+/** A little past the zoom the map's own class switches on (its hysteresis band): the two overlap rather than leave a gap, and the own class, drawn over, wins. */
+const SPOT_BUILDING_TOP_SLACK = 0.1;
+/** Zoom range (`maxzoom` exclusive) of the raised surfaces and of the raised outlines. */
+export const spotBuildingRange = (what: "fill" | "outline"): { from: number; to: number } => ({
+  from: SPOT_BUILDING_FLOOR,
+  to: (what === "fill" ? FILL_LOD.building.on : LOD.buildingOutline.on) + SPOT_BUILDING_TOP_SLACK,
+});
+/** The tiles' building layer of a schema. */
+export const spotBuildingLayer = (schema: Schema): string => (schema === "protomaps" ? "buildings" : "building");
 
 export interface Spec {
   id: string;
@@ -654,7 +676,30 @@ export function buildStreetStyle(o: StreetStyleOptions): StyleSpecification {
       spotCopies.set(spec.id, { ...rest, id: spec.id + SPOT_SUFFIX, source: SPOT_SOURCE, minzoom: from, maxzoom: to, filter: ["==", ["get", "cls"], road.lod] } as unknown as LayerSpecification);
     }
   }
-  const lines = tileLayers.filter((l) => lineIds.has(l.id) && l.id !== "water-edge").flatMap((l) => (spotCopies.has(l.id) ? [spotCopies.get(l.id)!, l] : [l]));
+  // The raised buildings of a selected site: the bands' surfaces from the outermost in (under the map's own building surface), the keep layer, and the outline inside the box.
+  const raisedFills: LayerSpecification[] = [];
+  let raisedOutline: LayerSpecification | null = null;
+  if (!noTiles && o.tiles) {
+    const look = FILL_LOD.building;
+    const fillRange = spotBuildingRange("fill");
+    for (let band = SPOT_BUILDING_BANDS - 1; band >= 0; band--) {
+      raisedFills.push({
+        id: `spot-building-fill-${band}`, type: "fill", source: SPOT_BUILDING_SOURCE, minzoom: fillRange.from, maxzoom: fillRange.to,
+        filter: ["==", ["get", "band"], band],
+        paint: { "fill-color": fillColor(toneLevel(look), SPOT_BUILDING_PATTERNS[band]!), "fill-opacity": 1, "fill-antialias": false },
+      } as unknown as LayerSpecification);
+    }
+    const outlineSpec = SPECS.find((x) => x.id === "building-outline");
+    const own = outlineSpec ? build(outlineSpec, o.schema, handoff, cell, undefined) : null;
+    if (own) {
+      const range = spotBuildingRange("outline");
+      const { filter: _f, "source-layer": _l, ...rest } = own as unknown as Record<string, unknown>;
+      raisedOutline = { ...rest, id: "spot-building-outline", source: SPOT_BUILDING_SOURCE, minzoom: range.from, maxzoom: range.to, filter: ["==", ["get", "band"], 0] } as unknown as LayerSpecification;
+    }
+  }
+  const lines = tileLayers
+    .filter((l) => lineIds.has(l.id) && l.id !== "water-edge")
+    .flatMap((l) => (spotCopies.has(l.id) ? [spotCopies.get(l.id)!, l] : l.id === "building-outline" && raisedOutline ? [raisedOutline, l] : [l]));
   // The map's own loudest tone (coastlines, borders) stays below the box at rest (`peak`) and the ink, which is kept for markers and labels (the routes have their own colours).
   const coastInk = lineColor(roleLevel("coast"));
   // World-scale coastline (110m) up to the hand-over zoom, then the tile geometry: one solid coast-tone line on both sides. (A
@@ -719,6 +764,7 @@ export function buildStreetStyle(o: StreetStyleOptions): StyleSpecification {
     heads: { type: "geojson", data: (o.heads ?? { type: "FeatureCollection", features: [] }) as never },
   };
   if (!noTiles) sources[SPOT_SOURCE] = { type: "geojson", data: { type: "FeatureCollection", features: [] } as never };
+  if (!noTiles) sources[SPOT_BUILDING_SOURCE] = { type: "geojson", data: { type: "FeatureCollection", features: [] } as never };
   if (o.satellite) {
     sources.satellite = { type: "raster", tiles: o.satellite, tileSize: SATELLITE_TILE_SIZE, maxzoom: SATELLITE_MAXZOOM } as never;
   }
@@ -742,7 +788,7 @@ export function buildStreetStyle(o: StreetStyleOptions): StyleSpecification {
       ...(o.satellite
         ? [{ id: SATELLITE_LAYER, type: "raster", source: "satellite", paint: { "raster-resampling": "nearest", "raster-fade-duration": 0, "raster-opacity": 1 } } as LayerSpecification]
         : []),
-      ...fills,
+      ...fills.flatMap((l) => (l.id === "building-fill" ? [...raisedFills, l] : [l])),
       ...seaEdge,
       ...seaMask,
       grid,

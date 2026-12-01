@@ -8,7 +8,7 @@ import { zoomCorrection } from "../core/registration";
 import { FILL_LOD, LOD, levelAt, toneLevel, visibleAt, type LodKey } from "./lod";
 import { LayerSwitch, ZOOM_BAND, switchRules } from "./layer-switch";
 import { decodePattern, levelOfPaint } from "./probe";
-import { DEFAULT_HANDOFF, MAJOR_WIDE_FROM, ROUTE_LAYER_IDS, SPECS, SPOT_ROADS, SPOT_SOURCE, SPOT_SUFFIX, WORLD_PLACEHOLDER_BELOW, hasPlaceholder, artWidthStopsOf, buildStreetStyle, linePaint, seaFrom, spotQueries, spotZoomRange, type Schema } from "./street-style";
+import { DEFAULT_HANDOFF, MAJOR_WIDE_FROM, ROUTE_LAYER_IDS, SPECS, SPOT_BUILDING_FLOOR, SPOT_BUILDING_PATTERNS, SPOT_BUILDING_SOURCE, SPOT_ROADS, SPOT_SOURCE, SPOT_SUFFIX, WORLD_PLACEHOLDER_BELOW, hasPlaceholder, artWidthStopsOf, buildStreetStyle, linePaint, seaFrom, spotBuildingLayer, spotBuildingRange, spotQueries, spotZoomRange, type Schema } from "./street-style";
 
 const KEYS = Object.keys(LOD) as LodKey[];
 const LEVEL_COUNTS = [3, 4, 6, 8, 10, 12];
@@ -125,7 +125,7 @@ describe("style wiring of the LOD", () => {
       const st = buildStreetStyle({ schema, tiles: TILES, coastlines: empty, borders: empty, graticule: empty, routes: empty, visible: new Set() }).layers as unknown as L[];
       const hidden = st.filter((l) => l.layout?.visibility === "none").map((l) => l.id);
       const switchedIds = new Set([...SPECS.filter((s) => s.lod || s.fade).map((s) => s.id), "graticule"]);
-      for (const id of hidden) expect(switchedIds.has(id) || /^world-/.test(id), `${schema} ${id} must not be hidden by the switch`).toBe(true);
+      for (const id of hidden) expect(switchedIds.has(id) || /^world-/.test(id) || id === `${schema} ${id} must not be hidden by the switch`).toBe(true);
       for (const id of ["water-edge", "boundary-country", "road-major-fill", "road-medium-fill", "routes-faint-p0", "routes-focus", "routes-faint-rail", "background"]) expect(hidden.includes(id), `${schema} ${id}`).toBe(false);
       for (const id of switchedIds) expect(hidden.includes(id), `${schema} ${id}`).toBe(true);
     }
@@ -485,3 +485,69 @@ describe("earlier detail (owner: a country fills the screen before the region li
 });
 
 const toMapZoomAtCut = (lat: number) => HANDOVER.cutBackZoom + zoomCorrection(lat);
+
+describe("the buildings a selected site raises (core/spot.ts bandedBuildings)", () => {
+  type LB = L & { source?: string; "source-layer"?: string; filter?: unknown };
+  const layers = (schema: Schema) => make(schema).layers as unknown as LB[];
+
+  it("are drawn from a floor well under the building classes, and hand over to them: the surfaces to 14.4, the outlines to 15.4, a hair of overlap", () => {
+    const fill = spotBuildingRange("fill");
+    const outline = spotBuildingRange("outline");
+    expect(fill.from).toBe(SPOT_BUILDING_FLOOR);
+    expect(SPOT_BUILDING_FLOOR).toBeGreaterThanOrEqual(13); // the tiles hold buildings from z13 and MapLibre draws the tiles of zoom floor(zoom): lower is nothing to draw
+    expect(SPOT_BUILDING_FLOOR).toBeLessThan(LOD.buildingOutline.on - 1); // and a city overview, a continent, the globe have none
+    expect(fill.to).toBeGreaterThanOrEqual(FILL_LOD.building.on);
+    expect(fill.to).toBeLessThan(FILL_LOD.building.on + 0.2);
+    expect(outline.to).toBeGreaterThanOrEqual(LOD.buildingOutline.on);
+    expect(outline.to).toBeLessThan(LOD.buildingOutline.on + 0.2);
+  });
+
+  it("have a layer per band, the outermost first, sparser the further out, all UNDER the map's own building surface; the outline only inside the box, under the map's own outline", () => {
+    for (const schema of ["protomaps", "openmaptiles"] as const) {
+      const ls = layers(schema);
+      const ids = ls.map((l) => l.id);
+      const bands = ids.filter((id) => id.startsWith("spot-building-fill-"));
+      expect(bands, schema).toEqual(["spot-building-fill-4", "spot-building-fill-3", "spot-building-fill-2", "spot-building-fill-1", "spot-building-fill-0"]);
+      for (const id of bands) expect(ids.indexOf(id), `${schema} ${id}`).toBeLessThan(ids.indexOf("building-fill"));
+      expect(ids.indexOf("spot-building-outline"), schema).toBeLessThan(ids.indexOf("building-outline"));
+      const patternOf = (id: string) => decodePattern(ls.find((l) => l.id === id)!.paint["fill-color"] as string);
+      expect(bands.map((id) => patternOf(id)), schema).toEqual([4, 3, 2, 1, 0].map((band) => PATTERN[SPOT_BUILDING_PATTERNS[band]!]));
+      expect(ls.find((l) => l.id === "spot-building-outline")!.filter, schema).toEqual(["==", ["get", "band"], 0]);
+      for (const id of [...bands, "spot-building-outline"]) {
+        const l = ls.find((x) => x.id === id)!;
+        expect(l.source, id).toBe(SPOT_BUILDING_SOURCE);
+        expect(l.minzoom, id).toBe(SPOT_BUILDING_FLOOR);
+      }
+    }
+  });
+
+  it("reads the buildings from the map's own tile source: no source of its own, no hidden layer", () => {
+    for (const schema of ["protomaps", "openmaptiles"] as const) {
+      const style = make(schema);
+      expect(Object.keys(style.sources).filter((k) => (style.sources[k] as { type: string }).type === "vector"), schema).toEqual(["tiles"]);
+      expect(Object.keys(style.sources), schema).toContain(SPOT_BUILDING_SOURCE);
+      expect((style.sources[SPOT_BUILDING_SOURCE] as { type: string }).type, schema).toBe("geojson");
+      expect(spotBuildingLayer(schema)).toBe(schema === "protomaps" ? "buildings" : "building");
+      expect(SPECS.find((x) => x.id === "building-fill")![schema === "protomaps" ? "pm" : "omt"]!.layer).toBe(spotBuildingLayer(schema));
+    }
+  });
+
+  it("have a dither that thins out ring by ring: the lit share of every pattern is lower than the one inside it", () => {
+    const share = (name: (typeof SPOT_BUILDING_PATTERNS)[number]) => {
+      const lit = (x: number, y: number): boolean => {
+        switch (PATTERN[name]) {
+          case PATTERN.flat: return true;
+          case PATTERN.most: return !((x & 1) === 1 && (y & 1) === 1);
+          case PATTERN.checker: return ((x + y) & 1) === 0;
+          case PATTERN.quarter: return (x & 1) === 0 && (y & 1) === 0;
+          default: return (x & 3) === 0 && (y & 3) === 0 ? true : (x & 3) === 2 && (y & 3) === 2;
+        }
+      };
+      let n = 0;
+      for (let y = 0; y < 8; y++) for (let x = 0; x < 8; x++) if (lit(x, y)) n++;
+      return n / 64;
+    };
+    const shares = SPOT_BUILDING_PATTERNS.map(share);
+    expect(shares).toEqual([1, 0.75, 0.5, 0.25, 0.125]);
+  });
+});

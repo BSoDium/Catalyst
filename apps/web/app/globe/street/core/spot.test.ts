@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { clipLine, placeRect, sameRect, spotFollow, spotLevel, spotRect } from "./spot";
+import { bandedBuildings, clipLine, clipRing, growRect, isSiteRect, placeRect, rectSizeKm, sameRect, spotFollow, spotLevel, spotRect } from "./spot";
 
 const GREYS = 12;
 const tune = { lift: 1, liftLow: 0.05, dim: 0.45, fill: 0.12 };
@@ -103,5 +103,47 @@ describe("clipLine", () => {
   it("splits a line that leaves and comes back, and drops one that is outside", () => {
     expect(clipLine([[2, 2], [12, 2], [12, 8], [2, 8]], rect)).toEqual([[[2, 2], [10, 2]], [[10, 8], [2, 8]]]);
     expect(clipLine([[20, 20], [30, 25]], rect)).toEqual([]);
+  });
+});
+
+describe("the raised buildings of a selected site", () => {
+  const box: [number, number, number, number] = [14.26, 46.615, 14.268, 46.618];
+  const square = (x: number, y: number, s: number) => [[x, y], [x + s, y], [x + s, y + s], [x, y + s], [x, y]];
+
+  it("grows a box by km on every side, and tells a site from a district", () => {
+    const g = growRect(box, 1);
+    expect(g[0]).toBeLessThan(box[0]);
+    expect(g[3]).toBeGreaterThan(box[3]);
+    expect(rectSizeKm(box).h).toBeCloseTo(0.334, 2);
+    expect(isSiteRect(box)).toBe(true);
+    expect(isSiteRect([14.2, 46.55, 14.4, 46.7])).toBe(false);
+  });
+
+  it("clips a ring to a rectangle: whole inside, cut across an edge, gone outside", () => {
+    const rect: [number, number, number, number] = [0, 0, 10, 10];
+    expect(clipRing(square(2, 2, 3), rect)).toHaveLength(5);
+    const cut = clipRing(square(8, 2, 5), rect)!;
+    expect(Math.max(...cut.map((p) => p[0]!))).toBe(10);
+    expect(cut[0]).toEqual(cut[cut.length - 1]);
+    expect(clipRing(square(20, 20, 3), rect)).toBeNull();
+  });
+
+  it("gives a building one feature per band it reaches, the inside band only for a building in the box", () => {
+    const inside = { type: "Polygon", coordinates: [square(14.263, 46.616, 0.0004)] };
+    const beside = { type: "Polygon", coordinates: [square(14.2685, 46.616, 0.0004)] };
+    const far = { type: "Polygon", coordinates: [square(14.4, 46.7, 0.0004)] };
+    const bands = (g: { type: string; coordinates: unknown }) => bandedBuildings([g], box).map((f) => f.properties.band).sort();
+    expect(bands(inside)).toEqual([0, 1, 2, 3, 4]);
+    expect(bands(beside)).toEqual([1, 2, 3, 4]);
+    expect(bands(far)).toEqual([]);
+  });
+
+  it("keeps the holes of a courtyard and the buildings nearest the box when it has to cut", () => {
+    const hole = square(14.2631, 46.6162, 0.0001);
+    const ring = square(14.263, 46.616, 0.0004);
+    const withHole = bandedBuildings([{ type: "Polygon", coordinates: [ring, hole] }], box).find((f) => f.properties.band === 0)!;
+    expect(withHole.geometry.coordinates).toHaveLength(2);
+    const many = Array.from({ length: 10 }, (_, i) => ({ type: "Polygon", coordinates: [square(14.26 + i * 0.0008, 46.616, 0.0003)] }));
+    expect(bandedBuildings(many, box, 3).filter((f) => f.properties.band === 0)).toHaveLength(3);
   });
 });
