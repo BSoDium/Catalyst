@@ -51,8 +51,10 @@ export const lineColor = (level: number): string => `rgb(255,${byte(level / LEVE
  *   green   parks, woods, grass: a sparse regular lattice of single dots, a dot every 4 cells, alternate rows offset by 2
  *   water   sea, lakes, rivers: short horizontal dashes in rows 4 cells apart, alternate rows offset by half a period
  *   checker every other cell, in a checkerboard (the satellite ground: the globe's own stipple, `core/satellite.ts`)
+ *   most    three cells in four (all but the odd cell of every odd row): the first ring of the dissolve around a selected site's raised buildings (`core/spot.ts`)
+ *   quarter one cell in four, a square lattice: the third ring of that dissolve (the second is `checker`, the last `green`)
  */
-export const PATTERN = { flat: 0, green: 1, water: 2, checker: 3 } as const;
+export const PATTERN = { flat: 0, green: 1, water: 2, checker: 3, most: 4, quarter: 5 } as const;
 export type Pattern = keyof typeof PATTERN;
 
 /** MapLibre colour of an opaque fill at a level, with the pattern that selects which of its cells are lit. */
