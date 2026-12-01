@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "dataVersion": {
-    "commit": "5d612aa7596d36be6981c142c5d0d397eecf0b58",
-    "date": "2026-11-30"
+    "commit": "8ea88e6a8e647036451fefae4a7fd63317073332",
+    "date": "2026-12-01"
   },
   "places": [
     {
@@ -10959,7 +10959,7 @@
         "org": "Nord Security",
         "orgUrl": "https://nordsecurity.com",
         "logo": {
-          "src": "/media/career/logo.62b43618.webp",
+          "src": "/media/career/logo.bbaade47.webp",
           "width": 200,
           "height": 200
         },
