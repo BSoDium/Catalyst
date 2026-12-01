@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "dataVersion": {
-    "commit": "1934df492290c8fb4968f2f1bb1a7f696841ca1b",
+    "commit": "deee085035bb4642512627047028dab68c0c894c",
     "date": "2026-12-01"
   },
   "places": [
@@ -9,10 +9,16 @@
       "slug": "aau-klagenfurt",
       "name": "Alpen-Adria-Universität Klagenfurt",
       "coordinates": {
-        "lat": 46.617,
+        "lat": 46.616,
         "lon": 14.265
       },
       "labelPriority": 52,
+      "bbox": [
+        14.26245,
+        46.61499,
+        14.26782,
+        46.61779
+      ],
       "viewRadiusKm": 0.5,
       "group": "alpen-adria-universitat-klagenfurt-area",
       "countryCode": "AT",
@@ -949,9 +955,15 @@
       "name": "ENSEEIHT",
       "coordinates": {
         "lat": 43.602,
-        "lon": 1.471
+        "lon": 1.455
       },
       "labelPriority": 56,
+      "bbox": [
+        1.45424,
+        43.60167,
+        1.45648,
+        43.60271
+      ],
       "viewRadiusKm": 0.5,
       "group": "toulouse-area",
       "countryCode": "FR",
@@ -3248,10 +3260,16 @@
       "slug": "station-f",
       "name": "Station F",
       "coordinates": {
-        "lat": 48.834,
-        "lon": 2.37
+        "lat": 48.833,
+        "lon": 2.372
       },
       "labelPriority": 47,
+      "bbox": [
+        2.37013,
+        48.83179,
+        2.37353,
+        48.83482
+      ],
       "viewRadiusKm": 0.5,
       "group": "paris-area",
       "countryCode": "FR",
