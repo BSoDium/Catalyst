@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "dataVersion": {
-    "commit": "ddc6a06e12528e4b2a44f039f499fcf9d0bb93ed",
-    "date": "2026-12-01"
+    "commit": "edc0926aac45b4bf568d32f77bd1ce5354bd047f",
+    "date": "2026-12-02"
   },
   "places": [
     {
@@ -22,9 +22,9 @@
       "viewRadiusKm": 0.5,
       "group": "alpen-adria-universitat-klagenfurt-area",
       "countryCode": "AT",
-      "summary": "The Austrian university where I studied computer graphics and vision.",
+      "summary": "The university of Klagenfurt, in Austria.",
       "body": [
-        "The Alpen-Adria-Universität Klagenfurt is where I did my MSc in computer graphics and vision, in 2022 and 2023.",
+        "I did my MSc in computer graphics and vision here, in 2022 and 2023.",
         "The software I wrote during my time in Klagenfurt is linked here."
       ],
       "images": [],
@@ -917,9 +917,9 @@
       "viewRadiusKm": 0.5,
       "group": "toulouse-area",
       "countryCode": "FR",
-      "summary": "The Toulouse engineering school where I studied computer science and applied mathematics.",
+      "summary": "The engineering school of INP Toulouse.",
       "body": [
-        "ENSEEIHT is the engineering school of INP Toulouse, where I studied computer science and applied mathematics from 2020 to 2023.",
+        "I studied computer science and applied mathematics here from 2020 to 2023.",
         "My school projects and the two papers I wrote during those years are linked here."
       ],
       "images": [],
@@ -1382,9 +1382,9 @@
       "group": "alpen-adria-universitat-klagenfurt-area",
       "countryCode": "AT",
       "lived": true,
-      "summary": "Where I lived during my MSc year in Austria.",
+      "summary": "A city in southern Austria.",
       "body": [
-        "I lived in Klagenfurt during my MSc year at the Alpen-Adria-Universität, in 2022 and 2023.",
+        "I lived here during my MSc year at the Alpen-Adria-Universität, in 2022 and 2023.",
         "The university has a place of its own, AAU Klagenfurt; the work made here outside of it is linked on this page."
       ],
       "images": [],
@@ -3120,9 +3120,9 @@
       "viewRadiusKm": 0.5,
       "group": "paris-area",
       "countryCode": "FR",
-      "summary": "The startup campus in Paris where Kanop's software was built.",
+      "summary": "A startup campus in Paris.",
       "body": [
-        "Station F is a startup campus in Paris's 13th arrondissement, housed in the former Halle Freyssinet railway hall.",
+        "It is housed in the former Halle Freyssinet railway hall, in Paris's 13th arrondissement.",
         "The Kanop Nature-Based Investment Platform (2022 to 2023), Kanop Auth and Kanop Chat (2025 to 2026) were built here."
       ],
       "images": [],
@@ -3360,10 +3360,10 @@
       "group": "toulouse-area",
       "countryCode": "FR",
       "lived": true,
-      "summary": "Where I studied engineering and where much of my early work was made.",
+      "summary": "A university city in southern France.",
       "body": [
-        "Toulouse is where I did my engineering degree at ENSEEIHT, from 2020 to 2023.",
-        "It is also where most of my early software, writing and artwork was made; they are linked here."
+        "I did my engineering degree at ENSEEIHT here, from 2020 to 2023.",
+        "Most of my early software, writing and artwork was made here; they are linked on this page."
       ],
       "images": [],
       "related": [
@@ -3608,7 +3608,7 @@
       "countryCode": "PL",
       "lived": true,
       "living": true,
-      "summary": "Where I live, and where I work as a Design Engineer at Nord Security.",
+      "summary": "The capital of Poland.",
       "body": [
         "Warsaw is where I live. I joined the Aurora design-system team at Nord Security here in November 2026."
       ],
