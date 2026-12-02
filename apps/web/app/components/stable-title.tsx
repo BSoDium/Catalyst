@@ -9,7 +9,7 @@ import { cn } from "~/lib/utils";
  * The breaks are worked out ONCE, on an invisible copy at the heaviest weight (the widest, so a line that fits there fits at every weight), then the visible copy is set line by line, on those breaks,
  * and cannot wrap again. Until it is measured (the server's page, the first frame) the title is plain text, wrapping as it always did. `maxLines`: the lines past it are left out, the last one ending in an ellipsis.
  */
-export function StableTitle({ text, className, maxLines, style, ...rest }: { text: string; className?: string; maxLines?: number; style?: CSSProperties } & Record<`data-${string}`, string | undefined>) {
+export function StableTitle({ text, className, maxLines, style, crossfade = false, ...rest }: { text: string; className?: string; maxLines?: number; style?: CSSProperties; /** Draw the lines twice, a thin copy and a heavy one (`data-weight`), for a stylesheet to crossfade by opacity: a weight that moves is a text laid out again at every value. */ crossfade?: boolean } & Record<`data-${string}`, string | undefined>) {
   const ghost = useRef<HTMLSpanElement>(null);
   const [lines, setLines] = useState<string[] | null>(null);
   useLayoutEffect(() => {
@@ -49,13 +49,15 @@ export function StableTitle({ text, className, maxLines, style, ...rest }: { tex
       {lines ? (
         <>
         <span className="sr-only">{text}</span>
-        <span aria-hidden="true" className="absolute inset-0 block overflow-hidden whitespace-pre">
-          {shown!.map((l, i) => (
-            <span key={i} className={cn("block", maxLines && i === maxLines - 1 && lines.length > maxLines ? "truncate" : "")}>
-              {l}
-            </span>
-          ))}
-        </span>
+        {(crossfade ? (["thin", "heavy"] as const) : ([undefined] as const)).map((weight) => (
+          <span key={weight ?? "one"} aria-hidden="true" data-weight={weight} className="absolute inset-0 block overflow-hidden whitespace-pre">
+            {shown!.map((l, i) => (
+              <span key={i} className={cn("block", maxLines && i === maxLines - 1 && lines.length > maxLines ? "truncate" : "")}>
+                {l}
+              </span>
+            ))}
+          </span>
+        ))}
         </>
       ) : (
         <span className="block">{text}</span>

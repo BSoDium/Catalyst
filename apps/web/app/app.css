@@ -9364,33 +9364,62 @@ body:has(.landing-hero[data-hero="rest"]) .map-credits {
   }
 }
 
-/* The trip cards' carousel (components/trip-rail.tsx), the photographs' logic: `--g`, 1 for the card on the snap point and 0 a card's step away from it. The title goes from the thinnest weight of the variable face to the heaviest and from a faint ink to
-   the full one, with the letter spacing making up for the weight so that the line is as wide at every weight; the figures, the dates, the stops and the link fade in as the card comes in (a card with no `--g`, one alone or before the script, is at full strength). */
+/* The trip cards' carousel (components/trip-rail.tsx), the photographs' logic: `--g`, 1 for the card on the snap point and 0 a card's step away from it. The title and the word go from the thinnest weight of the variable face to the heaviest and from a faint ink to
+   the full one; the figures, the dates, the stops and the link fade in as the card comes in (a card with no `--g`, one alone or before the script, is at full strength).
+   The weight is TWO COPIES of the type, a thin and a heavy one (`data-weight`, StableTitle and TripPoster with `crossfade`), whose opacities trade with `--g`: a weight that moves is a text laid out and drawn again at every value, three of the eight
+   milliseconds of a swipe frame on a laptop; an opacity is not. The letter spacing of the title makes up for the weight, so both copies are as wide as each other. */
+@property --edge {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 1;
+}
+@property --lb {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 1;
+}
 .trip-slide {
   border-left-color: color-mix(in srgb, var(--border) calc(var(--edge, 1) * var(--lb, 1) * 100%), transparent);
 }
 .trip-slide [data-slot="trip-title"] {
-  font-weight: calc(200 + 600 * var(--gw, 1));
-  letter-spacing: calc(-0.02em + 0.041em * (1 - var(--gw, 1)));
   opacity: calc(0.3 + 0.7 * var(--g, 1));
+}
+.trip-slide [data-slot="trip-title"] [data-weight] {
+  will-change: opacity;
+}
+.trip-slide [data-slot="trip-title"] [data-weight="thin"] {
+  font-weight: 200;
+  letter-spacing: 0.021em;
+  opacity: calc(1 - var(--g, 1));
+}
+.trip-slide [data-slot="trip-title"] [data-weight="heavy"] {
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  opacity: var(--g, 1);
 }
 [data-slot="trip-word"],
 [data-slot="trip-word-mask"] {
   font-weight: 800;
 }
-.trip-slide [data-slot="trip-word"],
-.trip-slide [data-slot="trip-word-mask"] {
-  font-weight: calc(200 + 600 * var(--gw, 1));
+.trip-slide [data-slot="trip-word"][data-weight="thin"] {
+  font-weight: 200;
+  opacity: calc(1 - var(--g, 1));
+}
+.trip-slide [data-slot="trip-word"][data-weight="heavy"] {
+  opacity: var(--g, 1);
+}
+/* (on a photograph the word is the quiet ink of the backdrop, which also follows the card) */
+.trip-slide [data-slot="trip-word"][data-backdrop][data-weight="thin"] {
+  opacity: calc((0.1 + 0.3 * var(--g, 1) * var(--g, 1)) * (1 - var(--g, 1)));
+}
+.trip-slide [data-slot="trip-word"][data-backdrop][data-weight="heavy"] {
+  opacity: calc((0.1 + 0.3 * var(--g, 1) * var(--g, 1)) * var(--g, 1));
 }
 .trip-slide [data-slot="trip-position"] {
   opacity: calc(0.4 + 0.6 * var(--g, 1));
 }
 .trip-slide [data-slot="trip-figures"] {
   opacity: calc(0.08 + 0.92 * var(--g, 1) * var(--g, 1));
-}
-.trip-slide [data-slot="trip-figures"] > p > span:first-of-type:not(.sr-only),
-.trip-slide [data-slot="trip-figures"] > p > .font-display {
-  font-weight: calc(300 + 500 * var(--gw, 1));
 }
 .trip-slide [data-slot="trip-dates"],
 .trip-slide [data-slot="trip-footer"] {
@@ -9407,6 +9436,11 @@ body:has(.landing-hero[data-hero="rest"]) .map-credits {
 }
 .trip-slide [data-slot="trip-poster"] mask > rect {
   opacity: calc(0.2 + 0.8 * var(--g, 1));
+}
+/* The subject's shadow on the word is a picture through a blurred mask of the letters: two filters. Only the card in front draws it (`data-front`, set by components/trip-rail.tsx from `--g`); the cards at the side are thin and faded, and their swipe repaints none of it
+   (the mask's letters are always the heavy ones). */
+.trip-slide:not([data-front]) [data-slot="trip-shadow-group"] {
+  display: none;
 }
 .trip-slide [data-slot="trip-poster-box"] {
   opacity: calc(0.6 + 0.4 * var(--g, 1));
