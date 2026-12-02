@@ -129,9 +129,9 @@ describe("CareerPage", () => {
     expect(line).toContain("A2");
   });
 
-  it("shows the availability with its date as `as of Month YYYY`", () => {
+  it("shows the availability with its date as `as of Mon YYYY`", () => {
     expect(html).toContain("Open to example opportunities");
-    expect(html).toContain('<time dateTime="2026-09">as of September 2026</time>');
+    expect(html).toContain('<time dateTime="2026-09">as of Sep 2026</time>');
   });
 
   it("draws the portrait with its size, eager, high priority and its alt text", () => {
