@@ -19,8 +19,8 @@ describe("formatCareerMonth", () => {
 });
 
 describe("asOfText", () => {
-  it('words the availability date as "as of Month YYYY"', () => {
-    expect(asOfText("2026-10")).toBe("as of October 2026");
+  it('words the availability date as "as of Mon YYYY"', () => {
+    expect(asOfText("2026-10")).toBe("as of Oct 2026");
     expect(asOfText("nonsense")).toBe("");
   });
 });

@@ -26,9 +26,9 @@ export function formatCareerMonth(date: string, style: "long" | "short" = "long"
   return `${style === "short" ? name.slice(0, 3) : name} ${m[1]}`;
 }
 
-/** `as of September 2026`: the availability's date, as the page words it. */
+/** `as of Sep 2026`: the availability's date, as the page words it (the short month, so the line stays beside the button on a phone, 2026-12). */
 export function asOfText(asOf: string): string {
-  const month = formatCareerMonth(asOf);
+  const month = formatCareerMonth(asOf, "short");
   return month ? `as of ${month}` : "";
 }
 
