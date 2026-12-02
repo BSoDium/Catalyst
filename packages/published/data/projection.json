@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "dataVersion": {
-    "commit": "edc0926aac45b4bf568d32f77bd1ce5354bd047f",
+    "commit": "409faf8a0545a8450569029afdbd031d1420cd4e",
     "date": "2026-12-02"
   },
   "places": [
@@ -10878,7 +10878,7 @@
       }
     },
     "availability": {
-      "text": "Not currently looking for new roles",
+      "text": "Not open to offers",
       "asOf": "2026-11"
     },
     "roles": [
@@ -10897,7 +10897,7 @@
         "start": "2026-11",
         "upcoming": "2026-11-30",
         "highlights": [
-          "Member of the Aurora team, which builds and maintains the design system used across most Nord Security products"
+          "Building and maintaining Aurora, the design system used across most of the company's products"
         ],
         "skills": [
           "Design systems"
