@@ -8152,6 +8152,28 @@ body:has(.landing-hero[data-hero="rest"]) .map-credits {
     border-left-style: dashed;
   }
 
+  /* A role whose state waits for the clock (owner, 2026-12-03: "JOINING" showed for a split second on a role that had begun). A role with a dated start (`upcoming: YYYY-MM-DD`)
+     can only be drawn right once the browser has read the day (the page is a static file), and its authored state ("Joining") is wrong for every visitor after that day, so until
+     the page has hydrated its period line is held back (`visibility`, so nothing moves) and its rail is the neutral one, instead of painting a state that is then corrected.
+     Only where scripts run (`scripting: enabled`: without them the authored text is all there will ever be, and it is shown), and for 1.5 s at most (a hydration that never
+     comes must not leave a hole: the animation releases it, with the authored text). `data-clock` is gone from the DOM once the day is read. */
+  @media (scripting: enabled) {
+    .career-item[data-clock="pending"] .career-meta {
+      visibility: hidden;
+      animation: career-clock-release 0s linear 1.5s forwards;
+    }
+
+    .career-item[data-clock="pending"]:not(:last-child)::before {
+      border-left-style: solid;
+    }
+  }
+
+  @keyframes career-clock-release {
+    to {
+      visibility: visible;
+    }
+  }
+
   .career-duration {
     color: var(--subtle-foreground);
     font-variant-numeric: tabular-nums;
