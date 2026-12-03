@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "dataVersion": {
-    "commit": "409faf8a0545a8450569029afdbd031d1420cd4e",
-    "date": "2026-12-02"
+    "commit": "515c5723fb338b24d3524be3afddefbd6246e7d8",
+    "date": "2026-12-03"
   },
   "places": [
     {
@@ -966,11 +966,17 @@
       "slug": "faculty-of-geodesy-and-cartography",
       "name": "Faculty of Geodesy and Cartography",
       "coordinates": {
-        "lat": 52.22,
+        "lat": 52.221,
         "lon": 21.01
       },
       "labelPriority": 39,
-      "viewRadiusKm": 2,
+      "bbox": [
+        21.00897,
+        52.22012,
+        21.01109,
+        52.22138
+      ],
+      "viewRadiusKm": 0.5,
       "group": "poland",
       "countryCode": "PL",
       "body": [],
@@ -1846,13 +1852,13 @@
     },
     {
       "slug": "municipio-colcha-k",
-      "name": "Municipio Colcha K",
+      "name": "Municipio Colcha K (north)",
       "coordinates": {
         "lat": -20.24,
         "lon": -67.63
       },
       "labelPriority": 35,
-      "group": "municipio-colcha-k-area",
+      "group": "municipio-colcha-k-north-area",
       "countryCode": "BO",
       "body": [],
       "images": [],
@@ -1860,13 +1866,13 @@
     },
     {
       "slug": "municipio-colcha-k-bo",
-      "name": "Municipio Colcha K",
+      "name": "Municipio Colcha K (south)",
       "coordinates": {
         "lat": -21.26,
         "lon": -67.22
       },
       "labelPriority": 35,
-      "group": "municipio-colcha-k-region",
+      "group": "municipio-colcha-k-north-region",
       "countryCode": "BO",
       "body": [],
       "images": [],
@@ -2108,7 +2114,7 @@
         "lon": -67.59
       },
       "labelPriority": 35,
-      "group": "municipio-colcha-k-area",
+      "group": "municipio-colcha-k-north-area",
       "countryCode": "BO",
       "body": [],
       "images": [],
@@ -3476,7 +3482,7 @@
         "lon": -66.86
       },
       "labelPriority": 34,
-      "group": "municipio-colcha-k-region",
+      "group": "municipio-colcha-k-north-region",
       "countryCode": "BO",
       "body": [],
       "images": [],
@@ -3632,11 +3638,17 @@
       "slug": "warsaw-university-of-technology",
       "name": "Warsaw University of Technology",
       "coordinates": {
-        "lat": 52.22,
-        "lon": 21.01
+        "lat": 52.221,
+        "lon": 21.011
       },
       "labelPriority": 30,
-      "viewRadiusKm": 2,
+      "bbox": [
+        21.00427,
+        52.21692,
+        21.01415,
+        52.22345
+      ],
+      "viewRadiusKm": 0.5,
       "group": "poland",
       "countryCode": "PL",
       "body": [],
@@ -4301,10 +4313,10 @@
       "labelPriority": 70
     },
     {
-      "slug": "municipio-colcha-k-area",
-      "name": "Municipio Colcha K area",
+      "slug": "municipio-colcha-k-north-area",
+      "name": "Municipio Colcha K (north) area",
       "kind": "area",
-      "parent": "municipio-colcha-k-region",
+      "parent": "municipio-colcha-k-north-region",
       "coordinates": {
         "lat": -20.43,
         "lon": -67.61
@@ -4313,8 +4325,8 @@
       "labelPriority": 55
     },
     {
-      "slug": "municipio-colcha-k-region",
-      "name": "Municipio Colcha K region",
+      "slug": "municipio-colcha-k-north-region",
+      "name": "Municipio Colcha K (north) region",
       "kind": "area",
       "parent": "bolivia",
       "coordinates": {
