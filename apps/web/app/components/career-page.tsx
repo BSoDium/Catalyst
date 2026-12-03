@@ -363,10 +363,13 @@ function OrgName({ name, url }: { name: string; url: string | null }) {
 
 function RoleItem({ role, placeKnown, projectKnown, asOf, today }: { role: PublishedCareerRole; placeKnown: boolean; projectKnown: (slug: string) => boolean; asOf: string; today: string | null }) {
   const state = roleState(role, today);
+  // A role that begins on a given day: until the browser has read the day (null: the prerendered HTML and the hydration pass) its state is a guess, wrong for every visitor after the
+  // day, so the style holds its period line back instead of painting that guess (`data-clock`, app.css "A role whose state waits for the clock").
+  const clockPending = typeof role.upcoming === "string" && today === null;
   const orgUrl = role.orgUrl ? safeExternalUrl(role.orgUrl) : null;
   const projects = safeProjects(role);
   return (
-    <li id={role.id} data-slot="career-role" data-current={state.current ? "true" : undefined} data-upcoming={state.upcoming ? "true" : undefined} className="career-item">
+    <li id={role.id} data-slot="career-role" data-current={state.current ? "true" : undefined} data-upcoming={state.upcoming ? "true" : undefined} data-clock={clockPending ? "pending" : undefined} className="career-item">
       <Marker item={role} name={role.org} icon={careerIcon(role.title, "role")} />
       <div className="career-head">
         <div className="career-top">

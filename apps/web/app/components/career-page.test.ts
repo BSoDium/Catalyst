@@ -88,6 +88,21 @@ describe("CareerPage", () => {
         expect(li).not.toMatch(/data-current|Present|career-duration/);
       }
     });
+    it("holds its period line back until the day is read, so the authored word is never painted as if it were true (and only that role, only while the clock is unread)", () => {
+      for (const li of [item(render(career)), item(render(career, ["paris"], [], null))]) expect(li).toContain('data-clock="pending"');
+      expect(render(career).match(/data-clock="pending"/g)).toHaveLength(1);
+      // once the day is read the role is drawn for what it is, before or after the day
+      for (const day of ["2026-11-29", "2026-11-30", "2026-12-03"]) expect(item(render(career, ["paris"], [], day))).not.toContain("data-clock");
+      // a role that is simply not begun (`upcoming: true`) has no clock to wait for: the authored state is final
+      const { end: _e, ...plain } = { ...demo.roles[0]!, id: "plain-co", org: "Plain Co", start: "2026-11", upcoming: true as const };
+      expect(render({ ...demo, roles: [plain, ...demo.roles] })).not.toContain("data-clock");
+    });
+    it("is held back by the style only where scripts run and for a bounded time, so no-JS and a failed hydration still show the text", () => {
+      const css = readFileSync(new URL("../app.css", import.meta.url), "utf8");
+      const rule = css.slice(css.indexOf("@media (scripting: enabled) {\n    .career-item[data-clock"));
+      expect(rule.slice(0, rule.indexOf("@keyframes career-clock-release"))).toMatch(/data-clock="pending"\] \.career-meta \{\s*visibility: hidden;\s*animation: career-clock-release 0s linear 1\.5s forwards;/);
+      expect(css).toMatch(/@keyframes career-clock-release \{\s*to \{\s*visibility: visible;/);
+    });
     it("still says Joining on the days before", () => {
       expect(item(render(career, ["paris"], [], "2026-11-29"))).toContain('data-upcoming="true"');
     });
