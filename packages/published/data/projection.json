@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "dataVersion": {
-    "commit": "515c5723fb338b24d3524be3afddefbd6246e7d8",
+    "commit": "6e1f366d38b1a6509d36312bcebd549e895f334a",
     "date": "2026-12-03"
   },
   "places": [
@@ -959,32 +959,6 @@
         {
           "kind": "project",
           "slug": "spinel"
-        }
-      ]
-    },
-    {
-      "slug": "faculty-of-geodesy-and-cartography",
-      "name": "Faculty of Geodesy and Cartography",
-      "coordinates": {
-        "lat": 52.221,
-        "lon": 21.01
-      },
-      "labelPriority": 39,
-      "bbox": [
-        21.00897,
-        52.22012,
-        21.01109,
-        52.22138
-      ],
-      "viewRadiusKm": 0.5,
-      "group": "poland",
-      "countryCode": "PL",
-      "body": [],
-      "images": [],
-      "related": [
-        {
-          "kind": "photograph",
-          "slug": "amber-gateway"
         }
       ]
     },
@@ -3641,7 +3615,7 @@
         "lat": 52.221,
         "lon": 21.011
       },
-      "labelPriority": 30,
+      "labelPriority": 39,
       "bbox": [
         21.00427,
         52.21692,
@@ -3653,7 +3627,12 @@
       "countryCode": "PL",
       "body": [],
       "images": [],
-      "related": []
+      "related": [
+        {
+          "kind": "photograph",
+          "slug": "amber-gateway"
+        }
+      ]
     },
     {
       "slug": "yasuni",
@@ -9807,7 +9786,7 @@
         }
       ],
       "placeSlugs": [
-        "faculty-of-geodesy-and-cartography"
+        "warsaw-university-of-technology"
       ]
     },
     {
@@ -10907,7 +10886,6 @@
         "location": "Warsaw, Poland",
         "employment": "Full-time",
         "start": "2026-11",
-        "upcoming": "2026-11-30",
         "highlights": [
           "Building and maintaining Aurora, the design system used across most of the company's products"
         ],
