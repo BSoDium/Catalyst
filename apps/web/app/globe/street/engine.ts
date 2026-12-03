@@ -860,11 +860,11 @@ export function createStreetMap(container: HTMLElement, opts: StreetMapOptions):
     updateLayers();
     if (active) syncOverlay();
   });
-  /** A place opens its page; a group (its square or its label) is the host's to frame. */
+  /** A place opens its page, and so does a group drawn as one place; any other group (its square or its label) is the host's to frame. */
   const selectNode = (slug: string) => {
-    const i = lod.indexOf(slug);
-    if (i >= 0 && lod.isGroup[i]) opts.onSelectGroup?.(slug);
-    else opts.onSelect(slug);
+    const place = lod.placeOf(slug);
+    if (place) opts.onSelect(place);
+    else opts.onSelectGroup?.(slug);
   };
   onMap("click", (e: { point: { x: number; y: number }; originalEvent?: Event }) => {
     const touch = (e.originalEvent as PointerEvent | undefined)?.pointerType === "touch";

@@ -1137,9 +1137,10 @@ export class GlobeRenderer {
         this.opts.onHover?.(slug);
       },
       select: (slug) => {
-        const i = this.lod.indexOf(slug);
-        if (i >= 0 && this.lod.isGroup[i]) this.opts.onSelectGroup(slug);
-        else this.opts.onSelect(slug);
+        // a group drawn as one place ("Warsaw" at the world view) opens that place; any other group frames the camera
+        const place = this.lod.placeOf(slug);
+        if (place) this.opts.onSelect(place);
+        else this.opts.onSelectGroup(slug);
       },
     };
   }

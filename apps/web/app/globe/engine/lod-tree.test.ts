@@ -289,6 +289,15 @@ describe("a group of one place is that place's rectangle", () => {
     expect(t.alpha[d]).toBe(1);
     expect(t.ghosts().some((x) => x.i === c)).toBe(false);
   });
+  it("a click on it opens that place; a click on a group of several places, or on a place, is not changed (owner, 2026-12-03: it only zoomed, a second click opened the panel)", () => {
+    const t = new LodTree(lone());
+    expect(t.placeOf("dk")).toBe("cph");
+    expect(t.placeOf("cph")).toBe("cph");
+    expect(t.placeOf("church")).toBe("church");
+    expect(t.placeOf("unknown")).toBe("unknown");
+    const two = new LodTree([g("c", "country", undefined, 0, 0, 200), p("a", "c", 0, -0.4), p("b", "c", 0, 0.4)]);
+    expect(two.placeOf("c")).toBeNull();
+  });
   it("a group of two places of their own keeps its room", () => {
     const t = new LodTree([g("c", "country", undefined, 0, 0, 200), { ...p("a", "c", 0, -0.4), bbox: [-0.45, -0.05, -0.35, 0.05] as const }, { ...p("b", "c", 0, 0.4), bbox: [0.35, -0.05, 0.45, 0.05] as const }]);
     expect(t.loneHost[t.indexOf("c")]).toBe(-1);
