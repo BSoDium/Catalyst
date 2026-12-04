@@ -674,9 +674,10 @@ export function createStreetMap(container: HTMLElement, opts: StreetMapOptions):
     const site = !!rect && isSiteRect(rect);
     const z = map.getZoom();
     const { from } = spotBuildingRange("fill");
-    const { to } = spotBuildingRange("outline");
     const features: unknown[] = [];
-    if (rect && site && z >= from && z < to && map.getSource("tiles")) {
+    // (no upper bound: the layers' own zoom range decides what is drawn, and the data has to be READY when the camera comes down into it. Computed only below the top of the range, it was empty
+    // while the visitor zoomed out from above it, the map's own outlines faded out, and the selected site's buildings were gone until the map settled and the data came: a flicker, reported 2026-12-02)
+    if (rect && site && z >= from && map.getSource("tiles")) {
       const schema = (manager.status.source ? descriptors[manager.status.source]?.schema : undefined) ?? "openmaptiles";
       const found = map.querySourceFeatures("tiles", { sourceLayer: spotBuildingLayer(schema) });
       features.push(...bandedBuildings(found.map((f) => f.geometry as { type: string; coordinates: unknown }), rect));
@@ -849,6 +850,7 @@ export function createStreetMap(container: HTMLElement, opts: StreetMapOptions):
     thinSig = "";
   });
   onMap("idle", syncSpotRoads);
+  onMap("zoomend", syncSpotRoads);
   onMap("sourcedata", (e: { sourceId?: string; isSourceLoaded?: boolean }) => {
     if (e.sourceId === "tiles" && e.isSourceLoaded) syncSpotRoads();
   });
@@ -860,11 +862,11 @@ export function createStreetMap(container: HTMLElement, opts: StreetMapOptions):
     updateLayers();
     if (active) syncOverlay();
   });
-  /** A place opens its page; a group (its square or its label) is the host's to frame. */
+  /** A place opens its page, and so does a group drawn as one place; any other group (its square or its label) is the host's to frame. */
   const selectNode = (slug: string) => {
-    const i = lod.indexOf(slug);
-    if (i >= 0 && lod.isGroup[i]) opts.onSelectGroup?.(slug);
-    else opts.onSelect(slug);
+    const place = lod.placeOf(slug);
+    if (place) opts.onSelect(place);
+    else opts.onSelectGroup?.(slug);
   };
   onMap("click", (e: { point: { x: number; y: number }; originalEvent?: Event }) => {
     const touch = (e.originalEvent as PointerEvent | undefined)?.pointerType === "touch";

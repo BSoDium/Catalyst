@@ -679,6 +679,18 @@ export class LodTree {
     return slug == null ? -1 : (this.bySlug.get(slug) ?? -1);
   }
 
+  /**
+   * The place a click on the node `slug` opens, or null when the node is a group that only frames the camera. A place opens itself; a group of ONE place (and what
+   * is inside it: `loneHost`) is drawn and labelled as that place ("Warsaw" for Poland at the world view), so it opens that place, as well as flying to it; any
+   * other group has no page. An unknown slug is returned as it is (the host decides).
+   */
+  placeOf(slug: string): string | null {
+    const i = this.indexOf(slug);
+    if (i < 0 || !this.isGroup[i]) return slug;
+    const host = this.loneHost[i]!;
+    return host >= 0 ? this.slug[host]! : null;
+  }
+
   /** Number of groups. */
   get groupCount(): number {
     return this.groups.length;
