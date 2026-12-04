@@ -114,7 +114,7 @@ export function TripCard({ trip, here, lived = false, photo = true, cutout = tru
   const where = single ? (single.previous === null ? "The trip starts here" : single.next === null ? "The trip ends here" : `Stop ${single.position} of ${trip.stops}`) : lived ? "Home base on this trip" : `Visited ${trip.visits.length} times`; // (a place the owner has lived in is not visited: no count, #584)
   return (
     <article data-slot="trip-card" className="relative isolate flex flex-col overflow-hidden">
-      <TripPoster trip={trip} here={here} photo={photo} cutout={cutout} occlude={occlude} wordFace={wordFace} crossfade={position !== undefined} />
+      <TripPoster trip={trip} here={here} photo={photo} cutout={cutout} occlude={occlude} wordFace={wordFace} />
       {/* The picture's credit runs up the poster's right edge, in the tag's small type, as a magazine sets it: on the picture it speaks of, and no line of its own under the card (owner, 2026-11-27). */}
       {photo && trip.photo?.credit && (
         <p data-slot="trip-photo-credit" className="trip-credit">
@@ -124,7 +124,7 @@ export function TripCard({ trip, here, lived = false, photo = true, cutout = tru
       <div className="relative flex grow flex-col gap-4 px-4 pt-4 pb-2.5">
         <header className="flex flex-col gap-1.5">
           <div className="flex items-baseline justify-between gap-3">
-            <h3 className="m-0 text-2xl leading-tight font-semibold tracking-tight"><StableTitle data-slot="trip-title" text={trip.title} className="font-display" crossfade={position !== undefined} /></h3>
+            <h3 className="m-0 text-2xl leading-tight font-semibold tracking-tight"><StableTitle data-slot="trip-title" text={trip.title} className="font-display" /></h3>
             {position && (
               <span aria-hidden="true" data-slot="trip-position" className="ds-meta shrink-0">
                 {position}

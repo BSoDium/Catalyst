@@ -4,7 +4,7 @@ import { focusScrolls } from "~/components/place-gallery";
 import { growth, widest, type Keylines } from "~/lib/photo-carousel";
 import { lastTrip, tripBleed, tripKeylines, tripLayout, tripStep } from "~/lib/trip-carousel";
 
-/** How many steps the cards' fades and the crossfade of their type (`--g`) have between a card at the edge and the card in front. Every step is a restyle of the card, and on a tablet the cards on screen change at almost every frame of a swipe. */
+/** How many steps the cards' fades and the weight of their type (`--g`) have between a card at the edge and the card in front. Every step is a restyle of the card, and on a tablet the cards on screen change at almost every frame of a swipe. */
 const FADE_STEPS = 12;
 /** From this share of its width a card is "in front": it draws what is dear to draw (the subject's shadow on the word), which the cards at the side do without. */
 const FRONT_FROM = 0.8;
@@ -71,7 +71,7 @@ export function TripRail({ slides, names }: { slides: ReactNode[]; names: string
       // (a card that is not on screen is a box of no width: it paints nothing but stays in the tab order)
       const off = box.w < 1;
       if (off && li.style.width === "0px") return;
-      // (a card's width and place follow the scroll exactly; what grows with it (`--g`: the crossfade of the type, the fades) changes in steps of a twelfth, so a frame in which a card has not changed enough to show it costs no restyle of the card)
+      // (a card's width and place follow the scroll exactly; what grows with it (`--g`: the weight of the type, the fades) changes in steps of a twelfth, so a frame in which a card has not changed enough to show it costs no restyle of the card)
       const bleed = tripBleed(box, i, t, count, geo.k, boxes[i - 1], boxes[i + 1]);
       li.style.width = `${off ? 0 : box.w + bleed.left + bleed.right}px`;
       li.style.transform = `translate3d(${box.x - bleed.left}px,0,0)`;
@@ -166,7 +166,8 @@ export function TripRail({ slides, names }: { slides: ReactNode[]; names: string
                       if (focusScrolls(e.currentTarget.getBoundingClientRect().width, i, position())) goTo(i);
                     }}
                   >
-                    <div data-slot="trip-slide-inner" className="flex h-full [&>article]:grow" style={{ width: widest(geo.k) }}>
+                    {/* (the card's drawing is a layer of its own at a width that never changes: the card's box above it changes width at every frame of a swipe and only CLIPS it, so a swipe moves and crops a picture already drawn instead of drawing the poster again, its filtered photograph, cutout, masks and type, at every frame) */}
+                    <div data-slot="trip-slide-inner" className="flex h-full will-change-transform [&>article]:grow" style={{ width: widest(geo.k) }}>
                       {slide}
                     </div>
                   </li>

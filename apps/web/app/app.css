@@ -9386,10 +9386,9 @@ body:has(.landing-hero[data-hero="rest"]) .map-credits {
   }
 }
 
-/* The trip cards' carousel (components/trip-rail.tsx), the photographs' logic: `--g`, 1 for the card on the snap point and 0 a card's step away from it. The title and the word go from the thinnest weight of the variable face to the heaviest and from a faint ink to
-   the full one; the figures, the dates, the stops and the link fade in as the card comes in (a card with no `--g`, one alone or before the script, is at full strength).
-   The weight is TWO COPIES of the type, a thin and a heavy one (`data-weight`, StableTitle and TripPoster with `crossfade`), whose opacities trade with `--g`: a weight that moves is a text laid out and drawn again at every value, three of the eight
-   milliseconds of a swipe frame on a laptop; an opacity is not. The letter spacing of the title makes up for the weight, so both copies are as wide as each other. */
+/* The trip cards' carousel (components/trip-rail.tsx), the photographs' logic: `--g`, 1 for the card on the snap point and 0 a card's step away from it, in twelfths. The title and the word go from the thinnest weight of the variable face to the heaviest
+   (one copy each, the weight moving with `--g`: owner, 2026-12-04, a thin and a heavy copy crossfaded showed both at once half-way, which looked wrong on some faces) and from a faint ink to the full one; the figures, the dates, the stops and the link fade in as
+   the card comes in (a card with no `--g`, one alone or before the script, is at full strength). The weight is the only thing a step draws again, and only the type's own box: the poster under it is a layer of its own that a swipe moves and crops (`trip-slide-inner`). */
 @property --edge {
   syntax: "<number>";
   inherits: false;
@@ -9404,38 +9403,18 @@ body:has(.landing-hero[data-hero="rest"]) .map-credits {
   border-left-color: color-mix(in srgb, var(--border) calc(var(--edge, 1) * var(--lb, 1) * 100%), transparent);
 }
 .trip-slide [data-slot="trip-title"] {
+  font-weight: calc(200 + 600 * var(--g, 1));
+  /* (the letter spacing makes up for the weight, as the photographs' titles do: the line is as wide at every weight) */
+  letter-spacing: calc(-0.02em + 0.041em * (1 - var(--g, 1)));
   opacity: calc(0.3 + 0.7 * var(--g, 1));
-}
-.trip-slide [data-slot="trip-title"] [data-weight] {
-  will-change: opacity;
-}
-.trip-slide [data-slot="trip-title"] [data-weight="thin"] {
-  font-weight: 200;
-  letter-spacing: 0.021em;
-  opacity: calc(1 - var(--g, 1));
-}
-.trip-slide [data-slot="trip-title"] [data-weight="heavy"] {
-  font-weight: 800;
-  letter-spacing: -0.02em;
-  opacity: var(--g, 1);
 }
 [data-slot="trip-word"],
 [data-slot="trip-word-mask"] {
   font-weight: 800;
 }
-.trip-slide [data-slot="trip-word"][data-weight="thin"] {
-  font-weight: 200;
-  opacity: calc(1 - var(--g, 1));
-}
-.trip-slide [data-slot="trip-word"][data-weight="heavy"] {
-  opacity: var(--g, 1);
-}
-/* (on a photograph the word is the quiet ink of the backdrop, which also follows the card) */
-.trip-slide [data-slot="trip-word"][data-backdrop][data-weight="thin"] {
-  opacity: calc((0.1 + 0.3 * var(--g, 1) * var(--g, 1)) * (1 - var(--g, 1)));
-}
-.trip-slide [data-slot="trip-word"][data-backdrop][data-weight="heavy"] {
-  opacity: calc((0.1 + 0.3 * var(--g, 1) * var(--g, 1)) * var(--g, 1));
+/* (the mask of the subject's shadow keeps the heavy letters: it is only drawn on the card in front, 0.8 and up, and a blurred mask laid out again at every step would be the dearest thing in the card) */
+.trip-slide [data-slot="trip-word"] {
+  font-weight: calc(200 + 600 * var(--g, 1));
 }
 .trip-slide [data-slot="trip-position"] {
   opacity: calc(0.4 + 0.6 * var(--g, 1));
@@ -9466,6 +9445,8 @@ body:has(.landing-hero[data-hero="rest"]) .map-credits {
 }
 .trip-slide [data-slot="trip-poster-box"] {
   opacity: calc(0.6 + 0.4 * var(--g, 1));
+  /* (a layer of its own whatever its opacity: without it the box is a layer while it is faded (it holds layers, the photograph and the cutout) and none at full opacity, and the poster is drawn again each time a card crosses 1) */
+  will-change: opacity;
 }
 
 /* The link to the trip's own page is a quiet outline (it leaves the site): on a card that is not in front it fades with the card's width, from 0.6 of it to the full strength at 1 (components/trip-card.tsx). */

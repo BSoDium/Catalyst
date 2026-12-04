@@ -358,7 +358,7 @@ function useHorizon(src: string | undefined) {
  * photograph of the trip (`trip.photo`) the photo is the backdrop, its dynamic range held in a band the ink reads on (`TripPhotoFilters`), the photograph running on under the figures and fading into the card's background, the land on top of it as a translucent surface in the field's colour (it lightens the photograph in the light theme and darkens it in the dark one) without outlines, and the route and the word as on the flat field. The height is at
  * most `MAX_H`: on a wide panel the poster stretches in width, not in height. Decoration for the eyes: the card's text says all of it.
  */
-export function TripPoster({ trip, here, photo = true, cutout = true, occlude, className, wordFace, crossfade = false }: { trip: Trip; here: string; photo?: boolean; /** The subject of the photograph in front of the word, when it has a cutout (`lib/cutout.ts`); `false` shows the photograph flat, to compare. */ cutout?: boolean; /** The share of the word's height the subject hides (default: the picture's own, else `OCCLUDE`). */ occlude?: number; className?: string; wordFace?: string | null; /** The word drawn twice, thin and heavy (`data-weight`), for the carousel to crossfade by opacity (`.trip-slide` in app.css) instead of moving the weight of a variable face. */ crossfade?: boolean }) {
+export function TripPoster({ trip, here, photo = true, cutout = true, occlude, className, wordFace }: { trip: Trip; here: string; photo?: boolean; /** The subject of the photograph in front of the word, when it has a cutout (`lib/cutout.ts`); `false` shows the photograph flat, to compare. */ cutout?: boolean; /** The share of the word's height the subject hides (default: the picture's own, else `OCCLUDE`). */ occlude?: number; className?: string; wordFace?: string | null }) {
   const { ref, w, h } = usePosterBox();
   const word = trip.word.toUpperCase();
   // The giant word is set in the lettering style of the trip's `face` (`routes[].face`: chosen per city, #510); `?word=grotesque|serif|old|slab|condensed|script|mono` overrides it for every card, to try the faces. The condensed face has a real width axis: it is condensed by the axis, the others by squeezing the glyphs.
@@ -611,11 +611,9 @@ export function TripPoster({ trip, here, photo = true, cutout = true, occlude, c
     <text ref={textRef} aria-hidden="true" x={0} y={-1000} fontSize={MEASURE_SIZE} style={{ visibility: "hidden", fontFamily: wordFont, fontWeight: 800, letterSpacing: "-0.03em", ...(face.axis ? { fontStretch: `${face.axis.base}%` } : {}) }}>
       {word}
     </text>
-    {(crossfade ? (["thin", "heavy"] as const) : ([undefined] as const)).map((weight) => (
-      <text key={weight ?? "one"} data-slot="trip-word" data-weight={weight} data-backdrop={backdrop ? "" : undefined} transform={wordTransform} fontSize={size} style={{ ...(backdrop ? { fill: "var(--foreground)", ...(crossfade ? {} : { opacity: "calc(0.1 + 0.3 * var(--g, 1) * var(--g, 1))" as unknown as number }) } : { fill: `color-mix(in srgb, var(--foreground) calc(7% + 18% * var(--g, 1) * var(--g, 1)), var(--accent))` }), ...wordType }}>
-        {word}
-      </text>
-    ))}
+    <text data-slot="trip-word" data-backdrop={backdrop ? "" : undefined} transform={wordTransform} fontSize={size} style={{ ...(backdrop ? { fill: "var(--foreground)", opacity: "calc(0.1 + 0.3 * var(--g, 1) * var(--g, 1))" as unknown as number } : { fill: `color-mix(in srgb, var(--foreground) calc(7% + 18% * var(--g, 1) * var(--g, 1)), var(--accent))` }), ...wordType }}>
+      {word}
+    </text>
     {/* (what the word is: the trip's code name, not the place's name; the poster's own small mono type, quiet and only on the card in front) */}
     <text data-slot="trip-word-tag" aria-hidden="true" x={WORD_PAD} y={h - WORD_PAD - Math.round(size * 0.74) - 9} fontSize={11} style={{ fill: "var(--foreground)", fontFamily: "var(--font-meta)", fontWeight: 500, letterSpacing: "0.14em", fillOpacity: "clamp(0, calc((var(--g, 1) - 0.4) * 0.8), 0.42)" as unknown as number }}>
       CODE NAME
@@ -692,9 +690,13 @@ export function TripPoster({ trip, here, photo = true, cutout = true, occlude, c
   // The route, its dots and its names are a drawing of their own, over the word and under the subject: its fade with the card (`--g`, `.trip-slide` in app.css) is the opacity of that one picture, which the compositor changes without painting it again. They were
   // inside the word's drawing, where every step of a swipe repainted a hundred polylines with their gradients and the mask that dims the route behind the names.
   const marks = (
-    <svg aria-hidden="true" data-slot="trip-marks" width={w} height={h} viewBox={`0 0 ${w} ${h}`} className="pointer-events-none absolute inset-x-0 top-0 block overflow-hidden">
-      {routeNodes}
-    </svg>
+    // (the fade is on a box round the picture, not on the <svg> itself: a style change on an svg root draws the whole drawing again, an opacity on a box of its own is only the compositor's)
+    <div aria-hidden="true" data-slot="trip-marks" className="pointer-events-none absolute inset-x-0 top-0" style={{ height: h }}>
+      {/* (`--g` stops here: it is inherited by every node of the drawing, and a gradient or a mask whose style changes, even by a custom property it does not read, is drawn again with all that uses it) */}
+      <svg width={w} height={h} viewBox={`0 0 ${w} ${h}`} className="block overflow-hidden" style={{ "--g": 1 } as CSSProperties}>
+        {routeNodes}
+      </svg>
+    </div>
   );
   return (
     <div ref={ref} data-slot="trip-poster-box" data-photo={backdrop ? "" : undefined} className={cn("relative w-full", backdrop ? "" : "bg-accent", className)} style={{ aspectRatio: `1 / ${ASPECT}`, maxHeight: MAX_H }}>
@@ -757,7 +759,7 @@ export function TripPoster({ trip, here, photo = true, cutout = true, occlude, c
       )}
       {backdrop && land && (
         // The land on a photograph runs as far as the photograph does and fades with it (the same mask), so the map is not cut at the poster's edge while the picture goes on.
-        <svg aria-hidden="true" width={w} height={h + PHOTO_RUN} viewBox={`0 0 ${w} ${h + PHOTO_RUN}`} className="pointer-events-none absolute inset-x-0 top-0 block" style={{ maskImage: fade(h), WebkitMaskImage: fade(h) }}>
+        <svg aria-hidden="true" width={w} height={h + PHOTO_RUN} viewBox={`0 0 ${w} ${h + PHOTO_RUN}`} className="pointer-events-none absolute inset-x-0 top-0 block" style={{ maskImage: fade(h), WebkitMaskImage: fade(h), "--g": 1 } as CSSProperties}>
           {fadeDefs}
           {/* The borders are gaps in the land, not lines over it (owner, 2026-11-24): the land's mask is its fade (or whole) with the borders cut out of it, so the photograph shows through them, whatever the photograph is. */}
           <defs>

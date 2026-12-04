@@ -55,7 +55,7 @@ await page.evaluate(() => {
 });
 const events = [];
 cdp.on("Tracing.dataCollected", (d) => events.push(...d.value));
-await cdp.send("Tracing.start", { categories: "devtools.timeline,disabled-by-default-devtools.timeline,cc,gpu,blink" + (process.env.INVAL ? ",disabled-by-default-devtools.timeline.invalidationTracking" : ""), transferMode: "ReportEvents" });
+await cdp.send("Tracing.start", { categories: "devtools.timeline,disabled-by-default-devtools.timeline,cc,gpu,blink" + (process.env.INVAL ? ",disabled-by-default-devtools.timeline.invalidationTracking,disabled-by-default-devtools.timeline.paintInvalidationTracking" : ""), transferMode: "ReportEvents" });
 const t0 = Date.now();
 for (let i = 0; i < swipes; i++) {
   // (a swipe: the scroller's own scrollLeft eased over 450 ms, one position per frame, as a finger and its fling would move it; every step fires the scroll event the carousel places its cards on)
@@ -123,6 +123,10 @@ if (process.env.INVAL) {
   const inv = {};
   for (const e of events) if (e.name === "StyleRecalcInvalidationTracking") { const k = `${e.args?.data?.reason} ${e.args?.data?.extraData ?? ""} <${e.args?.data?.nodeName}>`; inv[k] = (inv[k] ?? 0) + 1; }
   console.log(Object.entries(inv).sort((a, b) => b[1] - a[1]).slice(0, 25).map(([k, v]) => `${v}x ${k}`).join("\n"));
+  // what is drawn again, and why: the paint invalidations by element and reason (a repaint of a card's poster is what a tablet pays most for)
+  const pinv = {};
+  for (const e of events) if (e.name === "PaintInvalidationTracking") { const d = e.args?.data ?? {}; const k = `${d.reason ?? "?"} <${(d.nodeName ?? "?").slice(0, 70)}>`; pinv[k] = (pinv[k] ?? 0) + 1; }
+  console.log("\npaint invalidations:\n" + Object.entries(pinv).sort((a, b) => b[1] - a[1]).slice(0, 25).map(([k, v]) => `${v}x ${k}`).join("\n"));
 }
 const sorted = [...frames].sort((a, b) => a - b);
 const q = (p) => sorted[Math.min(sorted.length - 1, Math.floor(sorted.length * p))] ?? 0;
