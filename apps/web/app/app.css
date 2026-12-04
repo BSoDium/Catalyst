@@ -2512,7 +2512,7 @@
       pointer-events: none;
     }
   }
-  [data-panel]:has([data-slot="place-cover"]) [data-slot="panel-bar"]::before {
+  [data-panel]:has(.place-cover) [data-slot="panel-bar"]::before {
     content: "";
     position: absolute;
     z-index: -1;
@@ -2533,12 +2533,12 @@
   }
   @media (max-width: 47.99rem) {
     /* on a phone the bar is a row above the content: with a cover it floats over the picture instead */
-    [data-panel]:has([data-slot="place-cover"]) [data-slot="panel-bar"] {
+    [data-panel]:has(.place-cover) [data-slot="panel-bar"] {
       /* (!important: the bar's own utilities, `relative`, are in a later layer) */
       position: absolute !important;
       inset: 0 0 auto 0;
     }
-    [data-panel]:has([data-slot="place-cover"]) [data-slot="panel-bar"]::before {
+    [data-panel]:has(.place-cover) [data-slot="panel-bar"]::before {
       --plate-x: 100%;
     }
   }
@@ -3227,12 +3227,14 @@
 
   /* In a panel the footer ends it: a place with little in it would leave the footer part way down with a quarter of the panel empty under it (owner, 2026-11-27).
      What the panel scrolls is a column as tall as the panel and the footer takes the room left over above itself; a longer panel scrolls to it as before. */
-  [data-panel] div:has(> [data-slot="site-footer"]) {
+  /* (the panel's scroll area, `.panel-scroll` in components/detail-panel.tsx, was found by `div:has(> [data-slot="site-footer"])`: a `:has()` whose anchor is any `div` makes the browser restyle the whole document, 20,000 elements and 100 ms on a laptop, every time an element
+     with a class or an attribute is added or taken out anywhere, a panel opening or a label appearing on the map among them) */
+  .panel-scroll {
     display: flex;
     flex-direction: column;
   }
 
-  [data-panel] div:has(> [data-slot="site-footer"]) > * {
+  .panel-scroll > * {
     flex-shrink: 0;
     width: 100%;
   }
@@ -3871,6 +3873,9 @@
 
   /* The edge of the scrollable area (owner, 2026-11-03: a vertical hairline "does not look elegant enough"): a FADE of the page's colour on the inner side of the plate, from the plate's solid colour to nothing over 1.75 rem, so the chips
      dissolve into the arrow instead of being cut by a line. It is the plate's own pseudo-element, so it exists only while the arrow does, that is only while there is more to scroll to on that side. */
+  .scroll-row-arrow[hidden] {
+    display: none;
+  }
   .scroll-row-arrow::before {
     content: "";
     position: absolute;
@@ -9381,13 +9386,25 @@ body:has(.landing-hero[data-hero="rest"]) .map-credits {
   }
 }
 
-/* The trip cards' carousel (components/trip-rail.tsx), the photographs' logic: `--g`, 1 for the card on the snap point and 0 a card's step away from it. The title goes from the thinnest weight of the variable face to the heaviest and from a faint ink to
-   the full one, with the letter spacing making up for the weight so that the line is as wide at every weight; the figures, the dates, the stops and the link fade in as the card comes in (a card with no `--g`, one alone or before the script, is at full strength). */
+/* The trip cards' carousel (components/trip-rail.tsx), the photographs' logic: `--g`, 1 for the card on the snap point and 0 a card's step away from it, in twelfths. The title and the word go from the thinnest weight of the variable face to the heaviest
+   (one copy each, the weight moving with `--g`: owner, 2026-12-04, a thin and a heavy copy crossfaded showed both at once half-way, which looked wrong on some faces) and from a faint ink to the full one; the figures, the dates, the stops and the link fade in as
+   the card comes in (a card with no `--g`, one alone or before the script, is at full strength). The weight is the only thing a step draws again, and only the type's own box: the poster under it is a layer of its own that a swipe moves and crops (`trip-slide-inner`). */
+@property --edge {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 1;
+}
+@property --lb {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 1;
+}
 .trip-slide {
   border-left-color: color-mix(in srgb, var(--border) calc(var(--edge, 1) * var(--lb, 1) * 100%), transparent);
 }
 .trip-slide [data-slot="trip-title"] {
   font-weight: calc(200 + 600 * var(--g, 1));
+  /* (the letter spacing makes up for the weight, as the photographs' titles do: the line is as wide at every weight) */
   letter-spacing: calc(-0.02em + 0.041em * (1 - var(--g, 1)));
   opacity: calc(0.3 + 0.7 * var(--g, 1));
 }
@@ -9395,8 +9412,8 @@ body:has(.landing-hero[data-hero="rest"]) .map-credits {
 [data-slot="trip-word-mask"] {
   font-weight: 800;
 }
-.trip-slide [data-slot="trip-word"],
-.trip-slide [data-slot="trip-word-mask"] {
+/* (the mask of the subject's shadow keeps the heavy letters: it is only drawn on the card in front, 0.8 and up, and a blurred mask laid out again at every step would be the dearest thing in the card) */
+.trip-slide [data-slot="trip-word"] {
   font-weight: calc(200 + 600 * var(--g, 1));
 }
 .trip-slide [data-slot="trip-position"] {
@@ -9405,19 +9422,31 @@ body:has(.landing-hero[data-hero="rest"]) .map-credits {
 .trip-slide [data-slot="trip-figures"] {
   opacity: calc(0.08 + 0.92 * var(--g, 1) * var(--g, 1));
 }
-.trip-slide [data-slot="trip-figures"] > p > span:first-of-type:not(.sr-only),
-.trip-slide [data-slot="trip-figures"] > p > .font-display {
-  font-weight: calc(300 + 500 * var(--g, 1));
-}
 .trip-slide [data-slot="trip-dates"],
 .trip-slide [data-slot="trip-footer"] {
   opacity: clamp(0, calc((var(--g, 1) - 0.35) * 2.2), 1);
 }
-.trip-slide :is([data-slot="trip-poster"], [data-slot="trip-word-layer"]) :is(polyline, rect, text:not([data-slot="trip-word"], [data-slot="trip-word-mask"])) {
+/* What is drawn on the poster over the word fades with the card (0.2 to 1): the route, the dots and the names are one picture (`trip-marks`, components/trip-map.tsx) whose opacity is changed on the compositor, not a fade on each of the hundred shapes (which was
+   40 % of a swipe frame's style work) nor a repaint of them. The tag of the word has its own; the flat poster's land mask keeps the fade of its white. */
+.trip-slide [data-slot="trip-marks"] {
   opacity: calc(0.2 + 0.8 * var(--g, 1));
+  will-change: opacity;
+}
+.trip-slide [data-slot="trip-word-tag"] {
+  opacity: calc(0.2 + 0.8 * var(--g, 1));
+}
+.trip-slide [data-slot="trip-poster"] mask > rect {
+  opacity: calc(0.2 + 0.8 * var(--g, 1));
+}
+/* The subject's shadow on the word is a picture through a blurred mask of the letters: two filters. Only the card in front draws it (`data-front`, set by components/trip-rail.tsx from `--g`); the cards at the side are thin and faded, and their swipe repaints none of it
+   (the mask's letters are always the heavy ones). */
+.trip-slide:not([data-front]) [data-slot="trip-shadow-group"] {
+  display: none;
 }
 .trip-slide [data-slot="trip-poster-box"] {
   opacity: calc(0.6 + 0.4 * var(--g, 1));
+  /* (a layer of its own whatever its opacity: without it the box is a layer while it is faded (it holds layers, the photograph and the cutout) and none at full opacity, and the poster is drawn again each time a card crosses 1) */
+  will-change: opacity;
 }
 
 /* The link to the trip's own page is a quiet outline (it leaves the site): on a card that is not in front it fades with the card's width, from 0.6 of it to the full strength at 1 (components/trip-card.tsx). */
@@ -9677,5 +9706,20 @@ body:has(.landing-hero[data-hero="rest"]) .map-credits {
     [data-list] .poem-grid > [role="listitem"]:nth-child(2) > .entry-row {
       border-top-width: 0;
     }
+  }
+}
+
+/* A touch screen (a tablet: from 768 px the panel is a half-screen panel over the live globe, not the phone's slide-over): no backdrop filter over what moves under it. The panel's blur (24 px) was redone at every frame the globe drew while the panel slid in and
+   while the map was dragged beside it, and the three blurred bands of the nav scrim inside it (and of the pages' own scrim) are a second and a third backdrop over the panel's own scrolling content: on an iPad that was the frame rate of the map (the same call as the
+   carousel's arrows above, "what a phone cannot afford"). The panel is the page's own colour instead of 85 % of it, the scrim keeps its fade of the page colour (the gradient above), only the blur goes. Unlayered, so it wins over the utilities of the panel. */
+@media (hover: none) and (pointer: coarse) {
+  [data-panel="aside"][data-layout="panel"] {
+    background-color: var(--background);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+  .nav-scrim > span {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
   }
 }

@@ -611,7 +611,7 @@ export function TripPoster({ trip, here, photo = true, cutout = true, occlude, c
     <text ref={textRef} aria-hidden="true" x={0} y={-1000} fontSize={MEASURE_SIZE} style={{ visibility: "hidden", fontFamily: wordFont, fontWeight: 800, letterSpacing: "-0.03em", ...(face.axis ? { fontStretch: `${face.axis.base}%` } : {}) }}>
       {word}
     </text>
-    <text data-slot="trip-word" transform={wordTransform} fontSize={size} style={{ ...(backdrop ? { fill: "var(--foreground)", opacity: "calc(0.1 + 0.3 * var(--g, 1) * var(--g, 1))" as unknown as number } : {}), ...(backdrop ? {} : { fill: `color-mix(in srgb, var(--foreground) calc(7% + 18% * var(--g, 1) * var(--g, 1)), var(--accent))` }), ...wordType }}>
+    <text data-slot="trip-word" data-backdrop={backdrop ? "" : undefined} transform={wordTransform} fontSize={size} style={{ ...(backdrop ? { fill: "var(--foreground)", opacity: "calc(0.1 + 0.3 * var(--g, 1) * var(--g, 1))" as unknown as number } : { fill: `color-mix(in srgb, var(--foreground) calc(7% + 18% * var(--g, 1) * var(--g, 1)), var(--accent))` }), ...wordType }}>
       {word}
     </text>
     {/* (what the word is: the trip's code name, not the place's name; the poster's own small mono type, quiet and only on the card in front) */}
@@ -638,7 +638,7 @@ export function TripPoster({ trip, here, photo = true, cutout = true, occlude, c
         })}
       </mask>
     </defs>
-    <g mask={`url(#${maskId}-dim)`}>
+    <g data-slot="trip-route" mask={`url(#${maskId}-dim)`}>
     {trip.legPaths.map((leg, i) => {
       const at = Array.from({ length: leg.points.length / 2 }, (_, k) => frame.at(leg.points[k * 2]!, leg.points[k * 2 + 1]!)).filter((q): q is { x: number; y: number } => q !== null);
       const pts = at.map((q) => `${q.x.toFixed(1)},${q.y.toFixed(1)}`).join(" ");
@@ -659,11 +659,14 @@ export function TripPoster({ trip, here, photo = true, cutout = true, occlude, c
       );
     })}
     </g>
+    {/* (the dots, the route and the names fade with the card as one group each, `.trip-slide` in app.css: a fade set on every one of them was a restyle of a hundred nodes at every frame of a swipe) */}
+    <g data-slot="trip-dots">
     {trip.stopPoints.map((s, i) => {
       if (!dots.has(i)) return null;
       const q = stopAt(s);
       return <rect key={`${s.slug}-${i}`} x={q.x - 1.75} y={q.y - 1.75} width={3.5} height={3.5} fill={MARK_INK} />;
     })}
+    </g>
     {/* The names sit on a soft glow in the backdrop's colour (black in the dark scheme, white in the light one: it darkens or lightens the picture without tinting it, `--trip-glow`) instead of an outline: readable over the route or a border, with no edge to it (owner, 2026-11-24). */}
     <radialGradient id={`${maskId}-glow`}>
       {/* (an eased fall, many steps, so the ellipse has no edge to see) */}
@@ -675,12 +678,25 @@ export function TripPoster({ trip, here, photo = true, cutout = true, occlude, c
       const width = s.name.length * 6.8;
       return <ellipse key={`${s.slug}-glow`} cx={end ? x - width / 2 : x + width / 2} cy={y - 3.5} rx={width / 2 + 34} ry={22} fill={`url(#${maskId}-glow)`} style={{ opacity: "var(--trip-glow-strength)" as unknown as number, mixBlendMode: "var(--trip-glow-blend)" as unknown as "normal" }} />;
     })}
+    <g data-slot="trip-labels">
     {named.map(({ s, x, y, end }) => (
       <text key={s.slug} x={x} y={y} textAnchor={end ? "end" : "start"} fontSize={10} style={{ fill: LABEL_INK, fontFamily: "var(--font-meta)", fontWeight: 600, letterSpacing: "0.04em" }}>
         {s.name.toUpperCase()}
       </text>
     ))}
+    </g>
     </>
+  );
+  // The route, its dots and its names are a drawing of their own, over the word and under the subject: its fade with the card (`--g`, `.trip-slide` in app.css) is the opacity of that one picture, which the compositor changes without painting it again. They were
+  // inside the word's drawing, where every step of a swipe repainted a hundred polylines with their gradients and the mask that dims the route behind the names.
+  const marks = (
+    // (the fade is on a box round the picture, not on the <svg> itself: a style change on an svg root draws the whole drawing again, an opacity on a box of its own is only the compositor's)
+    <div aria-hidden="true" data-slot="trip-marks" className="pointer-events-none absolute inset-x-0 top-0" style={{ height: h }}>
+      {/* (`--g` stops here: it is inherited by every node of the drawing, and a gradient or a mask whose style changes, even by a custom property it does not read, is drawn again with all that uses it) */}
+      <svg width={w} height={h} viewBox={`0 0 ${w} ${h}`} className="block overflow-hidden" style={{ "--g": 1 } as CSSProperties}>
+        {routeNodes}
+      </svg>
+    </div>
   );
   return (
     <div ref={ref} data-slot="trip-poster-box" data-photo={backdrop ? "" : undefined} className={cn("relative w-full", backdrop ? "" : "bg-accent", className)} style={{ aspectRatio: `1 / ${ASPECT}`, maxHeight: MAX_H }}>
@@ -721,13 +737,13 @@ export function TripPoster({ trip, here, photo = true, cutout = true, occlude, c
                       </g>
                     </mask>
                   </defs>
-                  <g mask={`url(#${maskId}-w)`}>
+                  <g data-slot="trip-shadow-group" mask={`url(#${maskId}-w)`}>
                     <image data-slot="trip-shadow" className="trip-shadow" href={layer.src} x={placed ? placed.left : 0} y={(placed ? placed.top : 0) - SHADOW_RISE} width={placed ? placed.width : w} height={placed ? placed.height : h + PHOTO_RUN} preserveAspectRatio={placed ? "none" : "xMidYMid slice"} />
                   </g>
                 </>
               )}
-              {routeNodes}
             </svg>
+            {marks}
             {/* (the cutout is placed and filtered exactly as the photograph, the same picture with its background made transparent; it is not faded, so it hides the word completely where it covers it) */}
             <div aria-hidden="true" data-slot="trip-cutout" className="pointer-events-none absolute inset-x-0 top-0" style={{ height: h + PHOTO_RUN, maskImage: layer.blend ? fade(h) : fadeAfter(h), WebkitMaskImage: layer.blend ? fade(h) : fadeAfter(h), willChange: "transform" }}>
               <img
@@ -743,7 +759,7 @@ export function TripPoster({ trip, here, photo = true, cutout = true, occlude, c
       )}
       {backdrop && land && (
         // The land on a photograph runs as far as the photograph does and fades with it (the same mask), so the map is not cut at the poster's edge while the picture goes on.
-        <svg aria-hidden="true" width={w} height={h + PHOTO_RUN} viewBox={`0 0 ${w} ${h + PHOTO_RUN}`} className="pointer-events-none absolute inset-x-0 top-0 block" style={{ maskImage: fade(h), WebkitMaskImage: fade(h) }}>
+        <svg aria-hidden="true" width={w} height={h + PHOTO_RUN} viewBox={`0 0 ${w} ${h + PHOTO_RUN}`} className="pointer-events-none absolute inset-x-0 top-0 block" style={{ maskImage: fade(h), WebkitMaskImage: fade(h), "--g": 1 } as CSSProperties}>
           {fadeDefs}
           {/* The borders are gaps in the land, not lines over it (owner, 2026-11-24): the land's mask is its fade (or whole) with the borders cut out of it, so the photograph shows through them, whatever the photograph is. */}
           <defs>
@@ -769,8 +785,8 @@ export function TripPoster({ trip, here, photo = true, cutout = true, occlude, c
         {land && !backdrop && <path d={land} mask={landMask} style={{ fill: tone(9) }} stroke="none" />}
         {borderPath && !backdrop && <path d={borderPath} fill="none" stroke="var(--accent)" strokeWidth={1.25} strokeDasharray={borderDash} strokeLinejoin="round" vectorEffect="non-scaling-stroke" />}
         {!layer && wordNodes}
-        {!layer && routeNodes}
       </svg>
+      {!layer && marks}
     </div>
   );
 }

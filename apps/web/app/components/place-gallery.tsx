@@ -174,16 +174,13 @@ function Carousel({ items, from }: { items: GalleryItem[]; from: string }) {
           </div>
         )}
       </div>
-      {edges.start && (
-        <button type="button" aria-label="Previous photograph" data-slot="scroll-row-arrow" data-side="start" onClick={() => goTo(current() - 1)} className="scroll-row-arrow">
-          <Icon name="chevron-left" size="control" />
-        </button>
-      )}
-      {edges.end && (
-        <button type="button" aria-label="Next photograph" data-slot="scroll-row-arrow" data-side="end" onClick={() => goTo(current() + 1)} className="scroll-row-arrow">
-          <Icon name="chevron-right" size="control" />
-        </button>
-      )}
+      {/* (the arrows stay in the page and are hidden at the ends of the row: mounting and unmounting them in the middle of a swipe is a node inserted under `body`, and the page's `:has()` rules then restyle the whole document, about 20,000 elements in one frame) */}
+      <button hidden={!edges.start} type="button" aria-label="Previous photograph" data-slot="scroll-row-arrow" data-side="start" onClick={() => goTo(current() - 1)} className="scroll-row-arrow">
+        <Icon name="chevron-left" size="control" />
+      </button>
+      <button hidden={!edges.end} type="button" aria-label="Next photograph" data-slot="scroll-row-arrow" data-side="end" onClick={() => goTo(current() + 1)} className="scroll-row-arrow">
+        <Icon name="chevron-right" size="control" />
+      </button>
     </div>
   );
 }

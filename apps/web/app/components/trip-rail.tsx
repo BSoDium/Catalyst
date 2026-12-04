@@ -4,6 +4,11 @@ import { focusScrolls } from "~/components/place-gallery";
 import { growth, widest, type Keylines } from "~/lib/photo-carousel";
 import { lastTrip, tripBleed, tripKeylines, tripLayout, tripStep } from "~/lib/trip-carousel";
 
+/** How many steps the cards' fades and the weight of their type (`--g`) have between a card at the edge and the card in front. Every step is a restyle of the card, and on a tablet the cards on screen change at almost every frame of a swipe. */
+const FADE_STEPS = 12;
+/** From this share of its width a card is "in front": it draws what is dear to draw (the subject's shadow on the word), which the cards at the side do without. */
+const FRONT_FROM = 0.8;
+
 /**
  * The trip cards as a carousel in the photographs' way (components/place-gallery.tsx `Carousel`, #510): the row is a native horizontal scroller that holds nothing but an empty track with a snap
  * point per card, so touch, wheel, trackpad and snapping are the browser's own; the cards are in a layer that stays at the left of it (`sticky`) and are placed from the scroll position at every
@@ -66,16 +71,18 @@ export function TripRail({ slides, names }: { slides: ReactNode[]; names: string
       // (a card that is not on screen is a box of no width: it paints nothing but stays in the tab order)
       const off = box.w < 1;
       if (off && li.style.width === "0px") return;
-      // (a card's width and place follow the scroll exactly; what grows with it (`--g`: the type's weight, the fades) changes in steps of a twenty-fifth, so a frame in which a card has not changed enough to show it costs no restyle of the card's type: the
-      // variable weight of a big title and word is re-set for every value, and on a phone that is the frame rate)
+      // (a card's width and place follow the scroll exactly; what grows with it (`--g`: the weight of the type, the fades) changes in steps of a twelfth, so a frame in which a card has not changed enough to show it costs no restyle of the card)
       const bleed = tripBleed(box, i, t, count, geo.k, boxes[i - 1], boxes[i + 1]);
       li.style.width = `${off ? 0 : box.w + bleed.left + bleed.right}px`;
       li.style.transform = `translate3d(${box.x - bleed.left}px,0,0)`;
-      const g = (Math.round(growth(box.w, geo.k) * 25) / 25).toFixed(2);
+      const grown = growth(box.w, geo.k);
+      const g = (Math.round(grown * FADE_STEPS) / FADE_STEPS).toFixed(3);
       if (li.dataset.g !== g) {
         li.dataset.g = g;
         li.style.setProperty("--g", g);
       }
+      // (in front or not: an attribute that changes once as a card comes in, not at every step; the shadow of the subject on the word, a blurred mask and a filtered picture, is only drawn on the card in front, `.trip-slide` in app.css)
+      li.toggleAttribute("data-front", grown >= FRONT_FROM);
       // (a card nearly gone keeps no border: two pixels of it would be a line against the panel's edge)
       // (a card at the row's left edge has the panel's own border beside it: its left border would double that one)
       li.style.setProperty("--lb", box.x < 2 ? "0" : "1");
@@ -85,7 +92,8 @@ export function TripRail({ slides, names }: { slides: ReactNode[]; names: string
         li.style.setProperty("--edge", edge);
       }
     });
-    const max = el.scrollWidth - el.clientWidth;
+    // (the end of the row is known from the geometry: reading `scrollWidth` here, after the writes above, would make the browser lay the page out in the middle of every frame's script)
+    const max = lastTrip(count, geo.k) * geo.step;
     const next = { start: el.scrollLeft > 2, end: el.scrollLeft < max - 2 };
     setEdges((prev) => (prev.start === next.start && prev.end === next.end ? prev : next));
   }, [geo, count]);
@@ -158,7 +166,8 @@ export function TripRail({ slides, names }: { slides: ReactNode[]; names: string
                       if (focusScrolls(e.currentTarget.getBoundingClientRect().width, i, position())) goTo(i);
                     }}
                   >
-                    <div data-slot="trip-slide-inner" className="flex h-full [&>article]:grow" style={{ width: widest(geo.k) }}>
+                    {/* (the card's drawing is a layer of its own at a width that never changes: the card's box above it changes width at every frame of a swipe and only CLIPS it, so a swipe moves and crops a picture already drawn instead of drawing the poster again, its filtered photograph, cutout, masks and type, at every frame) */}
+                    <div data-slot="trip-slide-inner" className="flex h-full will-change-transform [&>article]:grow" style={{ width: widest(geo.k) }}>
                       {slide}
                     </div>
                   </li>
@@ -179,16 +188,13 @@ export function TripRail({ slides, names }: { slides: ReactNode[]; names: string
           </ul>
         )}
       </div>
-      {edges.start && (
-        <button type="button" aria-label="Previous trip" data-slot="scroll-row-arrow" data-side="start" onClick={() => goTo(Math.round(position()) - 1)} className="scroll-row-arrow">
-          <Icon name="chevron-left" size="control" />
-        </button>
-      )}
-      {edges.end && (
-        <button type="button" aria-label="Next trip" data-slot="scroll-row-arrow" data-side="end" onClick={() => goTo(Math.round(position()) + 1)} className="scroll-row-arrow">
-          <Icon name="chevron-right" size="control" />
-        </button>
-      )}
+      {/* (the arrows stay in the page and are hidden at the ends of the row: mounting and unmounting them in the middle of a swipe is a node inserted under `body`, and the page's `:has()` rules then restyle the whole document, about 20,000 elements in one frame) */}
+      <button hidden={!edges.start} type="button" aria-label="Previous trip" data-slot="scroll-row-arrow" data-side="start" onClick={() => goTo(Math.round(position()) - 1)} className="scroll-row-arrow">
+        <Icon name="chevron-left" size="control" />
+      </button>
+      <button hidden={!edges.end} type="button" aria-label="Next trip" data-slot="scroll-row-arrow" data-side="end" onClick={() => goTo(Math.round(position()) + 1)} className="scroll-row-arrow">
+        <Icon name="chevron-right" size="control" />
+      </button>
     </div>
   );
 }
