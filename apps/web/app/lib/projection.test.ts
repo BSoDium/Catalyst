@@ -223,3 +223,33 @@ describe("toPlaceSummary", () => {
     for (const place of loadDemoProjection().places) expect(toPlaceSummary(place)).toEqual(schemaToPlaceSummary(place));
   });
 });
+
+describe("framing of the content repo's golden export (cross-repo conformance, #236)", () => {
+  // The content repo's real export of its synthetic example vault (see packages/schemas/src/content-export.golden.test.ts).
+  const golden = async () => {
+    const { readFileSync } = await import("node:fs");
+    const { parsePublishedProjection } = await import("@catalyst/schemas");
+    return parsePublishedProjection(JSON.parse(readFileSync(new URL("../../../../packages/schemas/fixtures/content-export.golden.json", import.meta.url), "utf8")));
+  };
+
+  it("frames a boxed place from its box, not from the exported radius (the box is authoritative)", async () => {
+    const p = await golden();
+    const index = buildPlaceIndex(p);
+    for (const place of p.places.filter((x) => x.bbox)) {
+      const g = index.globePlaces.find((x) => x.slug === place.slug)!;
+      expect(g.bbox).toEqual(place.bbox);
+      expect(g.viewRadiusKm, place.slug).toBe(bboxFitRadiusKm(place.bbox));
+      expect(g.viewRadiusKm, place.slug).not.toBe(place.viewRadiusKm);
+    }
+  });
+
+  it("passes a boxless place's own radius through, or none (the client default applies)", async () => {
+    const p = await golden();
+    const index = buildPlaceIndex(p);
+    for (const place of p.places.filter((x) => !x.bbox)) {
+      const g = index.globePlaces.find((x) => x.slug === place.slug)!;
+      expect(g.bbox).toBeUndefined();
+      expect(g.viewRadiusKm).toBe(place.viewRadiusKm);
+    }
+  });
+});
