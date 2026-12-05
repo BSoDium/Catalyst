@@ -1,0 +1,415 @@
+{
+  "schemaVersion": 1,
+  "dataVersion": {
+    "commit": "0000000000000000000000000000000000000000",
+    "date": "2026-01-01"
+  },
+  "places": [
+    {
+      "slug": "example-harbor",
+      "name": "Example Harbor",
+      "region": "Exampleland",
+      "coordinates": {
+        "lat": 45.12,
+        "lon": 7.65
+      },
+      "labelPriority": 74,
+      "bbox": [
+        7.58,
+        45.08,
+        7.74,
+        45.18
+      ],
+      "viewRadiusKm": 8.4,
+      "group": "italy",
+      "countryCode": "IT",
+      "summary": "A synthetic harbour used to exercise the entry pipeline.",
+      "dates": {
+        "start": "2024-05",
+        "label": "Spring 2024"
+      },
+      "body": [
+        "A synthetic paragraph about the harbour."
+      ],
+      "images": [
+        {
+          "src": "/media/example-harbor/1.png",
+          "alt": "A grey gradient standing in for a harbour photo",
+          "width": 32,
+          "height": 20
+        }
+      ],
+      "related": [
+        {
+          "kind": "article",
+          "slug": "example-harbour-notes"
+        },
+        {
+          "kind": "poem",
+          "slug": "example-low-tide"
+        },
+        {
+          "kind": "artwork",
+          "slug": "example-grey-study"
+        }
+      ]
+    },
+    {
+      "slug": "example-hills",
+      "name": "Example Hills",
+      "coordinates": {
+        "lat": 45.5,
+        "lon": 7.9
+      },
+      "labelPriority": 53,
+      "group": "italy",
+      "countryCode": "IT",
+      "summary": "A synthetic range of hills.",
+      "body": [
+        "A synthetic paragraph about the hills."
+      ],
+      "images": [
+        {
+          "src": "/media/example-hills/1.png",
+          "alt": "A grey gradient standing in for a hill photo",
+          "width": 32,
+          "height": 20
+        }
+      ],
+      "related": [
+        {
+          "kind": "project",
+          "slug": "example-atlas-lab"
+        },
+        {
+          "kind": "poem",
+          "slug": "example-quiet-ferry"
+        }
+      ]
+    }
+  ],
+  "groups": [
+    {
+      "slug": "italy",
+      "name": "Italy",
+      "kind": "country",
+      "coordinates": {
+        "lat": 45.33,
+        "lon": 7.789
+      },
+      "viewRadiusKm": 36.1,
+      "labelPriority": 70
+    }
+  ],
+  "routes": [],
+  "projects": [
+    {
+      "slug": "example-atlas-lab",
+      "title": "Atlas Lab",
+      "summary": "A made-up map renderer, used to illustrate project documents.",
+      "date": "2025-03",
+      "url": "https://example.org/atlas",
+      "tags": [
+        "maps",
+        "typescript"
+      ],
+      "meta": [
+        {
+          "label": "Stack",
+          "value": "TypeScript, WebGL"
+        },
+        {
+          "label": "Status",
+          "value": "Active"
+        },
+        {
+          "label": "Repository",
+          "value": "github.com/example/atlas"
+        }
+      ],
+      "body": [
+        {
+          "type": "paragraph",
+          "text": "Atlas Lab is an invented project. It renders imaginary maps."
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "Usage"
+        },
+        {
+          "type": "code",
+          "language": "bash",
+          "code": "pnpm add atlas-lab\natlas render --style monochrome"
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "Changelog"
+        },
+        {
+          "type": "list",
+          "ordered": false,
+          "items": [
+            "0.2: labels collide less",
+            "0.1: first synthetic release"
+          ]
+        },
+        {
+          "type": "image",
+          "src": "/media/project/example-atlas-lab/screenshot.59abd9f2.png",
+          "alt": "A grey gradient standing in for a screenshot",
+          "width": 128,
+          "height": 80,
+          "caption": "The renderer at dusk"
+        },
+        {
+          "type": "link",
+          "title": "Source",
+          "url": "https://example.org/source"
+        }
+      ],
+      "placeSlugs": [
+        "example-hills"
+      ]
+    }
+  ],
+  "articles": [
+    {
+      "slug": "example-harbour-notes",
+      "title": "Notes from a synthetic harbour",
+      "summary": "Made-up field notes that use every kind of block, to exercise the entry pipeline end to end.",
+      "date": "2024-06-02",
+      "cover": {
+        "src": "/media/article/example-harbour-notes/cover.eec30b6d.png",
+        "alt": "A grey gradient standing in for a cover picture",
+        "width": 240,
+        "height": 126
+      },
+      "tags": [
+        "harbour",
+        "synthetic-notes"
+      ],
+      "meta": [
+        {
+          "label": "Publication",
+          "value": "The Synthetic Review, issue 3"
+        }
+      ],
+      "body": [
+        {
+          "type": "paragraph",
+          "text": "The harbour opens at dawn and nobody is in a hurry. This text is entirely invented, and so is the quay it describes. A second line of the same paragraph, joined to the first with a space.\nA hard break starts this line."
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "The quay"
+        },
+        {
+          "type": "paragraph",
+          "text": "Some emphasis is flattened to plain text (with a warning), and so is inline code."
+        },
+        {
+          "type": "image",
+          "src": "/media/article/example-harbour-notes/harbour-at-dawn.616db661.png",
+          "alt": "Grey boats moored in a row along a stone quay",
+          "width": 160,
+          "height": 100,
+          "caption": "Moored boats, early morning. Photo: An Example Author."
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "text": "What to bring"
+        },
+        {
+          "type": "list",
+          "ordered": false,
+          "items": [
+            "A thermos",
+            "A second layer",
+            "Patience"
+          ]
+        },
+        {
+          "type": "list",
+          "ordered": true,
+          "items": [
+            "Arrive early",
+            "Walk the quay",
+            "Sit down"
+          ]
+        },
+        {
+          "type": "quote",
+          "text": "The sea keeps no appointments.",
+          "cite": "An invented sailor"
+        },
+        {
+          "type": "code",
+          "language": "ts",
+          "code": "const tide = (hour: number) => Math.sin(hour / 4);\nconsole.log(tide(6));"
+        },
+        {
+          "type": "link",
+          "title": "Example source",
+          "url": "https://example.org/atlas",
+          "description": "A made-up page that does not exist"
+        },
+        {
+          "type": "divider"
+        },
+        {
+          "type": "paragraph",
+          "text": "The end. Everything above is fictional."
+        },
+        {
+          "type": "link",
+          "title": "Source repository",
+          "url": "https://example.org/source"
+        }
+      ],
+      "placeSlugs": [
+        "example-harbor"
+      ]
+    }
+  ],
+  "artworks": [
+    {
+      "slug": "example-grey-study",
+      "title": "Grey study, no. 3",
+      "summary": "A made-up charcoal study of overlapping rectangles.",
+      "date": "2023",
+      "cover": {
+        "src": "/media/artwork/example-grey-study/study-3.580267e3.png",
+        "alt": "A grey gradient standing in for a charcoal drawing",
+        "width": 90,
+        "height": 120
+      },
+      "tags": [
+        "charcoal"
+      ],
+      "meta": [
+        {
+          "label": "Medium",
+          "value": "Charcoal on paper"
+        },
+        {
+          "label": "Year",
+          "value": "2023"
+        },
+        {
+          "label": "Dimensions",
+          "value": "30 x 40 cm"
+        }
+      ],
+      "body": [
+        {
+          "type": "paragraph",
+          "text": "A few invented words about the work."
+        },
+        {
+          "type": "image",
+          "src": "/media/artwork/example-grey-study/study-detail.09c6e6ff.png",
+          "alt": "A grey detail of the study",
+          "width": 60,
+          "height": 60
+        }
+      ],
+      "placeSlugs": [
+        "example-harbor"
+      ]
+    }
+  ],
+  "poems": [
+    {
+      "slug": "example-quiet-ferry",
+      "title": "Le bac tranquille",
+      "summary": "Un poème inventé, avec une strophe en retrait.",
+      "date": "2024-04-12",
+      "tags": [
+        "eau"
+      ],
+      "meta": [
+        {
+          "label": "Language",
+          "value": "Français"
+        }
+      ],
+      "body": [
+        {
+          "type": "verse",
+          "stanzas": [
+            [
+              "Le bac traverse sans bruit,",
+              "la rive se déplace."
+            ],
+            [
+              "    Personne ne descend ici,",
+              "    personne n'y monte."
+            ],
+            [
+              "Seule la corde parle."
+            ]
+          ]
+        }
+      ],
+      "placeSlugs": [
+        "example-hills"
+      ]
+    },
+    {
+      "slug": "example-low-tide",
+      "title": "Low tide",
+      "summary": "A made-up poem in two stanzas, with a note.",
+      "date": "2024-05",
+      "cover": {
+        "src": "/media/poem/example-low-tide/cover.4598f8c7.png",
+        "alt": "A grey gradient standing in for a cover picture",
+        "width": 200,
+        "height": 100
+      },
+      "tags": [
+        "sea",
+        "short"
+      ],
+      "meta": [
+        {
+          "label": "Language",
+          "value": "English"
+        },
+        {
+          "label": "Form",
+          "value": "Free verse"
+        }
+      ],
+      "body": [
+        {
+          "type": "verse",
+          "stanzas": [
+            [
+              "The water goes out",
+              "and the boats lean on their sides",
+              "like tired animals."
+            ],
+            [
+              "Nobody counts the hours.",
+              "The gulls do it for us."
+            ]
+          ]
+        },
+        {
+          "type": "divider"
+        },
+        {
+          "type": "paragraph",
+          "text": "Written for nobody, in no harbour."
+        }
+      ],
+      "placeSlugs": [
+        "example-harbor"
+      ]
+    }
+  ]
+}
