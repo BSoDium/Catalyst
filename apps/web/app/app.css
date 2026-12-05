@@ -4609,18 +4609,21 @@
      soft dome, as the nav's search plate and the player's: a radial gradient from the middle of the foot, as wide as the picture and as tall as the caption's box, the page's colour held under the text and
      eased on a smoothstep (twelve stops) to nothing at the top and at the sides' far reach: no straight edge anywhere, and no more than the text needs (peak about 80 %). */
   @media not ((hover: hover) and (pointer: fine)) {
-    /* The backdrop is the TEXT BLOCK's own, a soft oval centred on the words and not on the picture or its foot (owner, 2026-11-02: "really centre it on the text block", "it can be much wider", "taller, it must not fade at
-       the bottom"): the caption's grid is one column as wide as the words (`fit-content`, left-aligned: the longest line of the title or the medium), and the ::before is that block grown by `--veil-pad-x` to each side, `--veil-pad-top` above and `--veil-pad-bottom` (more: the oval is LOWERED, owner: "we can see it wrapping around at the bottom", the round of its ends is below the card's foot) below (negative margins: the caption stays unpositioned, so the title's stretched link keeps covering the card), a pill (`border-radius`) in the page's colour at 40 %, blurred (`--veil-blur`, a Gaussian: no
-       edge, no oval to be seen). It is wider than tall, and so tall that its foot is past the card's (which clips it): the backdrop is whole to the picture's foot and falls away at the top and the sides. */
+    /* The backdrop is the TEXT BLOCK's own, centred on the words and not on the picture or its foot (owner, 2026-11-02: "really centre it on the text block", "it can be much wider", "it must not fade at the bottom"): the caption's
+       grid is one column as wide as the words (`fit-content`, left-aligned: the longest line of the title or the medium), and the ::before is that block grown by `--veil-pad-x` to each side, `--veil-pad-top` above and
+       `--veil-pad-bottom` below, past the card's foot (negative margins: the caption stays unpositioned, so the title's stretched link keeps covering the card).
+       It is the page's colour at `--veil-peak` (82 %) over the whole of the words, eased on a smoothstep to nothing over the pads above and to the right (the left and the foot are past the card's edges, which clip them):
+       no straight edge, and no filter. It was a 40 % pill blurred by 40 px: too faint to hold the type on a bright or busy picture (owner, 2026-12-05, on an iPad: "the backdrop and text should always be visible"), and a
+       blur over a hundred cards is the kind of filter a tablet pays for. With 82 % the type keeps 6:1 or more over a picture of the type's own colour, in both schemes and with either ground. */
     .wall-card {
       overflow: clip;
     }
 
     .wall {
-      --veil-pad-x: 9rem;
-      --veil-pad-top: 6rem;
-      --veil-pad-bottom: 11rem;
-      --veil-blur: 40px;
+      --veil-pad-x: 7rem;
+      --veil-pad-top: 4.5rem;
+      --veil-pad-bottom: 2rem;
+      --veil-peak: 82%;
     }
 
     .wall-caption {
@@ -4640,14 +4643,39 @@
       grid-area: 2 / 1;
     }
 
+    /* (the ramp from the top is the colour's own alpha, the ramp to the right is a mask: their product is the soft corner, and no mask has to be composited) */
     .wall-caption::before {
       content: "";
       grid-area: 1 / 1 / 3 / 2;
       z-index: -1;
       margin: calc(-1 * var(--veil-pad-top)) calc(-1 * var(--veil-pad-x)) calc(-1 * var(--veil-pad-bottom));
-      background: color-mix(in srgb, var(--label-bg) 40%, transparent);
-      border-radius: 9999px;
-      filter: blur(var(--veil-blur));
+      background: linear-gradient(
+        to bottom,
+        color-mix(in srgb, var(--label-bg) 0%, transparent) 0,
+        color-mix(in srgb, var(--label-bg) calc(var(--veil-peak) * 0.104), transparent) calc(var(--veil-pad-top) * 0.2),
+        color-mix(in srgb, var(--label-bg) calc(var(--veil-peak) * 0.352), transparent) calc(var(--veil-pad-top) * 0.4),
+        color-mix(in srgb, var(--label-bg) calc(var(--veil-peak) * 0.648), transparent) calc(var(--veil-pad-top) * 0.6),
+        color-mix(in srgb, var(--label-bg) calc(var(--veil-peak) * 0.896), transparent) calc(var(--veil-pad-top) * 0.8),
+        color-mix(in srgb, var(--label-bg) var(--veil-peak), transparent) var(--veil-pad-top)
+      );
+      -webkit-mask-image: linear-gradient(
+        to left,
+        rgb(0 0 0 / 0) 0,
+        rgb(0 0 0 / 0.104) calc(var(--veil-pad-x) * 0.2),
+        rgb(0 0 0 / 0.352) calc(var(--veil-pad-x) * 0.4),
+        rgb(0 0 0 / 0.648) calc(var(--veil-pad-x) * 0.6),
+        rgb(0 0 0 / 0.896) calc(var(--veil-pad-x) * 0.8),
+        #000 var(--veil-pad-x)
+      );
+      mask-image: linear-gradient(
+        to left,
+        rgb(0 0 0 / 0) 0,
+        rgb(0 0 0 / 0.104) calc(var(--veil-pad-x) * 0.2),
+        rgb(0 0 0 / 0.352) calc(var(--veil-pad-x) * 0.4),
+        rgb(0 0 0 / 0.648) calc(var(--veil-pad-x) * 0.6),
+        rgb(0 0 0 / 0.896) calc(var(--veil-pad-x) * 0.8),
+        #000 var(--veil-pad-x)
+      );
     }
 
     .wall-title {
