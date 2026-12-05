@@ -3,11 +3,54 @@ import { Icon } from "~/components/ui";
 import { focusScrolls } from "~/components/place-gallery";
 import { growth, widest, type Keylines } from "~/lib/photo-carousel";
 import { lastTrip, tripBleed, tripKeylines, tripLayout, tripStep } from "~/lib/trip-carousel";
+import { arrowTop, type Span } from "~/lib/arrow-place";
 
 /** How many steps the cards' fades and the weight of their type (`--g`) have between a card at the edge and the card in front. Every step is a restyle of the card, and on a tablet the cards on screen change at almost every frame of a swipe. */
 const FADE_STEPS = 12;
 /** From this share of its width a card is "in front": it draws what is dear to draw (the subject's shadow on the word), which the cards at the side do without. */
 const FRONT_FROM = 0.8;
+/** Room kept between an arrow and the text it must not cover, around it (px). */
+const ARROW_PAD = 8;
+/** How long the row must rest before the arrows find their height again (ms): a swipe moves no arrow, the card that has come to rest places them. */
+const ARROW_SETTLE_MS = 140;
+
+/**
+ * What is written on the cards in a column of the row (`[left, right]`, px in the viewport), as spans from the row's top: every line of text, the poster's SVG labels, the word and its tag, the stops'
+ * dots and every link, each clipped to the card that shows it (a card is cropped by its box), plus the picture of the card under the column's middle. Read once the row rests (`placeArrows`),
+ * never during a swipe.
+ */
+function writtenIn(layer: HTMLElement, left: number, right: number, rowTop: number): { spans: Span[]; band: Span | null } {
+  const spans: Span[] = [];
+  let band: Span | null = null;
+  const mid = (left + right) / 2;
+  for (const li of Array.from(layer.children) as HTMLElement[]) {
+    const box = li.getBoundingClientRect();
+    if (box.width < 1 || box.right <= left || box.left >= right) continue;
+    const add = (r: DOMRect) => {
+      if (r.width < 2 || r.height < 2) return; // (an empty box, or a 1 px `sr-only` one)
+      const l = Math.max(r.left, box.left);
+      const rr = Math.min(r.right, box.right);
+      if (rr - l < 1 || rr + ARROW_PAD <= left || l - ARROW_PAD >= right) return;
+      spans.push({ top: Math.max(r.top, box.top) - rowTop, bottom: Math.min(r.bottom, box.bottom) - rowTop });
+    };
+    // (the SVG's own text and the dots of the stops; the copies of the word inside a mask draw nothing of their own)
+    for (const el of Array.from(li.querySelectorAll<SVGGraphicsElement>("text, [data-slot='trip-dots'] > *"))) if (!el.closest("mask, defs") && getComputedStyle(el).visibility !== "hidden") add(el.getBoundingClientRect());
+    for (const el of Array.from(li.querySelectorAll<HTMLElement>("a, button"))) add(el.getBoundingClientRect());
+    // (the lines of HTML text, as the browser set them: one box per line, not the box of the block)
+    const walker = document.createTreeWalker(li, NodeFilter.SHOW_TEXT);
+    const range = document.createRange();
+    for (let n = walker.nextNode(); n; n = walker.nextNode()) {
+      if (!n.nodeValue?.trim() || n.parentElement?.closest("svg")) continue;
+      range.selectNodeContents(n);
+      for (const r of Array.from(range.getClientRects())) add(r);
+    }
+    if (!band && box.left <= mid && box.right >= mid) {
+      const poster = li.querySelector<HTMLElement>("[data-slot='trip-poster-box']")?.getBoundingClientRect();
+      if (poster) band = { top: Math.max(poster.top, box.top) - rowTop, bottom: Math.min(poster.bottom, box.bottom) - rowTop };
+    }
+  }
+  return { spans, band };
+}
 
 /**
  * The trip cards as a carousel in the photographs' way (components/place-gallery.tsx `Carousel`, #510): the row is a native horizontal scroller that holds nothing but an empty track with a snap
@@ -27,6 +70,8 @@ export function TripRail({ slides, names }: { slides: ReactNode[]; names: string
   const [rowHeight, setRowHeight] = useState(0);
   const [edges, setEdges] = useState({ start: false, end: true });
   const frame = useRef(0);
+  const arrows = useRef<Array<HTMLButtonElement | null>>([null, null]);
+  const settle = useRef(0);
 
   // The row's width (its height is the tallest card's).
   useLayoutEffect(() => {
@@ -98,20 +143,61 @@ export function TripRail({ slides, names }: { slides: ReactNode[]; names: string
     setEdges((prev) => (prev.start === next.start && prev.end === next.end ? prev : next));
   }, [geo, count]);
 
+  /**
+   * The arrows' height, in a row of one card across (a phone, a narrow panel): each in its own column at the side of the row, at the free place nearest to the middle of the picture under it (`lib/arrow-place.ts`), so that it covers no word, title, figure
+   * or link of the cards it sits on (owner, 2026-12-05: on a phone they landed on the trip's word and its title). Read and written once the row rests, never in a frame of a swipe. Without it (no
+   * scripts, before the row is measured) the style's middle of the row stands.
+   */
+  const placeArrows = useCallback(() => {
+    const el = scroller.current;
+    const ul = layer.current;
+    if (!el || !ul || !geo || !rowHeight) return;
+    const row = el.getBoundingClientRect();
+    for (const button of arrows.current) {
+      if (!button) continue;
+      // (only where the arrows sit on the card in front: a phone's or a narrow panel's row, one card across. In a wide row they are over the neighbours' edges, shown on hover only, and stay level in the middle)
+      if (!geo.k.single) {
+        button.style.top = "";
+        button.style.translate = "";
+        continue;
+      }
+      const cs = getComputedStyle(button);
+      const size = parseFloat(cs.height) || 40;
+      const width = parseFloat(cs.width) || size;
+      const left = button.dataset.side === "start" ? row.left + (parseFloat(cs.left) || 0) : row.right - (parseFloat(cs.right) || 0) - width;
+      const { spans, band } = writtenIn(ul, left, left + width, row.top);
+      const picture = band ?? { top: 0, bottom: row.height };
+      const top = arrowTop({ obstacles: spans, size, pad: ARROW_PAD, height: row.height, band: picture, prefer: (picture.top + picture.bottom) / 2 });
+      const value = `${top}px`;
+      if (button.style.top !== value) {
+        button.style.top = value;
+        button.style.translate = "0 0";
+      }
+    }
+  }, [geo, rowHeight]);
+
   useLayoutEffect(() => {
     place();
+    placeArrows();
+    // (the fonts and the posters' own measure can still move the text once: look again when they are in)
+    const late = window.setTimeout(placeArrows, 400);
+    void document.fonts?.ready.then(placeArrows);
     const el = scroller.current;
-    if (!el) return;
+    if (!el) return () => window.clearTimeout(late);
     const onScroll = () => {
       cancelAnimationFrame(frame.current);
       frame.current = requestAnimationFrame(place);
+      window.clearTimeout(settle.current);
+      settle.current = window.setTimeout(placeArrows, ARROW_SETTLE_MS);
     };
     el.addEventListener("scroll", onScroll, { passive: true });
     return () => {
       cancelAnimationFrame(frame.current);
+      window.clearTimeout(settle.current);
+      window.clearTimeout(late);
       el.removeEventListener("scroll", onScroll);
     };
-  }, [place, rowHeight]);
+  }, [place, placeArrows, rowHeight]);
 
   useEffect(() => () => cancelAnimationFrame(frame.current), []);
 
@@ -189,10 +275,10 @@ export function TripRail({ slides, names }: { slides: ReactNode[]; names: string
         )}
       </div>
       {/* (the arrows stay in the page and are hidden at the ends of the row: mounting and unmounting them in the middle of a swipe is a node inserted under `body`, and the page's `:has()` rules then restyle the whole document, about 20,000 elements in one frame) */}
-      <button hidden={!edges.start} type="button" aria-label="Previous trip" data-slot="scroll-row-arrow" data-side="start" onClick={() => goTo(Math.round(position()) - 1)} className="scroll-row-arrow">
+      <button ref={(b) => void (arrows.current[0] = b)} hidden={!edges.start} type="button" aria-label="Previous trip" data-slot="scroll-row-arrow" data-side="start" onClick={() => goTo(Math.round(position()) - 1)} className="scroll-row-arrow">
         <Icon name="chevron-left" size="control" />
       </button>
-      <button hidden={!edges.end} type="button" aria-label="Next trip" data-slot="scroll-row-arrow" data-side="end" onClick={() => goTo(Math.round(position()) + 1)} className="scroll-row-arrow">
+      <button ref={(b) => void (arrows.current[1] = b)} hidden={!edges.end} type="button" aria-label="Next trip" data-slot="scroll-row-arrow" data-side="end" onClick={() => goTo(Math.round(position()) + 1)} className="scroll-row-arrow">
         <Icon name="chevron-right" size="control" />
       </button>
     </div>
