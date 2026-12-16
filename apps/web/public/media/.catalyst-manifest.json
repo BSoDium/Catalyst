@@ -323,9 +323,9 @@
       "bytes": 102948
     },
     {
-      "path": "photograph/amber-gateway/photo-800w.5f07cbcb.webp",
-      "sha256": "5f07cbcb9c129fc57028841a7a56ca7ddacea6fa20ef3a2343ee1197fb6129ff",
-      "bytes": 70080
+      "path": "photograph/amber-gateway/photo-800w.8abbe4c5.webp",
+      "sha256": "8abbe4c5116fb9121608a563505f0845345ca2c046a909d09f1e20af6a10108b",
+      "bytes": 70042
     },
     {
       "path": "photograph/amber-gateway/photo.fc3a7f03.webp",
@@ -333,14 +333,14 @@
       "bytes": 83018
     },
     {
-      "path": "photograph/blue-facade/photo-800w.4cc300ab.webp",
-      "sha256": "4cc300ab485a126828e8f6d22e89ee95bb01410d9a44bac90f5c01a90bbab47d",
-      "bytes": 81966
+      "path": "photograph/blue-facade/photo-800w.099ae425.webp",
+      "sha256": "099ae42596963258f4418d1364b0dba15df04475d1dc1d3bfa551208fe95adc3",
+      "bytes": 81960
     },
     {
-      "path": "photograph/blue-facade/photo.5b5cb246.webp",
-      "sha256": "5b5cb2467e837708410e56ca624939b746913c6db808a3c125306a28f9c697e1",
-      "bytes": 113926
+      "path": "photograph/blue-facade/photo.1037b634.webp",
+      "sha256": "1037b6348e9be623e5dbcb1fd29643a32fb9e462bc6195ff5d348902cc6fb1b5",
+      "bytes": 113774
     },
     {
       "path": "photograph/bow-of-a-boat/photo-800w.4fbd3488.webp",
@@ -348,9 +348,9 @@
       "bytes": 82268
     },
     {
-      "path": "photograph/bow-of-a-boat/photo.4e8a3272.webp",
-      "sha256": "4e8a32725c5af74970cb7889264c7b761513132610fadb5847da057a9e9b40b8",
-      "bytes": 112980
+      "path": "photograph/bow-of-a-boat/photo.96a632d9.webp",
+      "sha256": "96a632d98a7be15abdc83cd23f132a8cbc92e4f118f3f082cb6a4d49c6e9d399",
+      "bytes": 112986
     },
     {
       "path": "photograph/carrying-the-float/photo-800w.e5870cd0.webp",
@@ -358,9 +358,9 @@
       "bytes": 102288
     },
     {
-      "path": "photograph/carrying-the-float/photo.0d912656.webp",
-      "sha256": "0d9126569ebc58172e2936f4c14e6c3c0bfaf82558d474b0225385247af4bd52",
-      "bytes": 107796
+      "path": "photograph/carrying-the-float/photo.73ad4288.webp",
+      "sha256": "73ad42882bb21ac23c59a128062e5bd4541b2a9640f2957c504a140c73c49d56",
+      "bytes": 107776
     },
     {
       "path": "photograph/city-from-above/photo-800w.8bcc2c8d.webp",
@@ -368,14 +368,14 @@
       "bytes": 262500
     },
     {
-      "path": "photograph/city-from-above/photo.949dc19c.webp",
-      "sha256": "949dc19caa401f7b15cf23fb3e6d9d14185690afb360202ed4c877ecbdc8fd50",
-      "bytes": 345810
+      "path": "photograph/city-from-above/photo.2be2b33e.webp",
+      "sha256": "2be2b33e54ab87979df485e3b818b2b7ad2ccd819b6e666476cd2146c8fe39db",
+      "bytes": 345904
     },
     {
-      "path": "photograph/concrete-terraces/photo-800w.8e69e75e.webp",
-      "sha256": "8e69e75ef2766eae299d72b115dba9563d827bc22e84edf772559af254ddf0bb",
-      "bytes": 74122
+      "path": "photograph/concrete-terraces/photo-800w.a305b9e2.webp",
+      "sha256": "a305b9e2cdc79dd14e5c686aaf80fb9b75361312f39e572b307c77b6823ae206",
+      "bytes": 74190
     },
     {
       "path": "photograph/concrete-terraces/photo.58bf68fc.webp",
@@ -398,9 +398,9 @@
       "bytes": 13542
     },
     {
-      "path": "photograph/flare/photo.4a275477.webp",
-      "sha256": "4a2754777b8d5e7fa87c5372c311c6ccd5cc153749fb6dfdb9f4c6b1bf0dac85",
-      "bytes": 45994
+      "path": "photograph/flare/photo.6241e755.webp",
+      "sha256": "6241e7552f58a15983ab4f66c80955d01140484238365d3c10f2199957f382d2",
+      "bytes": 46024
     },
     {
       "path": "photograph/flooded-street/photo-800w.b1633307.webp",
@@ -408,14 +408,14 @@
       "bytes": 130180
     },
     {
-      "path": "photograph/flooded-street/photo.ff185bdd.webp",
-      "sha256": "ff185bdd28e9d18ff8e7e50dd2d19eb3a7da8dbbeeb198c42d55c8729f1dcd00",
-      "bytes": 163074
+      "path": "photograph/flooded-street/photo.443bad9a.webp",
+      "sha256": "443bad9ac86481d9c54f3c80309eb18ea230bbeef868499738dd211773724d32",
+      "bytes": 162998
     },
     {
-      "path": "photograph/flower-bearers/photo-800w.12b0587f.webp",
-      "sha256": "12b0587f9cbaf0c65fb12e12d49b23acec69253abaad89ba7abca4ab8a051973",
-      "bytes": 94742
+      "path": "photograph/flower-bearers/photo-800w.b7404f30.webp",
+      "sha256": "b7404f30d0fd4b10713792398f18b7d13fa1343240bb8d74ae86fe031cd96e1d",
+      "bytes": 94778
     },
     {
       "path": "photograph/flower-bearers/photo.ddbd983c.webp",
@@ -423,44 +423,44 @@
       "bytes": 120314
     },
     {
-      "path": "photograph/golden-hour-on-the-train/photo-800w.2180b14e.webp",
-      "sha256": "2180b14e1b46d5399eb821188171fea33a5f99e4ea8a9baf7b07af80d0464ab7",
-      "bytes": 31518
+      "path": "photograph/golden-hour-on-the-train/photo-800w.915193a2.webp",
+      "sha256": "915193a2b58ceb83017ff8b6335ab3474abaf188d76a57bdc620fdad0502c819",
+      "bytes": 31484
     },
     {
-      "path": "photograph/golden-hour-on-the-train/photo.6768f98e.webp",
-      "sha256": "6768f98e02459031a52f70b9e207a021943aaeb5c5105e8ef7158cd34dded81b",
-      "bytes": 57912
+      "path": "photograph/golden-hour-on-the-train/photo.40714cfe.webp",
+      "sha256": "40714cfee03df9fe69a0ec112c02443b215996e77fe19a762f40c766afa3e4d9",
+      "bytes": 57928
     },
     {
-      "path": "photograph/minaret-and-rooftops/photo-800w.c93aa31b.webp",
-      "sha256": "c93aa31b57990934ef285509e091c771ba187b2f546b1a210a5af3bc531eb5ba",
-      "bytes": 77542
+      "path": "photograph/minaret-and-rooftops/photo-800w.35ecdf0b.webp",
+      "sha256": "35ecdf0bdda52549bbe81b3edbe3ee1001231e48ee8219e18102c0c7d7a31c6c",
+      "bytes": 77638
     },
     {
-      "path": "photograph/minaret-and-rooftops/photo.02045418.webp",
-      "sha256": "02045418e279af8905dc3a13cc1d7c4511a11e2f2674d36b8e09fbbf302521e7",
-      "bytes": 122172
+      "path": "photograph/minaret-and-rooftops/photo.1c7511f8.webp",
+      "sha256": "1c7511f89540a716931e6056c85599329516b3034a4a1a76e09190dac696fc0f",
+      "bytes": 122150
     },
     {
-      "path": "photograph/orange-train/photo-800w.7c34f1e8.webp",
-      "sha256": "7c34f1e872128a2a6f1b1f7f6a7fe273dcd22ef468b231f9b61f506312c043b8",
-      "bytes": 39736
+      "path": "photograph/orange-train/photo-800w.e7a39db9.webp",
+      "sha256": "e7a39db94f2e212f4906c6aa71e625363150b97a8ddb703947c05cda4d32af3f",
+      "bytes": 39822
     },
     {
-      "path": "photograph/orange-train/photo.a7408ca6.webp",
-      "sha256": "a7408ca662eefaff5ae79fdba4facf5919f797142b9e981a5b16a943c64accf1",
+      "path": "photograph/orange-train/photo.2a67f6be.webp",
+      "sha256": "2a67f6be16ae1d2cb23fb369bc1ab6f8f6cf06844c615fabaf6c34d4556c2c98",
       "bytes": 49964
     },
     {
-      "path": "photograph/painted-boats/photo-800w.8de24aef.webp",
-      "sha256": "8de24aef57ea70e12add4d2de7a08e7a8d0ced928bae5f3ee2b18d2efa4e3a11",
-      "bytes": 117182
+      "path": "photograph/painted-boats/photo-800w.f3ea1fbd.webp",
+      "sha256": "f3ea1fbd9a9eeccbc10cb21620a039649a0f3057df5775e26acdc96c5a9c9700",
+      "bytes": 117144
     },
     {
-      "path": "photograph/painted-boats/photo.972ece3b.webp",
-      "sha256": "972ece3b2c0e29f85a177b501b8b11c0ec5a2a4bce01c1e56f335df6a4e2d9fa",
-      "bytes": 232102
+      "path": "photograph/painted-boats/photo.9f0644f5.webp",
+      "sha256": "9f0644f53bbb93de7d514d0ce6da51aed551a76a4aff270c6fe2fa34d34662bb",
+      "bytes": 232130
     },
     {
       "path": "photograph/palm-and-flags/photo-800w.02962746.webp",
@@ -478,19 +478,19 @@
       "bytes": 95648
     },
     {
-      "path": "photograph/speedboat-on-the-napo/photo-800w.a76de00d.webp",
-      "sha256": "a76de00d04618aaa4df43b55b68c4e424bd5815f9f0449efb855b53220f90e5f",
-      "bytes": 59746
+      "path": "photograph/speedboat-on-the-napo/photo-800w.3edd9aa9.webp",
+      "sha256": "3edd9aa92551c1bcb2c329bc79204df5c0ec46432b5134120e01f81f70dc72a0",
+      "bytes": 59750
     },
     {
-      "path": "photograph/speedboat-on-the-napo/photo.e9ea0302.webp",
-      "sha256": "e9ea0302f0538d0091fd8b14605d3722b50580ed3aac787249cead5b5ff61e6d",
-      "bytes": 74502
+      "path": "photograph/speedboat-on-the-napo/photo.cb07298b.webp",
+      "sha256": "cb07298b5e76690a3a8a02edd3bc2d29d458fd6ee946d0b954fdcf57ecd9c8f0",
+      "bytes": 74568
     },
     {
-      "path": "photograph/unloading-at-the-bank/photo-800w.fb6f836d.webp",
-      "sha256": "fb6f836d83ef0064a5daf8e3a9d4a73ebdf9f8951dc0dafd6fa813a57b061e65",
-      "bytes": 269366
+      "path": "photograph/unloading-at-the-bank/photo-800w.11545eae.webp",
+      "sha256": "11545eaefde6953b22624ab8cebc25b4bbb55bdfea2b541ef173d1180f5a2de2",
+      "bytes": 269382
     },
     {
       "path": "photograph/unloading-at-the-bank/photo.0dcaccfe.webp",
@@ -498,14 +498,14 @@
       "bytes": 330994
     },
     {
-      "path": "photograph/wake/photo-800w.be7c698c.webp",
-      "sha256": "be7c698c307bd1a5ece69d7c9025566f5356d04cfef83ecd970b80c152569e69",
-      "bytes": 66724
+      "path": "photograph/wake/photo-800w.33e12db2.webp",
+      "sha256": "33e12db2cd77f7a8039db2cb36a66b55c1cbbe29931cbfb78e746e0991e047e2",
+      "bytes": 66758
     },
     {
-      "path": "photograph/wake/photo.0fa0d9dc.webp",
-      "sha256": "0fa0d9dc312c6bfbca9c38c01903dc8d5d62c527fd7070c0a2fca14081c0127a",
-      "bytes": 99098
+      "path": "photograph/wake/photo.1098dcce.webp",
+      "sha256": "1098dcce96bfde369b0c325077271475166cf0d10b993de83e0f63ce7c77513f",
+      "bytes": 99066
     },
     {
       "path": "photograph/walkway-at-dusk/photo-800w.e0a3ca83.webp",
@@ -513,24 +513,24 @@
       "bytes": 83278
     },
     {
-      "path": "photograph/walkway-at-dusk/photo.f576c0bb.webp",
-      "sha256": "f576c0bb63d628f38582af14166ad984bf282bb094193fd2c017815b62f82f7e",
-      "bytes": 105054
+      "path": "photograph/walkway-at-dusk/photo.7edf6a91.webp",
+      "sha256": "7edf6a9117ce49e2da7de3b37c5c67a2cf70a5081d9bfccb49a9a31317220da4",
+      "bytes": 105138
     },
     {
-      "path": "photograph/watermelons-on-deck/photo-800w.636f8321.webp",
-      "sha256": "636f83212f55110e5cf8ab910ef6a8835476fdd27e74454426977374bc064c0c",
-      "bytes": 95322
+      "path": "photograph/watermelons-on-deck/photo-800w.64e1cfe0.webp",
+      "sha256": "64e1cfe0863184705f5062d0916de10ea7a24ea86b7f600ce5d0b7f77d0fa351",
+      "bytes": 95296
     },
     {
-      "path": "photograph/watermelons-on-deck/photo.9ef0ee98.webp",
-      "sha256": "9ef0ee98f8766ef580f9d6e52c7e5eddbe192e27591c4c4285c74735d04609c0",
-      "bytes": 178888
+      "path": "photograph/watermelons-on-deck/photo.b807a361.webp",
+      "sha256": "b807a36179256ca56e6a7fe6efbc12d063e8a74cc0059cee0491f592827d6144",
+      "bytes": 178916
     },
     {
-      "path": "poem/crepuscule-grec/cover-800w.37b36722.webp",
-      "sha256": "37b367221e61433988395af47b78822805b604769116f1526ce8430b122e0c36",
-      "bytes": 109138
+      "path": "poem/crepuscule-grec/cover-800w.114c43ed.webp",
+      "sha256": "114c43ed2197422137d38bc2d0d64cf69db5ebd4dc273b077c0ff3930b6f79c2",
+      "bytes": 109102
     },
     {
       "path": "poem/crepuscule-grec/cover.fddc8eb1.webp",
@@ -578,9 +578,9 @@
       "bytes": 406559
     },
     {
-      "path": "project/amaze-me/cover-800w.640a2e7d.webp",
-      "sha256": "640a2e7d0b0716c68f28d84c3a50df1646033e0d209cd102227d37ad285fbf60",
-      "bytes": 75172
+      "path": "project/amaze-me/cover-800w.14a58346.webp",
+      "sha256": "14a58346f38aa36577c0872670e21057394a69c14857cb3bf09e1c4fd3043c4c",
+      "bytes": 75182
     },
     {
       "path": "project/amaze-me/cover.1b57f338.webp",
@@ -588,9 +588,9 @@
       "bytes": 320242
     },
     {
-      "path": "project/avatar/cover-800w.0dc1c78b.webp",
-      "sha256": "0dc1c78bb935df958fbbed9c6e5b9cb546155a9bd0ae1e6830b21370524bdee4",
-      "bytes": 8628
+      "path": "project/avatar/cover-800w.3d07a4f3.webp",
+      "sha256": "3d07a4f31ec5941c5655f3b28ed131e1a5ee2b0dece91cc20a026189fbaa7519",
+      "bytes": 8626
     },
     {
       "path": "project/avatar/cover.d714690b.webp",
@@ -598,9 +598,9 @@
       "bytes": 30492
     },
     {
-      "path": "project/carbon-atlas/cover-800w.0196ee1c.webp",
-      "sha256": "0196ee1c90e711a914fcb8d82a0507ccea0b31512b82440b93ac213a9230034a",
-      "bytes": 24098
+      "path": "project/carbon-atlas/cover-800w.c130824f.webp",
+      "sha256": "c130824ffeddcacff9cafb8b77f576fbedbfe0b50ea4babe242a4dbf58e3ce76",
+      "bytes": 24108
     },
     {
       "path": "project/carbon-atlas/cover.78a12aa3.webp",
@@ -608,9 +608,9 @@
       "bytes": 122730
     },
     {
-      "path": "project/clifford/cover-800w.0d26b7de.webp",
-      "sha256": "0d26b7de99470a52aa68ef7d4b839f8780293d05581d2c2d26c1bc2445ac64c9",
-      "bytes": 27732
+      "path": "project/clifford/cover-800w.d3d7adce.webp",
+      "sha256": "d3d7adce91cb78073074d34d05afcef1b852a2355a654c7e26cce6539c4e451c",
+      "bytes": 27728
     },
     {
       "path": "project/clifford/cover.c2b7bd96.webp",
@@ -618,9 +618,9 @@
       "bytes": 54316
     },
     {
-      "path": "project/cron/cover-800w.2804e098.webp",
-      "sha256": "2804e098d542c15662238414daaa031a15ff91d8dcc5784092c172887fdb4ce6",
-      "bytes": 23996
+      "path": "project/cron/cover-800w.3e23496a.webp",
+      "sha256": "3e23496a400be389e8076fb1d6f955018b606dce73a0c2527eb62a975f3f8e40",
+      "bytes": 24008
     },
     {
       "path": "project/cron/cover.a5cbd872.webp",
@@ -638,9 +638,9 @@
       "bytes": 449640
     },
     {
-      "path": "project/escape-ui/cover-800w.9bc9dae2.webp",
-      "sha256": "9bc9dae2f94aa0edd41f8607b55f7644b110039eba7073b8e3f4b1fd405a26f8",
-      "bytes": 28904
+      "path": "project/escape-ui/cover-800w.8b4bc1d8.webp",
+      "sha256": "8b4bc1d8ef8fa583a5541c22b1ccc98a123ae6e33cb74ac3e04efabbd94431bf",
+      "bytes": 28860
     },
     {
       "path": "project/escape-ui/cover.2a04f3cb.webp",
@@ -668,9 +668,9 @@
       "bytes": 149886
     },
     {
-      "path": "project/kanop-auth/cover-800w.09d5f240.webp",
-      "sha256": "09d5f240828ef83095a3cd1dd490577051f59805ba635a0e3364909d6bc6d5b2",
-      "bytes": 32302
+      "path": "project/kanop-auth/cover-800w.4fc9b1fd.webp",
+      "sha256": "4fc9b1fd28351e1025072fb20c379ee647b028f16c146d3320a173ff5c7f6981",
+      "bytes": 32386
     },
     {
       "path": "project/kanop-auth/cover.b10b086b.webp",
@@ -678,9 +678,9 @@
       "bytes": 218526
     },
     {
-      "path": "project/kanop-chat/cover-800w.3384f21c.webp",
-      "sha256": "3384f21cf0a4ef0565a4e3b163d6c32716e2164396ed7c8b25694d5bb86214d9",
-      "bytes": 27556
+      "path": "project/kanop-chat/cover-800w.a09acbef.webp",
+      "sha256": "a09acbefc4bd32357aee6d6292c2d86b7f768b2ed65f37d360c4a0b6b7869199",
+      "bytes": 27562
     },
     {
       "path": "project/kanop-chat/cover.62a1ce68.webp",
@@ -688,9 +688,9 @@
       "bytes": 141448
     },
     {
-      "path": "project/kanop-platform/cover-800w.f4a3f23b.webp",
-      "sha256": "f4a3f23bb7ba08ef49e7921ea863f7b8b9451c06d5096863b63e1c777111d5f5",
-      "bytes": 102056
+      "path": "project/kanop-platform/cover-800w.7eb8856d.webp",
+      "sha256": "7eb8856d2b4d2ab9dee1fb1b30b800fef375abc1cda6e20fb540b04c5644765d",
+      "bytes": 102076
     },
     {
       "path": "project/kanop-platform/cover.21fdfbad.webp",
@@ -728,9 +728,9 @@
       "bytes": 81700
     },
     {
-      "path": "project/mui-joy-palette-generator/cover-800w.63ca49db.webp",
-      "sha256": "63ca49dbe4dffeec110d64ad73a84ce9ea3478de2a57997512b4c04cfb54ae3b",
-      "bytes": 26716
+      "path": "project/mui-joy-palette-generator/cover-800w.678bd0ad.webp",
+      "sha256": "678bd0ad7eca6de8e9ce3cd599572061a5a5eb4011f4aa5020c0082e14897ebf",
+      "bytes": 26746
     },
     {
       "path": "project/mui-joy-palette-generator/cover.9b6eebd5.webp",
@@ -763,9 +763,9 @@
       "bytes": 55332
     },
     {
-      "path": "project/pconsole/cover-800w.e41fc359.webp",
-      "sha256": "e41fc3597e649322164e9a5fb60274c1d011cffbba12d8a4d6ceec049a37b603",
-      "bytes": 35554
+      "path": "project/pconsole/cover-800w.6251918d.webp",
+      "sha256": "6251918d9e4ebd234b68e3fdc4d98f7688478b1439c93a72d642d0286d66469c",
+      "bytes": 35582
     },
     {
       "path": "project/pconsole/cover.e108dc29.webp",
@@ -793,9 +793,9 @@
       "bytes": 57134
     },
     {
-      "path": "project/randomite/cover-800w.e7f41e56.webp",
-      "sha256": "e7f41e56763e1e655db25f7a16fcf3fbe9e8ea62ca5e0963212d9a87b704603e",
-      "bytes": 31410
+      "path": "project/randomite/cover-800w.93e77fa8.webp",
+      "sha256": "93e77fa85daae9a4f98f095f859e708aac36e6bc25301c29cb28d3fa8784f67f",
+      "bytes": 31398
     },
     {
       "path": "project/randomite/cover.411753a6.webp",
@@ -803,9 +803,9 @@
       "bytes": 141960
     },
     {
-      "path": "project/raycast-capture-and-create/cover-800w.781d3cfc.webp",
-      "sha256": "781d3cfc7602acb98428b51d2ed91c9bffeff5b82954762c86ad7ee59fa7f3f3",
-      "bytes": 21962
+      "path": "project/raycast-capture-and-create/cover-800w.48e044b2.webp",
+      "sha256": "48e044b2ac415aa74932a870ffee0920d34b4db45eff67fb2c9cd13fadd1d45b",
+      "bytes": 21958
     },
     {
       "path": "project/raycast-capture-and-create/cover.10ce1cd2.webp",
@@ -833,9 +833,9 @@
       "bytes": 19208
     },
     {
-      "path": "project/spinel/cover-800w.e6872ae8.webp",
-      "sha256": "e6872ae8d9ed17285a4799718a130e460cac6df9e975dfb91858735032b90342",
-      "bytes": 13446
+      "path": "project/spinel/cover-800w.e0d31c08.webp",
+      "sha256": "e0d31c082e872b0ebe0606c20c20ae4a99db3d180e7ccb4b6eba9ac67b8ba703",
+      "bytes": 13424
     },
     {
       "path": "project/spinel/cover.4f920ebd.webp",
@@ -853,9 +853,9 @@
       "bytes": 203334
     },
     {
-      "path": "project/tauniqo-slide-editor/cover-800w.4a3c3b60.webp",
-      "sha256": "4a3c3b60dc7a556c4fc132122b133de1b1b84a4648ef9fe52014bb667d966777",
-      "bytes": 22122
+      "path": "project/tauniqo-slide-editor/cover-800w.0598d5f8.webp",
+      "sha256": "0598d5f849c1472dc2ce2522d4b0978de87c301e348ee1d5a5f90bcb24b2f424",
+      "bytes": 22054
     },
     {
       "path": "project/tauniqo-slide-editor/cover.e4f162a0.webp",
@@ -883,8 +883,8 @@
       "bytes": 17838
     },
     {
-      "path": "project/wave-engine/cover-800w.0afe2eb9.webp",
-      "sha256": "0afe2eb91aa1c68f0e278ffe5fc60a5a8369de7c97ed71a64576838948dfc4ed",
+      "path": "project/wave-engine/cover-800w.228e4456.webp",
+      "sha256": "228e44562f1217b45773c65589e8d474c93923c44c5065e30278cc149293555a",
       "bytes": 7024
     },
     {
@@ -943,9 +943,9 @@
       "bytes": 13598
     },
     {
-      "path": "routes/trip-06/image.daf57215.webp",
-      "sha256": "daf572155be1f468a6ae13f038ae0937f658ee86fa10ac4b2bc5d308c81f0b74",
-      "bytes": 36572
+      "path": "routes/trip-06/image.d699e3cf.webp",
+      "sha256": "d699e3cf24f3e451209cd7cf49ac041992681703232e1058eda9305894b529a0",
+      "bytes": 36476
     },
     {
       "path": "routes/trip-07/image-800w.4dcc4cae.webp",

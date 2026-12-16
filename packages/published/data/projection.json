@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "dataVersion": {
-    "commit": "6e1f366d38b1a6509d36312bcebd549e895f334a",
-    "date": "2026-12-03"
+    "commit": "a3969be52c86d452ef7854f36795cadd04095098",
+    "date": "2026-12-16"
   },
   "places": [
     {
@@ -5073,7 +5073,7 @@
         "end": "2025-04"
       },
       "image": {
-        "src": "/media/routes/trip-06/image.daf57215.webp",
+        "src": "/media/routes/trip-06/image.d699e3cf.webp",
         "width": 1274,
         "height": 1280,
         "alt": "Sand dunes in the Algerian Sahara under a hazy golden sunrise, the low sun above a flat horizon",
@@ -5822,7 +5822,7 @@
         "width": 1824,
         "height": 1323,
         "small": {
-          "src": "/media/project/amaze-me/cover-800w.640a2e7d.webp",
+          "src": "/media/project/amaze-me/cover-800w.14a58346.webp",
           "width": 800,
           "height": 580
         }
@@ -5881,7 +5881,7 @@
         "width": 1824,
         "height": 1323,
         "small": {
-          "src": "/media/project/avatar/cover-800w.0dc1c78b.webp",
+          "src": "/media/project/avatar/cover-800w.3d07a4f3.webp",
           "width": 800,
           "height": 580
         }
@@ -5943,7 +5943,7 @@
         "width": 1824,
         "height": 1323,
         "small": {
-          "src": "/media/project/carbon-atlas/cover-800w.0196ee1c.webp",
+          "src": "/media/project/carbon-atlas/cover-800w.c130824f.webp",
           "width": 800,
           "height": 580
         }
@@ -5988,7 +5988,7 @@
         "width": 1200,
         "height": 700,
         "small": {
-          "src": "/media/project/clifford/cover-800w.0d26b7de.webp",
+          "src": "/media/project/clifford/cover-800w.d3d7adce.webp",
           "width": 800,
           "height": 467
         }
@@ -6074,7 +6074,7 @@
         "width": 2744,
         "height": 1412,
         "small": {
-          "src": "/media/project/cron/cover-800w.2804e098.webp",
+          "src": "/media/project/cron/cover-800w.3e23496a.webp",
           "width": 800,
           "height": 412
         }
@@ -6222,7 +6222,7 @@
         "width": 1920,
         "height": 1773,
         "small": {
-          "src": "/media/project/escape-ui/cover-800w.9bc9dae2.webp",
+          "src": "/media/project/escape-ui/cover-800w.8b4bc1d8.webp",
           "width": 800,
           "height": 739
         }
@@ -6468,7 +6468,7 @@
         "width": 1920,
         "height": 1112,
         "small": {
-          "src": "/media/project/kanop-auth/cover-800w.09d5f240.webp",
+          "src": "/media/project/kanop-auth/cover-800w.4fc9b1fd.webp",
           "width": 800,
           "height": 463
         }
@@ -6517,7 +6517,7 @@
         "width": 1920,
         "height": 1335,
         "small": {
-          "src": "/media/project/kanop-chat/cover-800w.3384f21c.webp",
+          "src": "/media/project/kanop-chat/cover-800w.a09acbef.webp",
           "width": 800,
           "height": 556
         }
@@ -6572,7 +6572,7 @@
         "width": 1920,
         "height": 1058,
         "small": {
-          "src": "/media/project/kanop-platform/cover-800w.f4a3f23b.webp",
+          "src": "/media/project/kanop-platform/cover-800w.7eb8856d.webp",
           "width": 800,
           "height": 441
         }
@@ -6955,7 +6955,7 @@
         "width": 1897,
         "height": 1588,
         "small": {
-          "src": "/media/project/mui-joy-palette-generator/cover-800w.63ca49db.webp",
+          "src": "/media/project/mui-joy-palette-generator/cover-800w.678bd0ad.webp",
           "width": 800,
           "height": 670
         }
@@ -7187,7 +7187,7 @@
         "width": 1598,
         "height": 861,
         "small": {
-          "src": "/media/project/pconsole/cover-800w.e41fc359.webp",
+          "src": "/media/project/pconsole/cover-800w.6251918d.webp",
           "width": 800,
           "height": 431
         }
@@ -7395,7 +7395,7 @@
         "width": 1897,
         "height": 1323,
         "small": {
-          "src": "/media/project/randomite/cover-800w.e7f41e56.webp",
+          "src": "/media/project/randomite/cover-800w.93e77fa8.webp",
           "width": 800,
           "height": 558
         }
@@ -7448,7 +7448,7 @@
         "width": 1652,
         "height": 1041,
         "small": {
-          "src": "/media/project/raycast-capture-and-create/cover-800w.781d3cfc.webp",
+          "src": "/media/project/raycast-capture-and-create/cover-800w.48e044b2.webp",
           "width": 800,
           "height": 504
         }
@@ -7645,7 +7645,7 @@
         "width": 1213,
         "height": 869,
         "small": {
-          "src": "/media/project/spinel/cover-800w.e6872ae8.webp",
+          "src": "/media/project/spinel/cover-800w.e0d31c08.webp",
           "width": 800,
           "height": 573
         }
@@ -7765,7 +7765,7 @@
         "width": 1920,
         "height": 1112,
         "small": {
-          "src": "/media/project/tauniqo-slide-editor/cover-800w.4a3c3b60.webp",
+          "src": "/media/project/tauniqo-slide-editor/cover-800w.0598d5f8.webp",
           "width": 800,
           "height": 463
         }
@@ -7956,7 +7956,7 @@
         "width": 1920,
         "height": 1080,
         "small": {
-          "src": "/media/project/wave-engine/cover-800w.0afe2eb9.webp",
+          "src": "/media/project/wave-engine/cover-800w.228e4456.webp",
           "width": 800,
           "height": 450
         }
@@ -9328,7 +9328,7 @@
         "width": 1500,
         "height": 909,
         "small": {
-          "src": "/media/poem/crepuscule-grec/cover-800w.37b36722.webp",
+          "src": "/media/poem/crepuscule-grec/cover-800w.114c43ed.webp",
           "width": 800,
           "height": 485
         }
@@ -9744,7 +9744,7 @@
         "width": 854,
         "height": 1280,
         "small": {
-          "src": "/media/photograph/amber-gateway/photo-800w.5f07cbcb.webp",
+          "src": "/media/photograph/amber-gateway/photo-800w.8abbe4c5.webp",
           "width": 800,
           "height": 1199
         }
@@ -9795,12 +9795,12 @@
       "summary": "Close view of a building facade made of pale blue vertical panels and rows of narrow windows.",
       "date": "2025-09-15",
       "cover": {
-        "src": "/media/photograph/blue-facade/photo.5b5cb246.webp",
+        "src": "/media/photograph/blue-facade/photo.1037b634.webp",
         "alt": "Close view of a building facade made of pale blue vertical panels and rows of narrow windows",
         "width": 1022,
         "height": 1280,
         "small": {
-          "src": "/media/photograph/blue-facade/photo-800w.4cc300ab.webp",
+          "src": "/media/photograph/blue-facade/photo-800w.099ae425.webp",
           "width": 800,
           "height": 1002
         }
@@ -9847,7 +9847,7 @@
       "summary": "The bow of a cargo boat loaded with sacks, a small flag on its mast, somewhere on the Amazon in Brazil.",
       "date": "2025-08-20",
       "cover": {
-        "src": "/media/photograph/bow-of-a-boat/photo.4e8a3272.webp",
+        "src": "/media/photograph/bow-of-a-boat/photo.96a632d9.webp",
         "alt": "The bow of a boat loaded with sacks, a small red-and-white flag on a mast, crossing a wide river under a blue sky and clouds",
         "width": 964,
         "height": 1280,
@@ -9902,7 +9902,7 @@
       "summary": "Men in white shirts and black ties carry a heavy gilded float of candles and flowers during a procession.",
       "date": "2025-09-13",
       "cover": {
-        "src": "/media/photograph/carrying-the-float/photo.0d912656.webp",
+        "src": "/media/photograph/carrying-the-float/photo.73ad4288.webp",
         "alt": "Men in white shirts and black ties carry a heavy gilded float of candles and flowers during a procession",
         "width": 846,
         "height": 1280,
@@ -9954,7 +9954,7 @@
       "summary": "Aerial view of a dense city of low buildings stretching to the mountains, a cluster of towers in the foreground under a cloudy sky.",
       "date": "2025-09-17",
       "cover": {
-        "src": "/media/photograph/city-from-above/photo.949dc19c.webp",
+        "src": "/media/photograph/city-from-above/photo.2be2b33e.webp",
         "alt": "Aerial view of a dense city of low buildings stretching to the mountains, a cluster of towers in the foreground under a cloudy sky",
         "width": 964,
         "height": 1280,
@@ -10011,7 +10011,7 @@
         "width": 1031,
         "height": 1280,
         "small": {
-          "src": "/media/photograph/concrete-terraces/photo-800w.8e69e75e.webp",
+          "src": "/media/photograph/concrete-terraces/photo-800w.a305b9e2.webp",
           "width": 800,
           "height": 993
         }
@@ -10110,7 +10110,7 @@
       "summary": "A man in a dark beanie raises a burning red flare, lit against black, silhouettes and a phone in the foreground.",
       "date": "2026-11",
       "cover": {
-        "src": "/media/photograph/flare/photo.4a275477.webp",
+        "src": "/media/photograph/flare/photo.6241e755.webp",
         "alt": "A man in a dark beanie holds up a burning red flare that lights his face and trails smoke, in an almost black scene; silhouetted heads and a phone screen in the foreground",
         "width": 1280,
         "height": 1180,
@@ -10166,7 +10166,7 @@
       "summary": "A busy street after rain: a horse-drawn cart loaded with goods, a bus, a taxi and a man in a striped robe standing in the water.",
       "date": "2025-08-08",
       "cover": {
-        "src": "/media/photograph/flooded-street/photo.ff185bdd.webp",
+        "src": "/media/photograph/flooded-street/photo.443bad9a.webp",
         "alt": "A busy street after rain: a horse-drawn cart loaded with goods, a bus, a taxi and a man in a striped robe standing in the water",
         "width": 964,
         "height": 1280,
@@ -10223,7 +10223,7 @@
         "width": 986,
         "height": 1280,
         "small": {
-          "src": "/media/photograph/flower-bearers/photo-800w.12b0587f.webp",
+          "src": "/media/photograph/flower-bearers/photo-800w.b7404f30.webp",
           "width": 800,
           "height": 1039
         }
@@ -10270,12 +10270,12 @@
       "summary": "Low sun through the window of an ONCF carriage on the line to Safi, numbered seats in the foreground.",
       "date": "2025-07-17",
       "cover": {
-        "src": "/media/photograph/golden-hour-on-the-train/photo.6768f98e.webp",
+        "src": "/media/photograph/golden-hour-on-the-train/photo.40714cfe.webp",
         "alt": "Low sun glows through the window of a train carriage, with numbered seats in the foreground",
         "width": 1280,
         "height": 964,
         "small": {
-          "src": "/media/photograph/golden-hour-on-the-train/photo-800w.2180b14e.webp",
+          "src": "/media/photograph/golden-hour-on-the-train/photo-800w.915193a2.webp",
           "width": 800,
           "height": 602
         }
@@ -10322,12 +10322,12 @@
       "summary": "A tall brick minaret and a small green-domed mosque among flat rooftops and trees, under a pale sky.",
       "date": "2025-08-08",
       "cover": {
-        "src": "/media/photograph/minaret-and-rooftops/photo.02045418.webp",
+        "src": "/media/photograph/minaret-and-rooftops/photo.1c7511f8.webp",
         "alt": "A tall brick minaret and a small green-domed mosque among flat rooftops and trees, under a pale sky",
         "width": 1123,
         "height": 1280,
         "small": {
-          "src": "/media/photograph/minaret-and-rooftops/photo-800w.c93aa31b.webp",
+          "src": "/media/photograph/minaret-and-rooftops/photo-800w.35ecdf0b.webp",
           "width": 800,
           "height": 912
         }
@@ -10374,12 +10374,12 @@
       "summary": "The side of a cream and orange train under overhead wires, a half-built concrete building behind it against a blue sky.",
       "date": "2025-07-17",
       "cover": {
-        "src": "/media/photograph/orange-train/photo.a7408ca6.webp",
+        "src": "/media/photograph/orange-train/photo.2a67f6be.webp",
         "alt": "The side of a cream and orange train under overhead wires, a half-built concrete building behind it against a blue sky",
         "width": 937,
         "height": 1280,
         "small": {
-          "src": "/media/photograph/orange-train/photo-800w.7c34f1e8.webp",
+          "src": "/media/photograph/orange-train/photo-800w.e7a39db9.webp",
           "width": 800,
           "height": 1093
         }
@@ -10426,12 +10426,12 @@
       "summary": "The raised prows of brightly painted wooden boats on a beach, covered in colourful patterns and Arabic script.",
       "date": "2025-08-08",
       "cover": {
-        "src": "/media/photograph/painted-boats/photo.972ece3b.webp",
+        "src": "/media/photograph/painted-boats/photo.9f0644f5.webp",
         "alt": "The raised prows of brightly painted wooden boats on a beach, covered in colourful patterns and Arabic script",
         "width": 1279,
         "height": 1280,
         "small": {
-          "src": "/media/photograph/painted-boats/photo-800w.8de24aef.webp",
+          "src": "/media/photograph/painted-boats/photo-800w.f3ea1fbd.webp",
           "width": 800,
           "height": 801
         }
@@ -10581,12 +10581,12 @@
       "summary": "Inside the fast boat up the Napo, between the Amazon and the border with Ecuador.",
       "date": "2025-09-03",
       "cover": {
-        "src": "/media/photograph/speedboat-on-the-napo/photo.e9ea0302.webp",
+        "src": "/media/photograph/speedboat-on-the-napo/photo.cb07298b.webp",
         "alt": "Inside a speedboat with an orange cabin, a passenger in a grey T-shirt stepping down toward the open door at the bow",
         "width": 957,
         "height": 1280,
         "small": {
-          "src": "/media/photograph/speedboat-on-the-napo/photo-800w.a76de00d.webp",
+          "src": "/media/photograph/speedboat-on-the-napo/photo-800w.3edd9aa9.webp",
           "width": 800,
           "height": 1070
         }
@@ -10639,7 +10639,7 @@
         "width": 920,
         "height": 1280,
         "small": {
-          "src": "/media/photograph/unloading-at-the-bank/photo-800w.fb6f836d.webp",
+          "src": "/media/photograph/unloading-at-the-bank/photo-800w.11545eae.webp",
           "width": 800,
           "height": 1113
         }
@@ -10689,12 +10689,12 @@
       "summary": "Three passengers lean on the rail of a ferry and watch the white wake behind it on a dark blue sea.",
       "date": "2025-07-13",
       "cover": {
-        "src": "/media/photograph/wake/photo.0fa0d9dc.webp",
+        "src": "/media/photograph/wake/photo.1098dcce.webp",
         "alt": "Three passengers lean on the rail of a ferry and watch the white wake behind it on a dark blue sea",
         "width": 1079,
         "height": 1280,
         "small": {
-          "src": "/media/photograph/wake/photo-800w.be7c698c.webp",
+          "src": "/media/photograph/wake/photo-800w.33e12db2.webp",
           "width": 800,
           "height": 949
         }
@@ -10741,7 +10741,7 @@
       "summary": "A person walks along a wet riverside walkway beside a metal railing as the sun breaks through grey clouds.",
       "date": "2025-08-08",
       "cover": {
-        "src": "/media/photograph/walkway-at-dusk/photo.f576c0bb.webp",
+        "src": "/media/photograph/walkway-at-dusk/photo.7edf6a91.webp",
         "alt": "A person walks along a wet riverside walkway beside a metal railing as the sun breaks through grey clouds",
         "width": 964,
         "height": 1280,
@@ -10793,12 +10793,12 @@
       "summary": "A narrow passage between stacks of watermelons on the deck of a river boat on the Amazon in Brazil, bags of onions hanging overhead.",
       "date": "2025-08-22",
       "cover": {
-        "src": "/media/photograph/watermelons-on-deck/photo.9ef0ee98.webp",
+        "src": "/media/photograph/watermelons-on-deck/photo.b807a361.webp",
         "alt": "A narrow passage between stacks of watermelons on a boat deck, bags of onions hanging overhead",
         "width": 1279,
         "height": 1280,
         "small": {
-          "src": "/media/photograph/watermelons-on-deck/photo-800w.636f8321.webp",
+          "src": "/media/photograph/watermelons-on-deck/photo-800w.64e1cfe0.webp",
           "width": 800,
           "height": 801
         }
