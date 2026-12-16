@@ -976,6 +976,16 @@
       "path": "routes/trip-10/image.22358507.webp",
       "sha256": "223585070fc332990df5bad8151300f1a960de6f3702b0e0129d7b5a8e91630d",
       "bytes": 117194
+    },
+    {
+      "path": "routes/trip-12/image-800w.dbe6d86c.webp",
+      "sha256": "dbe6d86c86cb075ec3026e60e1b705da230366e23386fd7c7c16a76aa8c17bb9",
+      "bytes": 64840
+    },
+    {
+      "path": "routes/trip-12/image.35fdad1b.webp",
+      "sha256": "35fdad1bbc0230dc0a2f7c7d5db26a197e43758c0377a99040dd0e206e6a84b5",
+      "bytes": 138796
     }
   ]
 }

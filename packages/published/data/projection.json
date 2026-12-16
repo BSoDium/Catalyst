@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "dataVersion": {
-    "commit": "a3969be52c86d452ef7854f36795cadd04095098",
+    "commit": "556806e231fdedc7710133a54fd1307fca3decc9",
     "date": "2026-12-16"
   },
   "places": [
@@ -3549,6 +3549,21 @@
       ]
     },
     {
+      "slug": "vilnius",
+      "name": "Vilnius",
+      "coordinates": {
+        "lat": 54.68,
+        "lon": 25.28
+      },
+      "labelPriority": 35,
+      "group": "europe",
+      "countryCode": "LT",
+      "summary": "The capital of Lithuania.",
+      "body": [],
+      "images": [],
+      "related": []
+    },
+    {
       "slug": "wanchaq",
       "name": "Cuzco",
       "coordinates": {
@@ -5806,6 +5821,33 @@
           "mode": "road",
           "polyline": "uig~GgryoDiJgHyN{vBmF{{BgIo{@r@yQ|J{Spx@{g@|Yko@p{@mjEt]sxGvQwk@zj@ox@pBk[qF{j@bGoYhpBi_ChpA}y@|q@yy@rsBgo@lnAyzAlO{Z~Ked@|MacCdPgx@lSk_@vbB{iBzWc}@zf@pD|wBst@hg@g\\bPkCfWkf@tJ|H`v@aCzIwr@pGwPzk@yUzXwXrL{v@rZg_A~@eXft@{o@`TyIdRpApEsmAvV}P~Ved@yAsz@iHoy@pHsoAxMqcB~X_x@|XcjAyAmc@nGin@uzAed@wHtGq@qYsPot@bAoDlKv@xSmGrKoc@hQkGmIyHiUu~CDabAkH}{B~@qd@"
         }
+      ]
+    },
+    {
+      "id": "trip-12",
+      "title": "Work hop to Vilnius",
+      "summary": "A work trip to the Nord Security offices in Vilnius, with an evening in the old town",
+      "dates": {
+        "start": "2026-11",
+        "end": "2026-12"
+      },
+      "image": {
+        "src": "/media/routes/trip-12/image.35fdad1b.webp",
+        "width": 1280,
+        "height": 1238,
+        "alt": "The baroque bell tower of St. John's Church above the red rooftops of Vilnius old town, under a pale overcast sky",
+        "credit": "Zenith, Pexels",
+        "small": {
+          "src": "/media/routes/trip-12/image-800w.dbe6d86c.webp",
+          "width": 800,
+          "height": 774
+        }
+      },
+      "codename": "Vilnius",
+      "face": "old",
+      "stops": [
+        "warsaw",
+        "vilnius"
       ]
     }
   ],
