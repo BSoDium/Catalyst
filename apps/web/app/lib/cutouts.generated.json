@@ -280,5 +280,18 @@
    0.999
   ],
   "occlude": 0.1
+ },
+ "/media/routes/trip-12/image.35fdad1b.webp": {
+  "coverage": 0.427,
+  "cx": 0.495,
+  "cy": 0.786,
+  "top": 0.565,
+  "box": [
+   0.0,
+   0.47,
+   0.999,
+   0.999
+  ],
+  "occlude": 0.18
  }
 }
