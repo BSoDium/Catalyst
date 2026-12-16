@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "dataVersion": {
-    "commit": "556806e231fdedc7710133a54fd1307fca3decc9",
+    "commit": "b2ea75e8e777458d5c65740441daeb651ef40557",
     "date": "2026-12-16"
   },
   "places": [
@@ -3559,7 +3559,10 @@
       "group": "europe",
       "countryCode": "LT",
       "summary": "The capital of Lithuania.",
-      "body": [],
+      "body": [
+        "The capital of Lithuania, and the first stop of a work trip to the Nord Security offices. I came straight off the bus and went out chasing the last light before sunset, with frozen fingers on the camera. The old town facades were worth it, and with the sun setting by 15:30, that first afternoon was my only real window for daylight photography.",
+        "The offices sit in a former textile factory, now called Cyber City: seven floors of industrial architecture, a kitchen on every floor and unlimited coffee."
+      ],
       "images": [],
       "related": []
     },
