@@ -22,7 +22,7 @@ export function ScrollRow({ children, noun = "tags", className }: { children: Re
   const measure = useCallback(() => {
     const el = viewport.current;
     if (!el) return;
-    const next = scrollEdges(el);
+    const next = scrollEdges({ scrollLeft: el.scrollLeft, clientWidth: el.clientWidth, scrollWidth: el.scrollWidth, rtl: getComputedStyle(el).direction === "rtl" });
     setEdges((prev) => (prev.start === next.start && prev.end === next.end ? prev : next));
   }, []);
 
