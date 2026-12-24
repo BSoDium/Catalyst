@@ -19,9 +19,9 @@ describe("public/ brand assets", () => {
   it("has the home-screen icon at 180 px", () => {
     expect(pngSize("apple-touch-icon.png")).toEqual({ width: 180, height: 180 });
   });
-  it("has a manifest whose icons exist at their declared size and whose colours are the dark page colour (the installed phone app starts dark: docs/pwa-system-bars.md)", () => {
+  it("has a manifest whose icons exist at their declared size and which gives Android no one theme colour to paint the navigation bar with in both schemes (docs/pwa-system-bars.md)", () => {
     const manifest = JSON.parse(readFileSync(pub("manifest.webmanifest"), "utf8")) as {
-      name: string; short_name: string; display: string; start_url: string; theme_color: string; background_color: string;
+      name: string; short_name: string; display: string; start_url: string; theme_color?: string; background_color: string; color_scheme_dark: { theme_color: string; background_color: string };
       icons: { src: string; sizes: string; type: string; purpose?: string }[];
     };
     expect(manifest.name).toBe(SITE.name);
@@ -30,7 +30,8 @@ describe("public/ brand assets", () => {
     expect((manifest as unknown as { description: string }).description).toBe(SITE_DESCRIPTION);
     expect(manifest.display).toBe("standalone");
     expect(manifest.start_url).toBe("/");
-    expect(manifest.theme_color).toBe(THEME_COLORS.dark);
+    expect(manifest).not.toHaveProperty("theme_color");
+    expect(manifest.color_scheme_dark).toEqual({ theme_color: THEME_COLORS.dark, background_color: THEME_COLORS.dark });
     expect(manifest.background_color).toBe(THEME_COLORS.dark);
     const sizes = manifest.icons.map((i) => i.sizes);
     expect(sizes).toContain("192x192");

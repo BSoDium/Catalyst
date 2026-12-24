@@ -152,6 +152,9 @@ describe("the static headers", () => {
     expect(cache("/fonts/(.*\\.woff2)")).toBe("public, max-age=31536000, immutable");
     expect(cache("/media/(.*)")).toMatch(/^public, max-age=\d+, stale-while-revalidate=\d+$/);
     expect(cache("/media/(.*)")).not.toMatch(/immutable/);
+    // the manifest: never from a cache, the installed app is built and updated from it (docs/pwa-system-bars.md)
+    expect(cache("/manifest.webmanifest")).toBe("public, max-age=0, must-revalidate");
+    expect(config.headers.filter((h) => h.source.includes("manifest.webmanifest"))).toHaveLength(1);
     const media = config.headers.find((h) => h.source === "/media/(.*)")?.headers.find((h) => h.key === "Content-Security-Policy")?.value;
     expect(media).toBe(MEDIA_CSP);
   });

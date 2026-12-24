@@ -1,33 +1,29 @@
 # The installed app and a phone's system bars
 
-**Status: a default that works around a Chrome limitation (owner decision, 2026-11-09, revised 2026-11-10). Re-check it when Chrome changes this; see "When to revisit".**
+**Status: the bars follow the phone's scheme (owner request, 2026-12-24). This replaces the dark default of 2026-11-09, which worked around a manifest colour that no longer has to be there.**
 
-## The problem
+## How Android paints them
 
-On Android, an app installed from Chrome (a WebAPK) gets its **navigation bar** (the gesture bar at the bottom) painted by the system, not by the page:
+An app installed from Chrome (a WebAPK) does not draw under the system bars (measured on the owner's phone, 2026-11-09: `innerHeight` 838 against `screen.height` 915, every `env(safe-area-inset-*)` 0), so each bar is a strip painted by Chrome:
 
-- the **status bar** follows the page's `<meta name="theme-color">` (our two media-query metas), so it follows the scheme;
-- the **navigation bar** follows the **manifest** (`theme_color` and/or `background_color`; reports disagree on which, and it varies with the Chrome version), and a manifest has **one colour**: there is no dark variant (w3c/manifest#975);
-- the page does not draw under the bars: measured on the owner's phone (2026-11-09, installed app, `viewport-fit=cover` present), `innerHeight` 838 against `screen.height` 915, every `env(safe-area-inset-*)` 0. Chrome 135 made browser tabs edge to edge on Android, but an installed app did not get it there (an experimental flag, `chrome://flags/#web-app-short-edges-cutout-mode`, reportedly does; no visitor can be asked to set it).
+- the **status bar** (top) follows the page's `<meta name="theme-color">`;
+- the **navigation bar** (bottom) takes the **manifest's `theme_color`** when there is one, reportedly since Chrome 156. That is one fixed colour, wrong in one of the two schemes. **With no `theme_color`, Chrome leaves the bar to the platform's default**, which is light or dark with the phone.
 
-So whatever one manifest colour we pick, the page follows the phone's scheme and shows a white or black strip under it in one of the two schemes. Neither colour fixes both.
-
-Sources: Kareadita/Kavita#4479, arteeh/uniichat#10, spokospace/zapiszprzepis#475 (Chromium before 156 reported to paint the bar from `background_color`), the Discourse Meta thread "Android bottom navigation bar color issues in Discourse PWA", Chrome for Developers "Chrome on Android edge-to-edge migration guide".
+Read in Chromium's source (main, 2026-12-24): `WebappIntentDataProvider.ColorProviderImpl.getNavigationBarColor` returns the theme colour only if the manifest set one (feature `WebAppNavigationBarThemeColor`, on by default), else null: "Without a custom theme color we leave the navigation bar to the platform default". Not established: the exact version it shipped in, and what older versions do (some reports say they painted the bar from `background_color`).
 
 ## What we do
 
-A **default and honesty**, not a restriction (owner decision, 2026-11-10: forcing or hiding "System theme" would be an anti-pattern; first version, which remapped System to dark, was dropped).
+- **The manifest has no top-level `theme_color`.** Do not add one back: it is what breaks the bar. A test and `scripts/prod/check.mjs` check it.
+- **`root.tsx` has two `theme-color` metas**, one per `prefers-color-scheme`, for the status bar. `lib/theme.ts` and `public/theme-boot.js` rewrite them when the visitor forces a scheme.
+- **`color_scheme_dark`** in the manifest holds the dark `theme_color` and `background_color` (w3c/manifest#1207). WebKit implements it (bug 311727); Chrome does not parse it yet (crbug 383165202) and ignores it.
+- **`background_color` stays dark** (`#0a0a0a`). It is the splash screen's colour, and one colour for both schemes until Chrome reads `color_scheme_dark`. Without it Chrome's splash is always near-white, a flash at night.
+- **The manifest is revalidated on every request** (`vercel.json`: `max-age=0, must-revalidate`; it was cached for a day, and served stale for a week more). There is no service worker. If one is ever added, it must fetch the manifest from the network first.
+- **An installed app has no default of its own**: it follows the phone, as a tab does, unless the visitor chose Light or Dark.
 
-- The manifest's `theme_color` and `background_color` are the dark page colour (`#0a0a0a`), so the navigation bar is dark.
-- In an **app installed on a phone**, a visitor who has never chosen a theme starts **dark**, so the page and the bar agree. `public/theme-boot.js` decides, before the first paint: installed display mode (`standalone`, `fullscreen` or `minimal-ui`; **not** `window-controls-overlay`, a desktop window), a touch screen (`pointer: coarse`) and a phone's size (the shorter side of `screen` under 600 px: a tablet is not one, a phone turned sideways still is). It marks the root `data-phone-app` and applies dark when no choice is kept.
-- **Every choice stays available and means what it says.** The palette's System row follows the phone (there it is kept as `"system"` in localStorage `theme`, since in this app the absence of a choice means dark); Light works. The rows say what each costs (`themeSub`): Dark "Matches the app's navigation bar", Light "Navigation bar stays dark", System "Follow the phone · navigation bar stays dark".
-- **Not affected:** a tab of a browser on a phone, and an app installed on a desktop or a tablet: no default change, the rows keep their ordinary words.
+## What remains
 
-## When to revisit
+A visitor who **forces** the scheme opposite to their phone's (Light on a dark phone, or the reverse) still gets a navigation bar in the phone's scheme: Chrome does not paint it from the page. Only an edge-to-edge layout would fix that (`chrome://flags/#web-app-short-edges-cutout-mode`, off by default); the page is ready for it (`viewport-fit=cover` in an installed app, the `--safe-*` tokens, `docs/design-tokens.md`, "Safe area").
 
-Remove the dark default and the row notes (the `phoneApp` block of `theme-boot.js`, `isInstalledPhoneApp`, `themeSub`; the manifest colours can go back to whichever we want) when **either** is true on a real Android phone, with the app freshly installed:
+## Testing on a phone
 
-1. Chrome gives an installed app the **edge-to-edge** layout without a flag (`innerHeight` equals `screen.height`, a non-zero `env(safe-area-inset-bottom)`, the page visible under the bar): the page's own background is then the bar's colour in both schemes. The page already sends `viewport-fit=cover` in an installed app and keeps what is pinned to an edge clear with the `--safe-*` tokens (`docs/design-tokens.md`, "Safe area").
-2. The manifest can vary by scheme (a dark colour member, w3c/manifest#975), or Chrome paints the navigation bar from the page's `theme-color` meta.
-
-One report says Chrome 156 changes how the bar is painted; unverified. **How to check:** open the installed app on the phone with the temporary probe (a fixed element at `bottom: 0`, `innerHeight` against `screen.height`, the insets read through an element with `padding: env(safe-area-inset-bottom)`), a few lines of script added to `theme-boot.js` for the test and not committed.
+Chrome keeps the manifest's colours in the installed app and can take about a day to refresh them after a deploy. To test now: uninstall the app, reload the page once in Chrome, install again. `chrome://webapks` shows the colours Chrome saved; the theme colour should be unset. Then switch the phone between light and dark with System theme on: both bars should follow.
