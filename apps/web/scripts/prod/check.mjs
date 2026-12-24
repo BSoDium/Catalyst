@@ -400,7 +400,7 @@ section("robots.txt, manifest, icons");
   ok(m.res.status === 200 && /json/.test(m.res.headers.get("content-type") ?? ""), `manifest: 200 (${m.res.headers.get("content-type")})`);
   const j = JSON.parse(m.body);
   ok(j.name === NAME && !/catalyst/i.test(m.body), `manifest: the owner's name, and the code name nowhere in it (${j.name} / ${j.short_name})`);
-  ok(j.name && j.short_name && j.display === "standalone" && j.start_url && /^#[0-9a-f]{6}$/i.test(j.theme_color) && /^#[0-9a-f]{6}$/i.test(j.background_color), "manifest: name, short_name, display standalone, start_url, colours");
+  ok(j.name && j.short_name && j.display === "standalone" && j.start_url && !("theme_color" in j) && /^#[0-9a-f]{6}$/i.test(j.background_color), "manifest: name, short_name, display standalone, start_url, background colour, no top-level theme_color (docs/pwa-system-bars.md)");
   const sizes = j.icons.map((i) => i.sizes);
   ok(sizes.includes("192x192") && sizes.includes("512x512") && j.icons.every((i) => i.type === "image/png"), `manifest: PNG icons ${sizes.join(", ")}`);
   for (const icon of j.icons) {
