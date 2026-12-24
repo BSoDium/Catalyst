@@ -22,8 +22,8 @@ export const links: Route.LinksFunction = () => [
   { rel: "icon", href: "/favicon.svg", type: "image/svg+xml" },
   { rel: "icon", href: "/favicon.ico", sizes: "48x48" },
   { rel: "apple-touch-icon", href: "/apple-touch-icon.png", sizes: "180x180" },
-  // (with the cookies: a preview deployment is behind Vercel's login, and a browser asks for a manifest without them, so the preview could not be installed: docs/pwa-system-bars.md)
-  { rel: "manifest", href: "/manifest.webmanifest", crossOrigin: "use-credentials" },
+  // (with the cookies: a preview deployment is behind Vercel's login, and a browser asks for a manifest without them, so the preview could not be installed; `?v=2`: an address no browser has in its cache, where the first manifest may stay for 8 days: docs/pwa-system-bars.md)
+  { rel: "manifest", href: "/manifest.webmanifest?v=2", crossOrigin: "use-credentials" },
 ];
 
 export function Layout({ children }: { children: React.ReactNode }) {
