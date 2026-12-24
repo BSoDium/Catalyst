@@ -17,8 +17,17 @@ describe("scrollEdges", () => {
     expect(scrollEdges({ scrollLeft: 0.5, clientWidth: 390, scrollWidth: 900 }).start).toBe(false);
     expect(scrollEdges({ scrollLeft: 509.4, clientWidth: 390, scrollWidth: 900 }).end).toBe(false);
   });
-  it("reads a negative scrollLeft (right-to-left) by its size", () => {
-    expect(scrollEdges({ scrollLeft: -200, clientWidth: 390, scrollWidth: 900 })).toEqual({ start: true, end: true });
+  it("reads a negative scrollLeft of a right-to-left row by its size", () => {
+    expect(scrollEdges({ scrollLeft: -200, clientWidth: 390, scrollWidth: 900, rtl: true })).toEqual({ start: true, end: true });
+    expect(scrollEdges({ scrollLeft: -510, clientWidth: 390, scrollWidth: 900, rtl: true })).toEqual({ start: true, end: false });
+  });
+  it("ignores the rubber band of an iOS drag past either end", () => {
+    // (dragged past the start: scrollLeft is below 0, and no "left" arrow comes with it)
+    expect(scrollEdges({ scrollLeft: -60, clientWidth: 390, scrollWidth: 900 })).toEqual({ start: false, end: true });
+    // (dragged past the end: above the maximum, and the "right" arrow stays away)
+    expect(scrollEdges({ scrollLeft: 570, clientWidth: 390, scrollWidth: 900 })).toEqual({ start: true, end: false });
+    // (the same, right to left)
+    expect(scrollEdges({ scrollLeft: 60, clientWidth: 390, scrollWidth: 900, rtl: true })).toEqual({ start: false, end: true });
   });
 });
 
