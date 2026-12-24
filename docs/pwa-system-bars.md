@@ -27,3 +27,5 @@ A visitor who **forces** the scheme opposite to their phone's (Light on a dark p
 ## Testing on a phone
 
 Chrome keeps the manifest's colours in the installed app and can take about a day to refresh them after a deploy. To test now: uninstall the app, reload the page once in Chrome, install again. `chrome://webapks` shows the colours Chrome saved; the theme colour should be unset. Then switch the phone between light and dark with System theme on: both bars should follow.
+
+**Before a merge, beside the production app:** install the pull request's preview. It is another origin, so it is another app, with the same name and icon, and the production one stays as it is. Previews are behind Vercel's login, and a browser fetches a manifest without cookies unless told to, so the manifest link in `root.tsx` has `crossorigin="use-credentials"`; without it the login page answers and there is nothing to install.
