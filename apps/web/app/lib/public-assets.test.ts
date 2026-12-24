@@ -19,6 +19,10 @@ describe("public/ brand assets", () => {
   it("has the home-screen icon at 180 px", () => {
     expect(pngSize("apple-touch-icon.png")).toEqual({ width: 180, height: 180 });
   });
+  it("links the manifest at an address no browser kept from when it was cached for days, and with the cookies a preview needs (docs/pwa-system-bars.md)", () => {
+    const root = readFileSync(new URL("../root.tsx", import.meta.url), "utf8");
+    expect(root).toContain('{ rel: "manifest", href: "/manifest.webmanifest?v=2", crossOrigin: "use-credentials" }');
+  });
   it("has a manifest whose icons exist at their declared size and which gives Android no one theme colour to paint the navigation bar with in both schemes (docs/pwa-system-bars.md)", () => {
     const manifest = JSON.parse(readFileSync(pub("manifest.webmanifest"), "utf8")) as {
       name: string; short_name: string; display: string; start_url: string; theme_color?: string; background_color: string; color_scheme_dark: { theme_color: string; background_color: string };
