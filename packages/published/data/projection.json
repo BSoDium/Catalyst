@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "dataVersion": {
-    "commit": "b2ea75e8e777458d5c65740441daeb651ef40557",
-    "date": "2026-12-16"
+    "commit": "e4370484beefbae39717e88e68aef1f57d605ffc",
+    "date": "2026-12-28"
   },
   "places": [
     {
@@ -3594,7 +3594,7 @@
         "lat": 52.23,
         "lon": 21.01
       },
-      "labelPriority": 60,
+      "labelPriority": 63,
       "bbox": [
         20.79,
         52.09,
@@ -3612,6 +3612,10 @@
       ],
       "images": [],
       "related": [
+        {
+          "kind": "project",
+          "slug": "fuji-import-and-keep"
+        },
         {
           "kind": "photograph",
           "slug": "flare"
@@ -6393,6 +6397,153 @@
       ]
     },
     {
+      "slug": "fuji-import-and-keep",
+      "title": "Fuji Import and Fuji Keep",
+      "summary": "Two small macOS apps for the way from the camera to the archive: Fuji Import copies an SD card into a cloud folder and says when the card is safe to format, and Fuji Keep sorts what came in, one key per photo.",
+      "date": "2026-12",
+      "cover": {
+        "src": "/media/project/fuji-import-and-keep/cover.822d406c.webp",
+        "alt": "Fuji Keep's window: a grid of photographs of birds, mountains and streets on a dark ground, some marked Keep Both, Delete both or Keep RAW only, with filters and their counts along the top.",
+        "width": 2000,
+        "height": 1056,
+        "small": {
+          "src": "/media/project/fuji-import-and-keep/cover-800w.a5d7fbf6.webp",
+          "width": 800,
+          "height": 422
+        }
+      },
+      "tags": [
+        "macos",
+        "photography",
+        "swift",
+        "python"
+      ],
+      "meta": [
+        {
+          "label": "Stack",
+          "value": "Swift, SwiftUI, Python, WidgetKit, ActivityKit"
+        },
+        {
+          "label": "Platform",
+          "value": "macOS"
+        },
+        {
+          "label": "Status",
+          "value": "Active"
+        },
+        {
+          "label": "Licence",
+          "value": "MIT"
+        },
+        {
+          "label": "Repository",
+          "value": "github.com/BSoDium/Fuji-import"
+        }
+      ],
+      "body": [
+        {
+          "type": "paragraph",
+          "text": "Getting photos off an SD card is the easy part. The hard part is knowing when the card can be wiped: a file dropped in a synced folder looks finished long before it has been uploaded, and until then the card may hold the only safe copy."
+        },
+        {
+          "type": "paragraph",
+          "text": "I wrote Fuji Import for my Fujifilm X-T4 and a Nextcloud folder, to close that gap. Fuji Keep came next, for the other half of the job: deciding what is worth keeping."
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "Fuji Import"
+        },
+        {
+          "type": "paragraph",
+          "text": "Put a card in and it copies by itself. It then waits until the cloud drive reports every file as uploaded, and only then says that the card is safe to format."
+        },
+        {
+          "type": "image",
+          "src": "/media/project/fuji-import-and-keep/import.e94d4622.webp",
+          "alt": "Two states of Fuji Import's small window: \"Don't format your 32 GB card yet\", with 121 of 311 files uploaded, and \"Your 32 GB card is safe to format\", with a green tick.",
+          "width": 1060,
+          "height": 916,
+          "caption": "The verdict comes first: not yet while the files upload, safe once every one of them is confirmed."
+        },
+        {
+          "type": "list",
+          "ordered": false,
+          "items": [
+            "Every file is written to a staging folder, flushed to the disk, then read back from both the card and the copy. The three checksums have to match.",
+            "Nothing is ever written to the card, and nothing in the photo folder is overwritten.",
+            "The upload state comes from macOS itself, the same one behind the Finder's cloud icons, so other cloud drives should work too. Only Nextcloud has been tried.",
+            "Anything in doubt (an unknown file, a card pulled out too soon, a photo deleted before it was uploaded) means the card is not called safe.",
+            "Two cards of the same size look alike, so the message ends with the card's last photo, to compare with the camera's playback before formatting."
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Progress shows in a small window that does not take the keyboard, in a notification that updates itself and, on recent versions of macOS, as a live activity in the menu bar."
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "Fuji Keep"
+        },
+        {
+          "type": "paragraph",
+          "text": "A camera set to RAW and JPEG makes two files for every shot, and a burst makes many shots of the same thing. Fuji Keep shows each pair as one photo and folds bursts into stacks. One key decides: keep both, only the JPEG, only the RAW, or neither."
+        },
+        {
+          "type": "image",
+          "src": "/media/project/fuji-import-and-keep/details.552e3aff.webp",
+          "alt": "Fuji Keep with its details panel open: the pair's two files, the marks with their keys, and actions such as opening the photo in Affinity.",
+          "width": 1274,
+          "height": 671,
+          "caption": "The details panel lists the pair's files and every mark with its key. Sample photos from Pexels."
+        },
+        {
+          "type": "paragraph",
+          "text": "Within a burst it points at the sharpest frame and warns about the soft ones. The large view can jump to the point the camera focused on, to check it at full size."
+        },
+        {
+          "type": "image",
+          "src": "/media/project/fuji-import-and-keep/trash.7d8c08c0.webp",
+          "alt": "A summary over the grid: move 8 files to the Trash, from 5 photos, with thumbnails showing which of the JPEG and the RAW go.",
+          "width": 2000,
+          "height": 1056,
+          "caption": "Nothing leaves the folder before this summary. Sample photos from Pexels."
+        },
+        {
+          "type": "paragraph",
+          "text": "A mark moves nothing. The files go to the Trash only after a summary that lists them, and undo puts them back until you quit. A photo that is still uploading is left alone, so sorting can never undo a \"safe to format\"."
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "Where it stands"
+        },
+        {
+          "type": "paragraph",
+          "text": "Fuji Import has been used with a real X-T4. Other Fujifilm cameras and other makes, Sony included, have only been tried with virtual cards. Fuji Keep is a preview, for Macs with Apple silicon. Both are free, open source and installed with Homebrew or from the releases page. This is an independent hobby project, not made or endorsed by Fujifilm."
+        },
+        {
+          "type": "link",
+          "title": "Source",
+          "url": "https://github.com/BSoDium/Fuji-import"
+        },
+        {
+          "type": "link",
+          "title": "Download for Mac",
+          "url": "https://github.com/BSoDium/Fuji-import/releases/latest"
+        },
+        {
+          "type": "link",
+          "title": "Homebrew tap",
+          "url": "https://github.com/BSoDium/Homebrew-fuji"
+        }
+      ],
+      "placeSlugs": [
+        "warsaw"
+      ]
+    },
+    {
       "slug": "ipvchat",
       "title": "IPvChat",
       "summary": "A C++ chat client and server infrastructure for Linux, configured with CMake.",
@@ -8140,19 +8291,19 @@
     },
     {
       "slug": "whatsapp-content-moderation",
-      "title": "WhatsApp content moderation",
-      "summary": "A background-hosted \"digital curtain\" for a personal WhatsApp account: it links as a companion device, runs messages from chosen contacts through a local LLM classifier, deletes flagged ones locally and warns or temporarily blocks after repeated strikes.",
+      "title": "Curtain",
+      "summary": "A self-hosted \"digital curtain\" for a personal WhatsApp account: it links as a companion device, runs messages from chosen contacts through an LLM classifier, deletes flagged ones locally, and warns or temporarily blocks after repeated strikes.",
       "date": "2026-09",
-      "url": "https://whatsapp-moderation-demo.bsodium.fr",
+      "url": "https://curtain-demo.bsodium.fr/",
       "cover": {
-        "src": "/media/project/whatsapp-content-moderation/cover.81520168.webp",
-        "alt": "A control page listing moderated contacts with counters for monitored, blocked, deleted and errors, next to a detail panel with strike counters, block settings and a moderation context field.",
-        "width": 1858,
-        "height": 1323,
+        "src": "/media/project/whatsapp-content-moderation/cover.5d0952d7.webp",
+        "alt": "Curtain's contacts page: counters for monitored, blocked, deleted and errors above two lists of contacts with switches, next to one contact's panel with moderation switches, strike dials and block durations.",
+        "width": 2160,
+        "height": 1500,
         "small": {
-          "src": "/media/project/whatsapp-content-moderation/cover-800w.d8e7825d.webp",
+          "src": "/media/project/whatsapp-content-moderation/cover-800w.fb28e31c.webp",
           "width": 800,
-          "height": 570
+          "height": 556
         }
       },
       "tags": [
@@ -8162,21 +8313,25 @@
       "meta": [
         {
           "label": "Stack",
-          "value": "TypeScript, Baileys, Docker Compose, Ollama"
+          "value": "TypeScript, React, Baileys, SQLite, Docker Compose, Ollama"
+        },
+        {
+          "label": "Status",
+          "value": "Pre-release"
         },
         {
           "label": "Repository",
-          "value": "github.com/BSoDium/WhatsApp-content-moderation"
+          "value": "github.com/BSoDium/WhatsApp-curtain"
         }
       ],
       "body": [
         {
           "type": "paragraph",
-          "text": "A localised, background-hosted \"digital curtain\" for a personal WhatsApp account. It links to the account as a headless companion device, runs incoming messages from an operator-chosen set of monitored contacts through an LLM classifier, deletes flagged messages locally (\"delete for me\"), sends a warning, and temporarily blocks a contact after repeated strikes. Repeated unanswered calls are handled the same way."
+          "text": "A self-hosted \"digital curtain\" for a personal WhatsApp account. It links to the account as a headless companion device, runs incoming messages from a chosen set of contacts through an LLM classifier, deletes flagged messages locally (\"delete for me\"), sends a warning, and temporarily blocks a contact after repeated strikes. Repeated unanswered calls are handled the same way."
         },
         {
           "type": "paragraph",
-          "text": "A web control app shows the moderated contacts, an activity log, the settings and the policy. It is pre-release: it ships with a shadow mode that only logs, and a live demo with invented data."
+          "text": "Everything is driven from a web app: the contacts and their switches, an activity log, the policy and the settings. It is pre-release, and starts in a shadow mode that checks and logs messages without acting on them. The live demo runs the same app on invented data, as do the pictures here."
         },
         {
           "type": "heading",
@@ -8185,11 +8340,49 @@
         },
         {
           "type": "paragraph",
-          "text": "Messages are judged by a local model run with Ollama, so there is no per-message cost and nothing leaves the machine. Each verdict is structured JSON: who the message targets, whether it is mutual banter and whether it is flagged. Banter, where the user teased first and the contact answered in kind, is let through, except for real threats, sexually explicit messages and pressure after a refusal. The last few messages are sent as context."
+          "text": "By default, messages are judged by a small local model run with Ollama, so there is no per-message cost and nothing leaves the machine. Each verdict is structured JSON: who the message targets, whether it is mutual banter and whether it is flagged. Banter, where the user teased first and the contact answered in kind, is let through, except for real threats, sexually explicit messages and pressure after a refusal. The last few messages are sent as context."
         },
         {
           "type": "paragraph",
-          "text": "The classifier fails open: any error, timeout or malformed answer leaves the message alone rather than guessing. The rules are written in plain language by the operator, and small models follow concrete criteria much better than abstract ones, so naming the topics and the words to look for works, and describing a feeling does not."
+          "text": "A stronger model can be used instead through any OpenAI-compatible service. This is opt-in, because the checked messages then leave the machine. Several models can be listed in order: when one gives no answer the next is asked, and the local model can stand in last."
+        },
+        {
+          "type": "paragraph",
+          "text": "The classifier fails open: any error, timeout or malformed answer leaves the message alone rather than guessing."
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "Rules in plain language"
+        },
+        {
+          "type": "paragraph",
+          "text": "The policy is written in plain language and applies to every moderated contact. Each contact can also have rules of their own, which win over the policy, and a short note on who they are, which the model reads as background. Small models follow concrete criteria much better than abstract ones, so naming the topics and the words to look for works, and describing a feeling does not."
+        },
+        {
+          "type": "paragraph",
+          "text": "Shadow mode can be turned on for everyone or for a single contact, to try rules on real messages before they have any effect."
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "Learning from mistakes"
+        },
+        {
+          "type": "image",
+          "src": "/media/project/whatsapp-content-moderation/activity.ed411141.webp",
+          "alt": "Curtain's activity page in the dark theme: counters, a ring of the most flagged categories, a link to the weekly recap and a table of logged messages with the action taken and thumbs up and down buttons.",
+          "width": 2160,
+          "height": 1500,
+          "caption": "The activity log: every message checked, what was done, which model judged it and why."
+        },
+        {
+          "type": "paragraph",
+          "text": "Every verdict in the activity log can be rated. A thumbs-down on a removed message undoes the removal as far as WhatsApp allows: the text is posted to the user's own chat, the strike and the warning are taken back, and a block that rested on them is lifted. Reacting with a thumbs-down to a warning, from the phone, does the same."
+        },
+        {
+          "type": "paragraph",
+          "text": "The ratings also teach the classifier, contact by contact, and it can draft a new rule from them. The draft is tested on the rated messages first, with its score next to the current rule's, and nothing changes until it is saved."
         },
         {
           "type": "heading",
@@ -8198,11 +8391,11 @@
         },
         {
           "type": "paragraph",
-          "text": "A flagged message is deleted, answered with a warning and recorded as a strike, once per incident. Reaching the threshold blocks the contact for a set time, plus or minus some random jitter so there is no detectable rhythm, then unblocks them automatically. Strikes decay with time, not with good behaviour. Each contact can be paused, unblocked early or given a stricter threshold, from the web app rather than through chat commands."
+          "text": "A flagged message is deleted, answered with a warning and recorded as a strike, once per incident. Reaching the limit blocks the contact for a set time, plus or minus some random jitter so there is no detectable rhythm, then unblocks them automatically. Strikes decay with time, not with good behaviour. Any contact can also be blocked by hand, for a day, a week, until a chosen date or with no end."
         },
         {
           "type": "paragraph",
-          "text": "Repeated unanswered calls are tracked separately: past a threshold, the call is rejected with a warning, and a call strike counts toward a block of its own."
+          "text": "Repeated unanswered calls are tracked separately: past a limit, the call is rejected with a warning, and call strikes count toward a block of their own."
         },
         {
           "type": "heading",
@@ -8211,7 +8404,49 @@
         },
         {
           "type": "paragraph",
-          "text": "The warning says plainly that the message was removed, that an automated system and not the account owner is watching the chat, and how many repeats remain before a block. It is sent from hand-written templates in English, French, Spanish and Polish, and an experimental option has a second model write it in the contact's own language."
+          "text": "The warning says plainly that the message was removed, that an automated system and not the account owner is watching the chat, and how many repeats remain before a block. It is sent from hand-written templates in English, French, Spanish and Polish; in other languages a model writes it, without ever seeing the flagged message."
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "The weekly recap"
+        },
+        {
+          "type": "image",
+          "src": "/media/project/whatsapp-content-moderation/recap.ea3f84fb.webp",
+          "alt": "Curtain's weekly recap: 67 messages hidden, a bar for each day of the week, the most flagged categories, counts of checks, warnings and blocks, and the contacts the messages came from.",
+          "width": 2160,
+          "height": 1150,
+          "caption": "The weekly recap: how much was hidden, why, and who sent it."
+        },
+        {
+          "type": "paragraph",
+          "text": "Once a week, an optional notification says how many messages were hidden and why, without naming anyone, since it can show on a lock screen. It opens a page with the detail. Other alerts tell when WhatsApp is disconnected; messages missed during an outage are checked once it is back."
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "Designing the app"
+        },
+        {
+          "type": "image",
+          "src": "/media/project/whatsapp-content-moderation/phone.5cf52d51.webp",
+          "alt": "Three phone screens of Curtain in the dark theme: the contact list, one contact's controls and the weekly recap, each above a floating tab bar.",
+          "width": 2580,
+          "height": 1808,
+          "caption": "On a phone: the contacts, one contact's controls and the weekly recap."
+        },
+        {
+          "type": "paragraph",
+          "text": "The web app installs on a phone or a computer and follows its light or dark theme. Floating controls are drawn as glass, and the lists and cards under them stay plain. Strikes are shown as a dial that fills up to a block, with the consequence in words beside it."
+        },
+        {
+          "type": "image",
+          "src": "/media/project/whatsapp-content-moderation/settings.387b5dd8.webp",
+          "alt": "Curtain's settings page in the light theme, with groups for moderation, the AI model, strikes and blocks, and calls, each ending with a More options row.",
+          "width": 2160,
+          "height": 1500,
+          "caption": "The settings: the few that matter in view, the rest under More options."
         },
         {
           "type": "heading",
@@ -8220,12 +8455,17 @@
         },
         {
           "type": "paragraph",
-          "text": "It is meant to live on a small always-on machine, with Docker Compose, a two-core CPU-only box being the reference target. State is kept in SQLite, with a full audit log of messages and verdicts, which is the only record once a message is deleted. The control app is a React frontend served by the app, with live updates, and access can be restricted to one identity with Tailscale."
+          "text": "It is meant to live on a small always-on machine, with Docker Compose, a two-core CPU-only box being the reference target. State is kept in SQLite, with a full audit log of messages and verdicts, which is the only record once a message is deleted. Access can be restricted to one identity with Tailscale."
+        },
+        {
+          "type": "link",
+          "title": "Live demo",
+          "url": "https://curtain-demo.bsodium.fr/"
         },
         {
           "type": "link",
           "title": "Source",
-          "url": "https://github.com/BSoDium/WhatsApp-content-moderation"
+          "url": "https://github.com/BSoDium/WhatsApp-curtain"
         }
       ],
       "placeSlugs": [
