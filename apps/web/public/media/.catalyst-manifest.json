@@ -658,6 +658,31 @@
       "bytes": 227754
     },
     {
+      "path": "project/fuji-import-and-keep/cover-800w.a5d7fbf6.webp",
+      "sha256": "a5d7fbf6d5f099d5ea9078389ddecf9f5397333d8bea5cd6c0c336083f8da8d5",
+      "bytes": 49056
+    },
+    {
+      "path": "project/fuji-import-and-keep/cover.822d406c.webp",
+      "sha256": "822d406c6608da3f537d21bfbadaa21b270c0d01428d803ffc2f7575dd21520f",
+      "bytes": 246904
+    },
+    {
+      "path": "project/fuji-import-and-keep/details.552e3aff.webp",
+      "sha256": "552e3aff4699c0e60fca3f6a6bb630497a877e58271c0e6a0fbef2bfb74ac71c",
+      "bytes": 128946
+    },
+    {
+      "path": "project/fuji-import-and-keep/import.e94d4622.webp",
+      "sha256": "e94d4622b3aa968d823ffaf7de01bc405b02e7055e6b538433be35bd4143aa1b",
+      "bytes": 31162
+    },
+    {
+      "path": "project/fuji-import-and-keep/trash.7d8c08c0.webp",
+      "sha256": "7d8c08c08a0743c6f4e9d1b7ed3b870442b29d8e886492a4b600265c61dce81c",
+      "bytes": 115518
+    },
+    {
       "path": "project/isf-design-system/cover-800w.2d5d775e.webp",
       "sha256": "2d5d775e02c05aa72621596ca06dc91a8049adb534bd960704b78c1816f79fda",
       "bytes": 29030
@@ -903,14 +928,34 @@
       "bytes": 59828
     },
     {
-      "path": "project/whatsapp-content-moderation/cover-800w.d8e7825d.webp",
-      "sha256": "d8e7825d0333b7ca3d5a66420550bcd9a2d3b36dda72db2708b6d65c21bead91",
-      "bytes": 39000
+      "path": "project/whatsapp-content-moderation/activity.ed411141.webp",
+      "sha256": "ed411141536b2760560d7cf44bd97172efd3e8ad9e977b612b17ac109650f8ee",
+      "bytes": 122056
     },
     {
-      "path": "project/whatsapp-content-moderation/cover.81520168.webp",
-      "sha256": "8152016888fd72b328a9d39945c9e14aa4c225d778bd51f05982127566e87365",
-      "bytes": 168650
+      "path": "project/whatsapp-content-moderation/cover-800w.fb28e31c.webp",
+      "sha256": "fb28e31c8f46cf1e4eaeec80bb838b434222a3ef54741a425b8e3541a6dfd230",
+      "bytes": 42546
+    },
+    {
+      "path": "project/whatsapp-content-moderation/cover.5d0952d7.webp",
+      "sha256": "5d0952d7701bd9583f221321ef914880f5caec593e3443148304b761403b4a59",
+      "bytes": 187090
+    },
+    {
+      "path": "project/whatsapp-content-moderation/phone.5cf52d51.webp",
+      "sha256": "5cf52d5173b49756bcc386fc5262f0bb7804c7e951fc52d41a1df261b9b5a48b",
+      "bytes": 202088
+    },
+    {
+      "path": "project/whatsapp-content-moderation/recap.ea3f84fb.webp",
+      "sha256": "ea3f84fb1fa6bfb7f886548359bcc174801b6a3a0e6f8820f52633f84ce7f11d",
+      "bytes": 66608
+    },
+    {
+      "path": "project/whatsapp-content-moderation/settings.387b5dd8.webp",
+      "sha256": "387b5dd869e558e567f1c6529448de733eff07ede854ff791f11e450f7dbc3af",
+      "bytes": 144794
     },
     {
       "path": "routes/trip-01/image-800w.c7996cc6.webp",
