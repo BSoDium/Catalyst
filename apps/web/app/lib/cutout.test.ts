@@ -1,5 +1,10 @@
+import { existsSync, globSync } from "node:fs";
+import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { cutoutOf, rawCutoutOf, subjectPlace } from "./cutout";
+import manifest from "./cutouts.generated.json";
+
+const PUBLIC = join(import.meta.dirname, "../../public");
 
 const layer = { w: 400, run: 470 };
 const image = { w: 800, h: 1000 };
@@ -46,5 +51,18 @@ describe("cutoutOf", () => {
   it("knows nothing of a picture that has no cutout", () => {
     expect(rawCutoutOf("/media/none.webp")).toBeUndefined();
     expect(cutoutOf("/media/none.webp")).toBeUndefined();
+  });
+});
+
+/** A publication that re-encodes a picture gives it a new hash: its cutout must be renamed with it (or cut again, if the picture itself changed), or the card silently loses its subject. */
+describe("the manifest", () => {
+  it.each(Object.keys(manifest))("%s is a published picture, with its cutout next to it", (src) => {
+    expect(existsSync(join(PUBLIC, src)), "the picture").toBe(true);
+    expect(existsSync(join(PUBLIC, src.replace(/\.webp$/, ".cutout.webp"))), "its cutout").toBe(true);
+  });
+
+  it("leaves no cutout of a picture that is no longer published", () => {
+    const orphans = globSync("media/**/*.cutout.webp", { cwd: PUBLIC }).filter((f) => !existsSync(join(PUBLIC, f.replace(/\.cutout\.webp$/, ".webp"))));
+    expect(orphans).toEqual([]);
   });
 });
