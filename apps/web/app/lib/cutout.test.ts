@@ -1,4 +1,4 @@
-import { existsSync } from "node:fs";
+import { existsSync, globSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { cutoutOf, rawCutoutOf, subjectPlace } from "./cutout";
@@ -59,5 +59,10 @@ describe("the manifest", () => {
   it.each(Object.keys(manifest))("%s is a published picture, with its cutout next to it", (src) => {
     expect(existsSync(join(PUBLIC, src)), "the picture").toBe(true);
     expect(existsSync(join(PUBLIC, src.replace(/\.webp$/, ".cutout.webp"))), "its cutout").toBe(true);
+  });
+
+  it("leaves no cutout of a picture that is no longer published", () => {
+    const orphans = globSync("media/**/*.cutout.webp", { cwd: PUBLIC }).filter((f) => !existsSync(join(PUBLIC, f.replace(/\.cutout\.webp$/, ".webp"))));
+    expect(orphans).toEqual([]);
   });
 });
