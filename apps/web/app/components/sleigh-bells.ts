@@ -4,6 +4,8 @@
  * with it: a refused try is silent) and the picture is in view and the tab visible: if it is not, the try is repeated every second for up to 20 s, so that
  * the bells come when the visitor first sees the picture, and never twice. Stopped, it ends the sound and closes its audio context.
  */
+import { runningAudioContext } from "~/lib/audio-unlock";
+
 export interface SleighBellsOptions {
   canPlay?: () => boolean;
 }
@@ -14,7 +16,7 @@ const VOLUME = 0.3;
 export function createSleighBells({ canPlay = () => true }: SleighBellsOptions = {}) {
   let running = false;
   let timer = 0;
-  let ctx: AudioContext | null = null;
+  let source: AudioBufferSourceNode | null = null;
   let tries = 0;
   let data: Promise<ArrayBuffer> | null = null;
   const fetchData = () => (data ??= fetch(URL).then((r) => r.arrayBuffer()));
@@ -22,34 +24,25 @@ export function createSleighBells({ canPlay = () => true }: SleighBellsOptions =
   const attempt = async () => {
     if (!running) return;
     if (document.hidden || !canPlay() || typeof AudioContext === "undefined") return retry();
-    let c: AudioContext;
-    try {
-      c = new AudioContext();
-      await Promise.race([c.resume(), new Promise((r) => setTimeout(r, 300))]);
-    } catch {
-      return retry();
-    }
-    // (not allowed to make sound yet: silent, and the next try may be)
-    if (c.state !== "running" || !running) {
-      c.close().catch(() => {});
-      return retry();
-    }
+    // (the page's one context, unlocked by the visitor's first gesture, `lib/audio-unlock.ts`: a context made here, from a timer, stays silent on iOS)
+    const c = runningAudioContext();
+    if (!c || !running) return retry();
     try {
       const buffer = await c.decodeAudioData((await fetchData()).slice(0));
-      if (!running) return void c.close().catch(() => {});
-      ctx = c;
+      if (!running) return;
       const gain = c.createGain();
       gain.gain.value = VOLUME;
       const src = c.createBufferSource();
       src.buffer = buffer;
       src.connect(gain).connect(c.destination);
+      source = src;
       src.onended = () => {
-        if (ctx === c) ctx = null;
-        c.close().catch(() => {});
+        if (source === src) source = null;
+        gain.disconnect();
       };
       src.start();
     } catch {
-      c.close().catch(() => {});
+      /* (no sound) */
     }
   };
   const retry = () => {
@@ -72,9 +65,12 @@ export function createSleighBells({ canPlay = () => true }: SleighBellsOptions =
     stop() {
       running = false;
       window.clearTimeout(timer);
-      const x = ctx;
-      ctx = null;
-      if (x && x.state !== "closed") x.close().catch(() => {});
+      try {
+        source?.stop();
+      } catch {
+        /* (stopped already) */
+      }
+      source = null;
     },
   };
 }

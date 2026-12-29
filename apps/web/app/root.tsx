@@ -10,6 +10,8 @@ import { Navbar } from "~/components/navbar";
 import { NotFoundPage } from "~/components/not-found-page";
 import { SkipLinks } from "~/components/skip-links";
 import { noteVisit } from "~/globe";
+import { armAudioUnlock } from "~/lib/audio-unlock";
+import { xmasNow } from "~/lib/xmas";
 import { getProjection } from "~/lib/content.server";
 import { countEntries } from "~/lib/entries";
 import { THEME_COLORS } from "~/lib/site";
@@ -75,6 +77,10 @@ export function shouldRevalidate() {
 export default function App() {
   // A one-bit note on this device that the site was visited (what lets the home screen's rare easter egg know a return; never sent anywhere).
   useEffect(noteVisit, []);
+  // (the `?xmas` sleigh bells: the first gesture on the site, on whatever page, unlocks the sound for the software page's picture, which comes later; iOS needs it)
+  useEffect(() => {
+    if (xmasNow()) armAudioUnlock();
+  }, []);
   // "user": transform/layout animations are disabled when the OS asks for reduced motion.
   return (
     <MotionConfig reducedMotion="user">
