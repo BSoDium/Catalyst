@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "dataVersion": {
-    "commit": "e4370484beefbae39717e88e68aef1f57d605ffc",
-    "date": "2026-12-28"
+    "commit": "b400672a41dee72bd4e24536609d25199dd734fa",
+    "date": "2027-01-01"
   },
   "places": [
     {
@@ -205,6 +205,10 @@
         {
           "kind": "project",
           "slug": "esp-string-lights"
+        },
+        {
+          "kind": "project",
+          "slug": "nest-telegram-sync"
         },
         {
           "kind": "project",
@@ -7370,6 +7374,154 @@
       ],
       "placeSlugs": [
         "warsaw"
+      ]
+    },
+    {
+      "slug": "nest-telegram-sync",
+      "title": "Clips for Google Nest",
+      "summary": "A self-hosted archive for Google Nest cameras: it sends every recording to a private Telegram channel before Google deletes it, and adds a web app to browse the days as timelines, watch live and talk through the camera.",
+      "date": "2025-02",
+      "cover": {
+        "src": "/media/project/nest-telegram-sync/cover.704a9c89.webp",
+        "alt": "Clips on a computer, in the dark theme: each day as a timeline above a grid of its clips, next to the chosen clip of a white cat crossing a living room, with a chart of all days below it.",
+        "width": 2160,
+        "height": 1500,
+        "small": {
+          "src": "/media/project/nest-telegram-sync/cover-800w.a51413cc.webp",
+          "width": 800,
+          "height": 556
+        }
+      },
+      "tags": [
+        "python",
+        "typescript",
+        "pwa"
+      ],
+      "meta": [
+        {
+          "label": "Stack",
+          "value": "Python, aiohttp, React, TypeScript, SQLite, WebRTC, ffmpeg, Docker Compose"
+        },
+        {
+          "label": "Status",
+          "value": "Active"
+        },
+        {
+          "label": "Licence",
+          "value": "MIT"
+        },
+        {
+          "label": "Repository",
+          "value": "github.com/BSoDium/Google-Nest-Telegram-sync"
+        }
+      ],
+      "body": [
+        {
+          "type": "paragraph",
+          "text": "Without a subscription, a Nest camera only keeps its recordings for a few hours. Clips runs on a computer that stays on, checks for new ones every two minutes, and sends each to a private Telegram channel, where it stays."
+        },
+        {
+          "type": "paragraph",
+          "text": "It started in Barcelona in February 2025, as a fork of Tamir Mayer's google-nest-telegram-sync, which worked out how to fetch the recordings. I put it in a container a year later. In December 2026 I made it save long events in full, and gave it what a chat channel lacks: a web app with a proper way to look through the footage."
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "A day at a glance"
+        },
+        {
+          "type": "paragraph",
+          "text": "A channel full of videos is a safe place to keep them and a poor place to find one. In the web app, every day is a timeline: one mark per clip, taller when the clip is longer, on a band that shows when the camera was on. Next to the date, a count says whether the day was busier than usual."
+        },
+        {
+          "type": "paragraph",
+          "text": "On a large screen the clips and the player sit side by side, with a chart of all days underneath. Hovering over a timeline shows a picture of that moment, and clicking plays it."
+        },
+        {
+          "type": "paragraph",
+          "text": "Moments can be bookmarked and named. A bookmarked clip is kept when older ones are deleted by age."
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "One visit, one clip"
+        },
+        {
+          "type": "paragraph",
+          "text": "Long events are awkward to save. Google only lists the last few hours, so once the start of an event drops out, the rest comes back with a later start and looks like a new one."
+        },
+        {
+          "type": "paragraph",
+          "text": "Clips saves a long event as one-minute videos in a row and remembers its real start and end, so it is saved in full and only once. The app then shows videos less than two minutes apart as a single clip, with one progress bar. Downloading or sharing it joins the pieces without encoding them again."
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "Live view"
+        },
+        {
+          "type": "image",
+          "src": "/media/project/nest-telegram-sync/live.e61e65e7.webp",
+          "alt": "Clips in the light theme with the live view open: a living room with a white cat on the rug, a red Live label, a blue microphone button and the word Talking, next to the day's clips and three named bookmarks.",
+          "width": 2160,
+          "height": 1500,
+          "caption": "The live view of a home with one camera, while talking through it. A red line marks the present on the timeline."
+        },
+        {
+          "type": "paragraph",
+          "text": "The live picture takes the place of the chosen clip. The video goes straight from Google to the browser, and the server only sets up the call. With a single camera, it can also talk through the camera and turn it on or off."
+        },
+        {
+          "type": "paragraph",
+          "text": "Google's official way in cannot send sound, so Clips opens the view the way the Google Home app does, and falls back to the official one if that has been set up. That route is undocumented and may change without notice."
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "Designing the app"
+        },
+        {
+          "type": "image",
+          "src": "/media/project/nest-telegram-sync/phone.42197629.webp",
+          "alt": "Three phone screens of Clips in the dark theme: a clip playing above the day's list, the days with their timelines and bookmarks, and the settings.",
+          "width": 2580,
+          "height": 1808,
+          "caption": "On a phone: the clips of the day, all the days with their bookmarks, and the settings."
+        },
+        {
+          "type": "paragraph",
+          "text": "It installs on a phone or a computer, and shares its look with Curtain, my WhatsApp moderation app: floating glass controls over plain content, in a light and a dark theme. A quick test on each device decides whether it can draw the glass smoothly, and slower ones get solid controls instead."
+        },
+        {
+          "type": "paragraph",
+          "text": "Deleting removes a clip from Telegram as well, so it is confirmed with a slide that a stray tap cannot make. When the server cannot be reached, the app says which part is missing: the network, Tailscale or Clips itself."
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "Running it"
+        },
+        {
+          "type": "paragraph",
+          "text": "It runs with Docker Compose, and a guided setup asks for each credential and checks that it works. The videos stay on Telegram: the server only keeps an index, thumbnails and a cache of recent ones. The web app is reached through Tailscale and only opens for the logins on its list."
+        },
+        {
+          "type": "paragraph",
+          "text": "Google offers no official access to recordings, so Clips signs in the way an Android phone does. This is a personal project, not made or endorsed by Google. The pictures here use invented data and stock photos, not footage from a real home."
+        },
+        {
+          "type": "link",
+          "title": "Source",
+          "url": "https://github.com/BSoDium/Google-Nest-Telegram-sync"
+        },
+        {
+          "type": "link",
+          "title": "The original project, by Tamir Mayer",
+          "url": "https://github.com/TamirMa/google-nest-telegram-sync"
+        }
+      ],
+      "placeSlugs": [
+        "barcelona"
       ]
     },
     {
