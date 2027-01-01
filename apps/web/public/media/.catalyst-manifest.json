@@ -788,6 +788,26 @@
       "bytes": 55332
     },
     {
+      "path": "project/nest-telegram-sync/cover-800w.a51413cc.webp",
+      "sha256": "a51413cce4e55f05d228410790d88d3fdbea85e5b0609697ce1dbdeaecc07fea",
+      "bytes": 52814
+    },
+    {
+      "path": "project/nest-telegram-sync/cover.704a9c89.webp",
+      "sha256": "704a9c89ca263ca5dfe396c583d5c2c209c9d19da1cbe92309c7e048d0193d13",
+      "bytes": 172628
+    },
+    {
+      "path": "project/nest-telegram-sync/live.e61e65e7.webp",
+      "sha256": "e61e65e767e1924b0b4fd91ad2a9725202641e0cb6b41c88e7b966e678302004",
+      "bytes": 153116
+    },
+    {
+      "path": "project/nest-telegram-sync/phone.42197629.webp",
+      "sha256": "42197629d3835240c6503db79c65fe2f28ce2543c648d0f486f39343c4005508",
+      "bytes": 166024
+    },
+    {
       "path": "project/pconsole/cover-800w.6251918d.webp",
       "sha256": "6251918d9e4ebd234b68e3fdc4d98f7688478b1439c93a72d642d0286d66469c",
       "bytes": 35582
